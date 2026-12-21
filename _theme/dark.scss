@@ -1,0 +1,29 @@
+/*-- scss:defaults --*/
+
+// The dark side of the peacock: navy, with mint links that turn gold.
+
+$rj-navy: #0b1630;
+$rj-teal: #1b7a5e;
+$rj-mint: #7fd6a4;
+$rj-gold: #d9b23a;
+$rj-orange: #f37726;
+
+$primary: $rj-mint;
+$body-bg: $rj-navy;
+$body-color: #e6ebf2;
+$link-color: $rj-mint;
+$link-hover-color: $rj-gold;
+$navbar-bg: $rj-navy;
+$navbar-fg: #e6ebf2;
+$navbar-hl: $rj-mint;
+$footer-bg: $rj-navy;
+$code-block-bg: #101f40;
+$code-block-border-left: $rj-gold;
+
+/*-- scss:rules --*/
+
+:root {
+  --rj-border: #24365c;
+  --rj-title: #{$rj-mint};
+  --rj-feathers: url("/assets/feathers-dark.svg");
+}

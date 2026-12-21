@@ -1,0 +1,30 @@
+/*-- scss:defaults --*/
+
+// The colours of hera's peacock, as in the pkgdown template
+// (r-jupyter/jupyter.pkgdown, inst/pkgdown/BS5/extra.scss).
+
+$rj-navy: #0b1630;
+$rj-teal: #1b7a5e;
+$rj-teal-deep: #0f5c4a;
+$rj-mint: #7fd6a4;
+$rj-gold: #d9b23a;
+$rj-blue: #2f73c8;
+$rj-orange: #f37726;
+
+$primary: $rj-teal;
+$link-color: $rj-teal;
+$link-hover-color: $rj-teal-deep;
+$navbar-bg: #ffffff;
+$navbar-fg: #343a40;
+$navbar-hl: $rj-teal;
+$footer-bg: #ffffff;
+$code-block-bg: #f7faf9;
+$code-block-border-left: $rj-gold;
+
+/*-- scss:rules --*/
+
+:root {
+  --rj-border: #dee2e6;
+  --rj-title: #{$rj-teal-deep};
+  --rj-feathers: url("/assets/feathers-light.svg");
+}

@@ -1,0 +1,10 @@
+---
+title: Page not found
+toc: false
+---
+
+This page doesn't exist, or not anymore.
+
+The packages' own sites live under their names, such as
+[r-jupyter.github.io/hera](https://r-jupyter.github.io/hera/). From
+[the home page](/index.html), the menus lead to all of them.

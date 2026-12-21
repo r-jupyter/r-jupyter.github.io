@@ -1,0 +1,95 @@
+project:
+  type: website
+  resources:
+    - assets/*.svg
+
+website:
+  title: r-jupyter
+  description: "R as a first-class citizen in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
+  site-url: https://r-jupyter.github.io
+  repo-url: https://github.com/r-jupyter/r-jupyter.github.io
+  favicon: assets/favicon.png
+  open-graph: true
+  search: true
+  page-navigation: true
+
+  # The same menus as the pkgdown template, r-jupyter/jupyter.pkgdown
+  # (inst/pkgdown/BS5/_pkgdown.yml): keep both in step until they come
+  # from one file.
+  navbar:
+    logo: assets/logo.svg
+    logo-alt: "r-jupyter: the eye of a peacock feather"
+    left:
+      - text: Get started
+        href: get-started.qmd
+      - text: R packages
+        menu:
+          - text: hera
+            href: https://r-jupyter.github.io/hera/
+          - text: jupyter
+            href: https://r-jupyter.github.io/jupyter/
+          - text: jupyter.display
+            href: https://r-jupyter.github.io/jupyter.display/
+          - text: jupyter.errors
+            href: https://github.com/r-jupyter/jupyter.errors
+          - text: jupyter.notifications
+            href: https://r-jupyter.github.io/jupyter.notifications/
+          - text: jupyter.statusbar
+            href: https://r-jupyter.github.io/jupyter.statusbar/
+          - text: "---"
+          - text: jupyter.htmlwidgets
+            href: https://github.com/r-jupyter/jupyter.htmlwidgets
+          - text: jupyter.widgets
+            href: https://github.com/r-jupyter/jupyter.widgets
+          - text: jupyter.conflicted
+            href: https://r-jupyter.github.io/jupyter.conflicted/
+      - text: JupyterLab extensions
+        menu:
+          - text: jupyterlab-r
+            href: https://github.com/r-jupyter/jupyterlab-r
+          - text: jupyterlab-r-errors
+            href: https://github.com/r-jupyter/jupyterlab-r-errors
+          - text: jupyterlab-r-notifications
+            href: https://github.com/r-jupyter/jupyterlab-r-notifications
+          - text: jupyterlab-r-statusbar
+            href: https://github.com/r-jupyter/jupyterlab-r-statusbar
+          - text: jupyterlab-r-display
+            href: https://github.com/r-jupyter/jupyterlab-r-display
+          - text: jupyterlab-frontend-capabilities
+            href: https://github.com/r-jupyter/jupyterlab-frontend-capabilities
+          - text: "---"
+          - text: jupyterlab-r-htmlwidget
+            href: https://github.com/r-jupyter/jupyterlab-r-htmlwidget
+          - text: jupyterlab-r-conflicted
+            href: https://github.com/r-jupyter/jupyterlab-r-conflicted
+      - text: Develop
+        href: develop/index.qmd
+      - text: Blog
+        href: blog/index.qmd
+    right:
+      - text: Roadmap
+        href: https://github.com/r-jupyter/roadmap
+      - text: Preview
+        href: https://github.com/r-jupyter/preview
+      - icon: github
+        href: https://github.com/r-jupyter
+        aria-label: The r-jupyter organisation on GitHub
+
+  page-footer:
+    left: "[r-jupyter](https://github.com/r-jupyter): R as a first-class citizen in Jupyter."
+    right: "Built with [Quarto](https://quarto.org). The kernel is [xeus-r](https://github.com/jupyter-xeus/xeus-r)."
+
+format:
+  html:
+    theme:
+      light: [cosmo, _theme/light.scss, _theme/rules.scss]
+      dark: [cosmo, _theme/dark.scss, _theme/rules.scss]
+    respect-user-color-scheme: true
+    toc: true
+    link-external-newwindow: false
+    code-copy: true
+
+# Posts that run R will run it in the xeus-r kernel: freeze their results,
+# so that CI only renders what changed (see the README).
+execute:
+  freeze: auto

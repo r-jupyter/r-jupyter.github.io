@@ -1,0 +1,5 @@
+# Defaults of every post. A post sets its own title, date, description,
+# author and categories: releases, design or demos, and the features it is
+# about.
+toc: false
+title-block-banner: false
