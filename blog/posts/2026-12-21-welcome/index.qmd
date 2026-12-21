@@ -1,11 +1,22 @@
 ---
 title: Welcome to r-jupyter
 description: "R has run in Jupyter for years. r-jupyter builds the rest: errors you can read, tables, notifications, the status bar, widgets."
+# Set on release day: the post follows the release of xeus-r 1.0.0
+# (and perhaps hera 1.0.0). Rename the folder to match the date.
 date: 2026-12-21
-categories: [design]
+author:
+  - name: Romain François
+  # Co-authors, one `- name:` each.
+categories: [releases]
 image: startup-light.png
 image-alt: "library(jupyter) in JupyterLab: the r-jupyter logo, the packages it attached, and the features that work"
 ---
+
+<!-- TODO at release: link the release notes; drop hera if it isn't released with xeus-r. -->
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) 1.0.0, the Jupyter kernel
+for R, is out, and with it [hera](https://r-jupyter.github.io/hera/) 1.0.0,
+through which R packages reach the kernel. It's a good moment to introduce
+what has been growing around them: r-jupyter.
 
 R has run in Jupyter notebooks for years. You type code in a cell, and its
 output appears below. But a notebook is more than code and output. It's the
@@ -14,8 +25,7 @@ that tells you a long computation has finished. Around Python, Jupyter has
 grown all of that. Around R, much of it is still missing.
 
 r-jupyter builds it. Its R packages and JupyterLab extensions sit around
-[xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter kernel for R,
-which runs natively and in the browser with JupyterLite. In a notebook,
+xeus-r, which runs natively and in the browser with JupyterLite. In a notebook,
 `library(jupyter)` attaches them, and says which features work:
 
 ::: {.rj-screenshot}
@@ -101,12 +111,25 @@ need to build an extension.
 
 ## Where things stand
 
-Nothing is released yet. Most of r-jupyter needs xeus-r 1.0.0, which is in
-preparation.
+<!-- TODO at release: check each line against what was actually released. -->
 
-Until then, [the preview](https://github.com/r-jupyter/preview) builds
-everything that has been merged, on your own computer, macOS or Linux, with
-[pixi](https://pixi.sh):
+- **[xeus-r](https://github.com/jupyter-xeus/xeus-r) 1.0.0** is released,
+  on conda-forge. <!-- TODO: the install command. -->
+- **[hera](https://r-jupyter.github.io/hera/) 1.0.0** is on CRAN.
+- **The r-jupyter packages and extensions** are not released yet. Install
+  the R packages from GitHub, where the kernel runs:
+
+  ```r
+  pak::pak("r-jupyter/jupyter")
+  ```
+
+  and the extensions where JupyterLab runs, with
+  [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r).
+  `jupyter_sitrep()` then says what is missing.
+
+To try everything at once, without touching your own setup,
+[the preview](https://github.com/r-jupyter/preview) builds it all on your
+computer, macOS or Linux, with [pixi](https://pixi.sh):
 
 ```bash
 git clone https://github.com/r-jupyter/preview
