@@ -1,0 +1,21 @@
+---
+title: Develop
+description: For those who extend R in Jupyter, with an R package, a JupyterLab extension, or both.
+listing:
+  contents: "*.qmd"
+  type: table
+  fields: [title, description]
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+---
+
+A feature of r-jupyter is an R package on
+[hera](https://r-jupyter.github.io/hera/), a JupyterLab extension, or both,
+talking through a protocol of their own. Extensions don't need to live in
+r-jupyter to be part of the ecosystem.
+
+Until these articles are written, the
+[architecture](https://github.com/r-jupyter/roadmap/blob/main/ARCHITECTURE.md),
+[hera's articles](https://r-jupyter.github.io/hera/articles/) and the code of
+the existing packages and extensions are the way in.

@@ -1,5 +1,66 @@
 # r-jupyter.github.io
 
 The website of [r-jupyter](https://github.com/r-jupyter), at
-<https://r-jupyter.github.io>, built with Quarto. Design:
-[r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
+<https://r-jupyter.github.io>, built with [Quarto](https://quarto.org).
+Design: [r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
+
+The R packages' sites are not here: each package builds its own with
+pkgdown, at `r-jupyter.github.io/<package>/`, with the template
+[jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown). This site
+takes the root, and both share the look. The site is organised by feature:
+each pairs an R package with a JupyterLab extension, and its page links to
+both.
+
+## What is where
+
+| Path | What |
+| --- | --- |
+| `index.qmd` | The home page: what r-jupyter is, and its features |
+| `get-started.qmd` | How to try it: the preview today, releases later |
+| `features/` | The features, each an R package and a JupyterLab extension, presented together |
+| `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
+| `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
+| `_quarto.yml` | Navigation bar, footer, theme |
+| `_theme/` | The peacock theme: `light.scss`, `dark.scss`, and `rules.scss` for both |
+| `assets/` | The logo, from r-jupyter/.github, and the feathers and the eye, from jupyter.pkgdown |
+
+Planned articles are [issues labelled `article`](https://github.com/r-jupyter/r-jupyter.github.io/issues?q=is%3Aissue+label%3Aarticle).
+
+## Build it
+
+With [Quarto](https://quarto.org/docs/get-started/) installed:
+
+```bash
+quarto preview
+```
+
+serves the site and rebuilds pages as they change. `quarto render` builds
+it into `_site/`. Asset urls in the theme start at the root (`/assets/`),
+so open the site through `quarto preview` or a local server, not as files.
+
+## Write a post
+
+A folder in `blog/posts/`, named `YYYY-MM-DD-slug/`, with an `index.qmd`:
+
+```yaml
+---
+title: "Notifications from R"
+description: "notify() shows JupyterLab's own toasts, while the cell runs."
+date: 2027-01-15
+categories: [demos, notifications]
+---
+```
+
+Categories: one of `releases`, `design` or `demos`, then the features the
+post is about. Screenshots of JupyterLab go next to the post, in light and
+dark, as the packages' sites show them: see `.rj-screenshot` in
+`_theme/rules.scss`.
+
+Posts don't run code yet. Running R in the xeus-r kernel when the site
+builds is planned; `execute: freeze: auto` is already set, so that CI will
+only re-run what changed.
+
+## Publishing
+
+The `publish` workflow renders the site on every pull request, and deploys
+it to GitHub Pages from `main`.

@@ -1,0 +1,75 @@
+project:
+  type: website
+  resources:
+    - assets/*.svg
+
+website:
+  title: r-jupyter
+  description: "R as a first-class citizen in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
+  site-url: https://r-jupyter.github.io
+  repo-url: https://github.com/r-jupyter/r-jupyter.github.io
+  favicon: assets/favicon.png
+  open-graph: true
+  search: true
+  page-navigation: true
+
+  # Features, not packages: each pairs an R package with a JupyterLab
+  # extension. Items point to sections of features/index.qmd until each
+  # feature has a page of its own (features/<name>.qmd).
+  navbar:
+    logo: assets/logo.svg
+    logo-alt: "r-jupyter: the eye of a peacock feather"
+    left:
+      - text: Get started
+        href: get-started.qmd
+      - text: Features
+        menu:
+          - text: All features
+            href: features/index.qmd
+          - text: "---"
+          - text: Errors as panels
+            href: features/index.qmd#errors
+          - text: Rich representations
+            href: features/index.qmd#display
+          - text: Notifications
+            href: features/index.qmd#notifications
+          - text: The status bar
+            href: features/index.qmd#statusbar
+          - text: "---"
+          - text: htmlwidgets
+            href: features/index.qmd#htmlwidgets
+          - text: Jupyter widgets
+            href: features/index.qmd#widgets
+          - text: Conflicts
+            href: features/index.qmd#conflicted
+      - text: Develop
+        href: develop/index.qmd
+      - text: Blog
+        href: blog/index.qmd
+    right:
+      - text: Roadmap
+        href: https://github.com/r-jupyter/roadmap
+      - text: Preview
+        href: https://github.com/r-jupyter/preview
+      - icon: github
+        href: https://github.com/r-jupyter
+        aria-label: The r-jupyter organisation on GitHub
+
+  page-footer:
+    left: "[r-jupyter](https://github.com/r-jupyter): R as a first-class citizen in Jupyter."
+    right: "Built with [Quarto](https://quarto.org). The kernel is [xeus-r](https://github.com/jupyter-xeus/xeus-r)."
+
+format:
+  html:
+    theme:
+      light: [cosmo, _theme/light.scss, _theme/rules.scss]
+      dark: [cosmo, _theme/dark.scss, _theme/rules.scss]
+    respect-user-color-scheme: true
+    toc: true
+    link-external-newwindow: false
+    code-copy: true
+
+# Posts that run R will run it in the xeus-r kernel: freeze their results,
+# so that CI only renders what changed (see the README).
+execute:
+  freeze: auto

@@ -1,0 +1,40 @@
+---
+title: Get started
+description: Try r-jupyter today with the preview, until its packages and extensions are released.
+---
+
+Nothing in r-jupyter is released yet: most of it needs xeus-r 1.0.0. Until
+then, [the preview](https://github.com/r-jupyter/preview) builds the kernel
+from source with the R packages and the JupyterLab extensions around it, and
+opens a notebook that shows them.
+
+## Run the preview
+
+You need [pixi](https://pixi.sh), on macOS or Linux:
+
+```bash
+git clone https://github.com/r-jupyter/preview
+cd preview
+pixi run preview
+```
+
+pixi installs everything else inside the folder: R, JupyterLab, compilers
+and Node.js. The [preview's README](https://github.com/r-jupyter/preview#readme)
+says more, and what to do when something goes wrong.
+
+## In the notebook
+
+```r
+library(jupyter)
+jupyter_sitrep()
+```
+
+attaches the r-jupyter packages and says which features work in the
+notebook.
+
+::: {.callout-tip}
+## Coming
+
+How to install released versions, with conda, pixi or pak, and how to try
+r-jupyter in the browser with JupyterLite.
+:::

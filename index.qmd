@@ -1,0 +1,120 @@
+---
+pagetitle: "r-jupyter: R as a first-class citizen in Jupyter"
+toc: false
+---
+
+::: {.rj-hero}
+![](assets/logo.svg){width=120 fig-alt="r-jupyter: the eye of a peacock feather, with three moons on an orbit around it"}
+
+## R as a first-class citizen in Jupyter {.unnumbered}
+
+[R packages and JupyterLab extensions around [xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter kernel for R.]{.rj-tagline}
+:::
+
+The kernel runs R code, natively and in the browser with JupyterLite. Around
+it, r-jupyter builds what makes a notebook feel made for R: errors you can
+read, data frames as tables, notifications, the status bar, widgets.
+
+```r
+library(jupyter)
+```
+
+attaches them all, as tidyverse does for its own packages, and
+`jupyter_sitrep()` says which features work in this notebook, and how to
+install what is missing.
+
+::: {.callout-note}
+## Nothing is released yet
+
+Most of it needs xeus-r 1.0.0. Meanwhile, [the preview](get-started.qmd)
+runs what has been merged, on your own computer.
+:::
+
+## Features
+
+Each feature has two halves, which work together: an R package where the
+kernel runs, and a JupyterLab extension where JupyterLab runs.
+[jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r) installs every
+extension in one line. [All features](features/index.qmd) says which is which.
+
+::: {.rj-features}
+
+::: {.rj-feature}
+### [Errors as panels](features/index.qmd#errors)
+The message with cli's markup on one side, its causes and the backtrace on
+the other.
+
+[jupyter.errors](https://github.com/r-jupyter/jupyter.errors) ·
+[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)
+:::
+
+::: {.rj-feature}
+### [Rich representations](features/index.qmd#display)
+Data frames as tables, htmltools tags as HTML, and a panel to choose how
+values are shown.
+
+[jupyter.display](https://r-jupyter.github.io/jupyter.display/) ·
+[jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display)
+:::
+
+::: {.rj-feature}
+### [Notifications](features/index.qmd#notifications)
+`notify("Model fitted")` shows JupyterLab's own toasts, while the cell is
+still running.
+
+[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/) ·
+[jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications)
+:::
+
+::: {.rj-feature}
+### [The status bar](features/index.qmd#statusbar)
+`status_item("Fitting")` shows an item in JupyterLab's status bar, and
+updates it while the code runs.
+
+[jupyter.statusbar](https://r-jupyter.github.io/jupyter.statusbar/) ·
+[jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar)
+:::
+
+::: {.rj-feature}
+### [htmlwidgets](features/index.qmd#htmlwidgets)
+leaflet maps, DT tables and other htmlwidgets, live, sending inputs back
+to R.
+
+[jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) ·
+[jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget)
+
+[Additional feature]{.rj-status}
+:::
+
+::: {.rj-feature}
+### [Jupyter widgets](features/index.qmd#widgets)
+Sliders, buttons and layouts from R, `interact()` included, on the same
+protocol as ipywidgets.
+
+[jupyter.widgets](https://github.com/r-jupyter/jupyter.widgets)
+
+[Additional feature]{.rj-status}
+:::
+
+:::
+
+## How it fits together
+
+- **[xeus-r](https://github.com/jupyter-xeus/xeus-r)** runs R code and speaks
+  the Jupyter protocol. It provides capabilities, not products.
+- **[hera](https://r-jupyter.github.io/hera/)** is the R API that packages
+  use to reach the kernel: rich representations, `display()`, comms.
+- **R packages on hera** and **JupyterLab extensions** build the features.
+  Extensions tell R what they support through
+  [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities).
+
+The [architecture](https://github.com/r-jupyter/roadmap/blob/main/ARCHITECTURE.md)
+explains the split. Extensions don't need to live in r-jupyter to be part of
+the ecosystem: [Develop](develop/index.qmd) is for those who build one.
+
+## Get involved
+
+Ideas that span several projects, and new extensions, go to the
+[roadmap](https://github.com/r-jupyter/roadmap). Questions about one
+package or extension go to its issues, and those about the kernel to
+[xeus-r's](https://github.com/jupyter-xeus/xeus-r/issues).

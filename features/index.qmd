@@ -1,0 +1,116 @@
+---
+title: Features
+format:
+  html:
+    include-in-header:
+      text: "<style>main table td:first-child { width: 7.5rem; }</style>"
+description: What r-jupyter adds to R in Jupyter. Each feature is an R package where the kernel runs, and a JupyterLab extension where JupyterLab runs.
+---
+
+A feature has two halves, which work together: an **R package**, installed
+where the kernel runs, and a **JupyterLab extension**, installed where
+JupyterLab runs, often another environment. They talk through a protocol of
+their own. `jupyter_sitrep()` says which halves are missing in a notebook.
+
+**Core features** come with `library(jupyter)`, and their extensions with
+[jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r).
+**Additional features** are attached on request, with
+`jupyter::setup("<feature>")`.
+
+## Errors as panels {#errors}
+
+An R error as a panel: the message with cli's markup on one side, its causes
+and the backtrace on the other. `last_error()` shows the last one again, and
+`show_error()` shows errors that code catches.
+
+| | |
+|---|---|
+| R | the xeus-r kernel, and [jupyter.errors](https://github.com/r-jupyter/jupyter.errors) |
+| JupyterLab | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Status | core |
+
+## Rich representations {#display}
+
+Data frames as tables, tibbles through pillar, htmltools tags as HTML,
+switched on and off by class. The extension adds a panel to choose how values
+are shown; tables and HTML need no extension.
+
+| | |
+|---|---|
+| R | [jupyter.display](https://r-jupyter.github.io/jupyter.display/) |
+| JupyterLab | [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display), optional |
+| Status | core |
+
+## Notifications {#notifications}
+
+`notify("Model fitted")` shows JupyterLab's own notifications, while the cell
+is still running and without writing to its output, and
+`notify(actions =)` asks the user to choose.
+
+| | |
+|---|---|
+| R | [jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/) |
+| JupyterLab | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
+| Status | core |
+
+## The status bar {#statusbar}
+
+`status_item("Fitting")` shows an item in JupyterLab's status bar, and updates
+it while the code runs. The extension knows nothing of R: other kernels can
+use it too.
+
+| | |
+|---|---|
+| R | [jupyter.statusbar](https://r-jupyter.github.io/jupyter.statusbar/) |
+| JupyterLab | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
+| Status | core |
+
+## htmlwidgets {#htmlwidgets}
+
+leaflet maps, DT tables and other
+[htmlwidgets](https://www.htmlwidgets.org/), live, sending their inputs back
+to R.
+
+| | |
+|---|---|
+| R | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) |
+| JupyterLab | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
+| Status | additional |
+
+## Jupyter widgets {#widgets}
+
+Sliders, buttons and layouts from R, `interact()` included, with the names
+and the protocol of ipywidgets.
+
+| | |
+|---|---|
+| R | [jupyter.widgets](https://github.com/r-jupyter/jupyter.widgets) |
+| JupyterLab | `jupyterlab_widgets`, the extension of ipywidgets |
+| Status | additional |
+
+## Conflicts {#conflicted}
+
+The conflicts of the [conflicted](https://conflicted.r-lib.org) package,
+shown and resolved from the notebook.
+
+| | |
+|---|---|
+| R | [jupyter.conflicted](https://r-jupyter.github.io/jupyter.conflicted/) |
+| JupyterLab | [jupyterlab-r-conflicted](https://github.com/r-jupyter/jupyterlab-r-conflicted) |
+| Status | additional, an experiment |
+
+## Under them all {#foundation}
+
+Not features of their own, but what the features stand on:
+
+- [xeus-r](https://github.com/jupyter-xeus/xeus-r), the kernel;
+- [hera](https://r-jupyter.github.io/hera/), the R API through which packages
+  reach the kernel;
+- [jupyter](https://r-jupyter.github.io/jupyter/), which attaches the core
+  packages, and [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
+  which installs their extensions;
+- [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
+  through which extensions tell R what the frontend supports.
+
+Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap):
+clickable code in outputs, the progress of running code, and more.
