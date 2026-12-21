@@ -1,0 +1,131 @@
+---
+title: Welcome to r-jupyter
+description: "R has run in Jupyter for years. r-jupyter builds the rest: errors you can read, tables, notifications, the status bar, widgets."
+date: 2026-12-21
+categories: [design]
+image: startup-light.png
+image-alt: "library(jupyter) in JupyterLab: the r-jupyter logo, the packages it attached, and the features that work"
+---
+
+R has run in Jupyter notebooks for years. You type code in a cell, and its
+output appears below. But a notebook is more than code and output. It's the
+error that tells you what went wrong, the table you can read, the message
+that tells you a long computation has finished. Around Python, Jupyter has
+grown all of that. Around R, much of it is still missing.
+
+r-jupyter builds it. Its R packages and JupyterLab extensions sit around
+[xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter kernel for R,
+which runs natively and in the browser with JupyterLite. In a notebook,
+`library(jupyter)` attaches them, and says which features work:
+
+::: {.rj-screenshot}
+![](startup-light.png){.rj-screenshot-light fig-alt="library(jupyter) in JupyterLab, in the light theme: the r-jupyter logo, the packages it attached, and the features that work: errors, notifications, the status bar"}
+![](startup-dark.png){.rj-screenshot-dark fig-alt="library(jupyter) in JupyterLab, in the dark theme: the r-jupyter logo, the packages it attached, and the features that work: errors, notifications, the status bar"}
+:::
+
+## A first look
+
+**Errors you can read.** An R error becomes a panel. On one side is the
+message, with cli's markup and the error's causes. On the other is the
+backtrace, which says which line of which cell each call comes from.
+
+::: {.rj-screenshot}
+![](error.png){fig-alt="An R error in JupyterLab as a panel: 'Can't import the people', caused by an error in FUN, with the backtrace on the right"}
+:::
+
+**Data frames as tables.** A data frame is shown as a table, with the types
+of its columns.
+
+::: {.rj-screenshot}
+![](table.png){fig-alt="head(penguins) in JupyterLab, shown as an HTML table with the type of each column under its name"}
+:::
+
+**Notifications.** `notify()` shows JupyterLab's own notifications, outside
+the cell's output and while the cell is still running. You can leave a long
+computation and come back when it says so.
+
+::: {.rj-screenshot}
+![](notifications-light.png){.rj-screenshot-light fig-alt="Notifications from R in JupyterLab, in the light theme: info, success, warning and error, some with an emoji"}
+![](notifications-dark.png){.rj-screenshot-dark fig-alt="Notifications from R in JupyterLab, in the dark theme: info, success, warning and error, some with an emoji"}
+:::
+
+**The status bar.** `status_item()` shows an item in JupyterLab's status bar,
+at the bottom of the window, and updates it while the code runs.
+
+::: {.rj-screenshot}
+![](statusbar.png){fig-alt="JupyterLab running an R cell that updates a status item: 'Simulating: 40%' in the status bar at the bottom of the window"}
+:::
+
+These are the first features. Live
+[htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets), such as
+leaflet maps, and [Jupyter widgets](https://github.com/r-jupyter/jupyter.widgets),
+such as sliders and `interact()`, are on their way.
+
+## Two halves of every feature
+
+Each feature has two halves. An R package runs where the kernel runs. A
+JupyterLab extension runs where JupyterLab runs. They are often two
+different environments, sometimes on two different machines. The two
+halves talk through a protocol of their own.
+
+So r-jupyter comes in two parts:
+
+- [jupyter](https://r-jupyter.github.io/jupyter/), an R package that
+  attaches the others, as tidyverse does for its own;
+- [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r), which installs
+  every extension in one package.
+
+When something doesn't work, `jupyter_sitrep()` tells you which half is
+missing, and how to install it. The [features](/features/index.qmd) page
+lists them all, with both halves.
+
+## How it is built
+
+The kernel is kept thin. xeus-r runs R code and speaks the Jupyter
+protocol. It provides *capabilities*, such as publishing display data or
+opening a channel to the frontend, but not features.
+[hera](https://r-jupyter.github.io/hera/) is the R API through which
+packages use those capabilities. The features are extensions built on top.
+Anyone can build one, and it doesn't need to live in r-jupyter to be part of
+the ecosystem.
+
+One principle shapes much of the work: **R-first, not R-only**. R doesn't
+only have to catch up with Python. Where neither has a way to do something
+in Jupyter, R can lead. The status bar is an example. Its JupyterLab
+extension knows nothing of R, and its protocol is documented on its own, so
+any kernel can use it.
+
+The [architecture](https://github.com/r-jupyter/roadmap/blob/main/ARCHITECTURE.md)
+explains the split, and [Develop](/develop/index.qmd) will gather what you
+need to build an extension.
+
+## Where things stand
+
+Nothing is released yet. Most of r-jupyter needs xeus-r 1.0.0, which is in
+preparation.
+
+Until then, [the preview](https://github.com/r-jupyter/preview) builds
+everything that has been merged, on your own computer, macOS or Linux, with
+[pixi](https://pixi.sh):
+
+```bash
+git clone https://github.com/r-jupyter/preview
+cd preview
+pixi run preview
+```
+
+It opens a notebook that shows each feature. The screenshots in this post
+come from it.
+
+## Get involved
+
+- Ideas that span several projects, new extensions and what extensions need
+  from the kernel go to the [roadmap](https://github.com/r-jupyter/roadmap).
+  Its issues are open for discussion.
+- Bugs and questions about a package or an extension go to its own issues,
+  and those about the kernel to
+  [xeus-r's](https://github.com/jupyter-xeus/xeus-r/issues).
+- This blog will follow the work: releases, design notes and demos. Its
+  [feed](/blog/index.xml) brings them to your reader.
+
+Welcome.
