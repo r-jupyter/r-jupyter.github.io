@@ -18,6 +18,9 @@ $navbar-fg: #e6ebf2;
 $navbar-hl: $rj-mint;
 $footer-bg: $rj-navy;
 $code-block-bg: #101f40;
+// Inline code: gold on navy, where Bootstrap's purple can't be read.
+$code-color: #e8c766;
+$code-bg: #101f40;
 $code-block-border-left: $rj-gold;
 
 /*-- scss:rules --*/
