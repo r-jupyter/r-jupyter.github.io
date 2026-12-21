@@ -13,55 +13,35 @@ website:
   search: true
   page-navigation: true
 
-  # The same menus as the pkgdown template, r-jupyter/jupyter.pkgdown
-  # (inst/pkgdown/BS5/_pkgdown.yml): keep both in step until they come
-  # from one file.
+  # Features, not packages: each pairs an R package with a JupyterLab
+  # extension. Items point to sections of features/index.qmd until each
+  # feature has a page of its own (features/<name>.qmd).
   navbar:
     logo: assets/logo.svg
     logo-alt: "r-jupyter: the eye of a peacock feather"
     left:
       - text: Get started
         href: get-started.qmd
-      - text: R packages
+      - text: Features
         menu:
-          - text: hera
-            href: https://r-jupyter.github.io/hera/
-          - text: jupyter
-            href: https://r-jupyter.github.io/jupyter/
-          - text: jupyter.display
-            href: https://r-jupyter.github.io/jupyter.display/
-          - text: jupyter.errors
-            href: https://github.com/r-jupyter/jupyter.errors
-          - text: jupyter.notifications
-            href: https://r-jupyter.github.io/jupyter.notifications/
-          - text: jupyter.statusbar
-            href: https://r-jupyter.github.io/jupyter.statusbar/
+          - text: All features
+            href: features/index.qmd
           - text: "---"
-          - text: jupyter.htmlwidgets
-            href: https://github.com/r-jupyter/jupyter.htmlwidgets
-          - text: jupyter.widgets
-            href: https://github.com/r-jupyter/jupyter.widgets
-          - text: jupyter.conflicted
-            href: https://r-jupyter.github.io/jupyter.conflicted/
-      - text: JupyterLab extensions
-        menu:
-          - text: jupyterlab-r
-            href: https://github.com/r-jupyter/jupyterlab-r
-          - text: jupyterlab-r-errors
-            href: https://github.com/r-jupyter/jupyterlab-r-errors
-          - text: jupyterlab-r-notifications
-            href: https://github.com/r-jupyter/jupyterlab-r-notifications
-          - text: jupyterlab-r-statusbar
-            href: https://github.com/r-jupyter/jupyterlab-r-statusbar
-          - text: jupyterlab-r-display
-            href: https://github.com/r-jupyter/jupyterlab-r-display
-          - text: jupyterlab-frontend-capabilities
-            href: https://github.com/r-jupyter/jupyterlab-frontend-capabilities
+          - text: Errors as panels
+            href: features/index.qmd#errors
+          - text: Rich representations
+            href: features/index.qmd#display
+          - text: Notifications
+            href: features/index.qmd#notifications
+          - text: The status bar
+            href: features/index.qmd#statusbar
           - text: "---"
-          - text: jupyterlab-r-htmlwidget
-            href: https://github.com/r-jupyter/jupyterlab-r-htmlwidget
-          - text: jupyterlab-r-conflicted
-            href: https://github.com/r-jupyter/jupyterlab-r-conflicted
+          - text: htmlwidgets
+            href: features/index.qmd#htmlwidgets
+          - text: Jupyter widgets
+            href: features/index.qmd#widgets
+          - text: Conflicts
+            href: features/index.qmd#conflicted
       - text: Develop
         href: develop/index.qmd
       - text: Blog

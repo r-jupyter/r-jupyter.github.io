@@ -11,11 +11,12 @@ The README says what is where.
 
 ## Invariants
 
-- **The menus are the pkgdown template's.** The *R packages* and
-  *JupyterLab extensions* menus in `_quarto.yml` list the same entries as
-  `inst/pkgdown/BS5/_pkgdown.yml` in r-jupyter/jupyter.pkgdown. Change both
-  together, until they come from one file. Link a package's pkgdown site
-  once it has one, and its repository until then.
+- **Features, not packages.** A feature is an R package and a JupyterLab
+  extension that work together, and the site presents them together: the
+  *Features* menu, `features/index.qmd`, and later a page per feature
+  (`features/<name>.qmd`), which links to the package's pkgdown site and to
+  the extension's repository. When a feature gets its page, point its menu
+  item there instead of the section of `features/index.qmd`.
 - **The look is the pkgdown template's.** `_theme/` follows
   `inst/pkgdown/BS5/extra.scss` of jupyter.pkgdown, and `assets/` holds
   copies of its images and of the organisation's avatar

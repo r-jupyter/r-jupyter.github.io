@@ -7,7 +7,9 @@ Design: [r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
 The R packages' sites are not here: each package builds its own with
 pkgdown, at `r-jupyter.github.io/<package>/`, with the template
 [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown). This site
-takes the root, and both share the look and the menus.
+takes the root, and both share the look. The site is organised by feature:
+each pairs an R package with a JupyterLab extension, and its page links to
+both.
 
 ## What is where
 
@@ -15,6 +17,7 @@ takes the root, and both share the look and the menus.
 | --- | --- |
 | `index.qmd` | The home page: what r-jupyter is, and its features |
 | `get-started.qmd` | How to try it: the preview today, releases later |
+| `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
 | `_quarto.yml` | Navigation bar, footer, theme |

@@ -32,15 +32,15 @@ runs what has been merged, on your own computer.
 
 ## Features
 
-Each feature has two halves: an R package where the kernel runs, and a
-JupyterLab extension where JupyterLab runs.
+Each feature has two halves, which work together: an R package where the
+kernel runs, and a JupyterLab extension where JupyterLab runs.
 [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r) installs every
-extension in one line.
+extension in one line. [All features](features/index.qmd) says which is which.
 
 ::: {.rj-features}
 
 ::: {.rj-feature}
-### Errors as panels
+### [Errors as panels](features/index.qmd#errors)
 The message with cli's markup on one side, its causes and the backtrace on
 the other.
 
@@ -49,7 +49,7 @@ the other.
 :::
 
 ::: {.rj-feature}
-### Rich representations
+### [Rich representations](features/index.qmd#display)
 Data frames as tables, htmltools tags as HTML, and a panel to choose how
 values are shown.
 
@@ -58,7 +58,7 @@ values are shown.
 :::
 
 ::: {.rj-feature}
-### Notifications
+### [Notifications](features/index.qmd#notifications)
 `notify("Model fitted")` shows JupyterLab's own toasts, while the cell is
 still running.
 
@@ -67,7 +67,7 @@ still running.
 :::
 
 ::: {.rj-feature}
-### The status bar
+### [The status bar](features/index.qmd#statusbar)
 `status_item("Fitting")` shows an item in JupyterLab's status bar, and
 updates it while the code runs.
 
@@ -76,7 +76,7 @@ updates it while the code runs.
 :::
 
 ::: {.rj-feature}
-### htmlwidgets
+### [htmlwidgets](features/index.qmd#htmlwidgets)
 leaflet maps, DT tables and other htmlwidgets, live, sending inputs back
 to R.
 
@@ -87,7 +87,7 @@ to R.
 :::
 
 ::: {.rj-feature}
-### Jupyter widgets
+### [Jupyter widgets](features/index.qmd#widgets)
 Sliders, buttons and layouts from R, `interact()` included, on the same
 protocol as ipywidgets.
 
