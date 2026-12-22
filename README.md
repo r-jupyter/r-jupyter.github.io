@@ -60,7 +60,7 @@ that follows it:
 ![](https://images.unsplash.com/...){fig-alt="What the photograph shows"}
 
 ::: photo-credit
-Photo by [Photographer](...) on [Unsplash](...) [Found with [`iconographe::unsplash_search("...")`](https://github.com/tadascience/iconographe)]{.photo-found}
+Photo by [Photographer](...) on [Unsplash](...) [🔍 [`iconographe::unsplash_search("...")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 ```
 
