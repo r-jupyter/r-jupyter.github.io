@@ -1,0 +1,38 @@
+<header id="title-block-header" class="quarto-title-block default rj-post-header">
+  $-- The header of posts, as on tada.science: the lead image, the title, then
+  $-- the date, the categories and the authors on one line, and the
+  $-- description (see post.lua).
+  $if(lead-image)$
+  <div class="rj-lead-image">
+    $lead-image$
+  </div>
+  $endif$
+  $if(title)$<h1 class="title">$title$</h1>$endif$
+  <div class="rj-post-meta">
+    $if(date)$<span class="rj-post-date">$date$</span>$endif$
+    $if(categories)$
+    <div class="quarto-categories">
+      $for(categories)$
+      <div class="quarto-category">$categories$</div>
+      $endfor$
+    </div>
+    $endif$
+    $if(post-authors)$
+    <div class="rj-post-authors">
+      by
+      $for(post-authors)$
+      <span class="rj-post-author">
+        $if(it.avatar)$<img src="$it.avatar$" alt="">$endif$
+        $it.name$
+      </span>
+      $sep$ and
+      $endfor$
+    </div>
+    $endif$
+  </div>
+  $if(description)$
+  <div class="description">
+    $description$
+  </div>
+  $endif$
+</header>
