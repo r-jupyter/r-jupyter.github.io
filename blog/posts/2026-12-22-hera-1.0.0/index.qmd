@@ -1,0 +1,202 @@
+---
+title: "hera 1.0.0: extend Jupyter from R"
+description: "Show your objects your way, react to errors, and reach JupyterLab beyond the cell: a tour of what an R package can do in a notebook."
+author: Romain François
+date: 2026-12-22
+categories: [releases, demos]
+---
+
+A notebook is more than a place to run code. It can show pictures, ask
+questions, and put things around your code as well as under it. Much of that has
+been easier to reach from Python than from R.
+
+[hera](https://r-jupyter.github.io/hera/) 1.0.0 is an R package that opens it to
+R. It works with [xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter
+kernel for R, and it is for anyone who writes R functions that people will use
+in a notebook. This is a tour, from the inside of a cell outwards.
+
+## Show your objects your way
+
+Here is a small class for a set of colours. In a console, it can only print
+their codes:
+
+```r
+swatches <- function(...) structure(c(...), class = "swatches")
+
+print.swatches <- function(x, ...) cat("<swatches>", unclass(x), "\n")
+```
+
+In a notebook, we would rather see the colours. That takes two methods:
+`mime_types()` says which formats the object can be shown in, and
+`mime_bundle()` makes them.
+
+```r
+library(hera)
+
+mime_types.swatches <- function(x) c("text/plain", "text/html")
+
+mime_bundle.swatches <- function(x, mimetypes = mime_types(x), ...) {
+  boxes <- sprintf(
+    '<span style="display:inline-block; width:3em; height:3em; background:%s"></span>',
+    x
+  )
+  list(
+    data = list(
+      "text/plain" = paste(x, collapse = " "),
+      "text/html" = paste(boxes, collapse = "")
+    ),
+    metadata = list()
+  )
+}
+```
+
+Now a cell that ends with some swatches shows them:
+
+```r
+swatches("#f37726", "#1b7a5e", "#7fd6a4", "#d9b23a", "#2f73c8")
+```
+
+```{=html}
+<p role="img" aria-label="Five coloured squares: orange, teal, mint, gold and blue"><span style="display:inline-block; width:3em; height:3em; background:#f37726"></span><span style="display:inline-block; width:3em; height:3em; background:#1b7a5e"></span><span style="display:inline-block; width:3em; height:3em; background:#7fd6a4"></span><span style="display:inline-block; width:3em; height:3em; background:#d9b23a"></span><span style="display:inline-block; width:3em; height:3em; background:#2f73c8"></span></p>
+```
+
+The notebook receives both formats, and picks the richest one it can show. HTML
+is only one choice: SVG, PNG, Markdown and LaTeX work the same way. You don't
+have to wait for the end of the cell either: `display()` shows an object at any
+point, such as at each step of a loop.
+
+In a package, hera can stay in `Suggests`. Your users who never open a notebook
+don't need it.
+
+## React to what happens
+
+A package can also respond when a cell fails. `on_uncaught_error()` calls your
+function for each error that ends a cell. This one gives a hint:
+
+```r
+on_uncaught_error(function(condition) {
+  if (grepl("could not find function", conditionMessage(condition))) {
+    display_data(list(
+      "text/markdown" = "Did you attach the package with `library()`?"
+    ))
+  }
+})
+```
+
+From then on, calling `ggplot()` too early shows the hint, then the error:
+
+> Did you attach the package with `library()`?
+
+```
+Error in ggplot(mtcars) : could not find function "ggplot"
+```
+
+A package would more likely do this for its own errors, by their class:
+`on_uncaught_error(handler, class = "my_package_error")`.
+
+## Reach beyond the cell
+
+So far, everything appeared under a cell. JupyterLab has much more to offer:
+notifications, a status bar, side panels. R can't draw there by itself, but it
+can talk to a JupyterLab extension that does, through a *comm*: a channel on
+which both sides send messages.
+
+On the R side, that is a few lines:
+
+```r
+comm <- comm_new("hello")
+comm$open(list(text = "Model fitted"))
+```
+
+And in the extension, in TypeScript, a function receives them:
+
+```ts
+kernel.registerCommTarget('hello', (comm, msg) => {
+  Notification.info(msg.content.data.text as string);
+});
+```
+
+It works in the other direction too. A click in JupyterLab can call an R
+function, which is what
+[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/), one
+of the packages we are building on hera, does here:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](actions-light.png){fig-alt="A JupyterLab notebook. A cell calls notify_warning() with two actions, and a notification in the corner asks which data set the analysis should use, with the buttons Sample and Full."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](actions-dark.png){fig-alt="A JupyterLab notebook in the dark theme. A cell calls notify_warning() with two actions, and a notification in the corner asks which data set the analysis should use, with the buttons Sample and Full."}
+:::
+
+The question is asked outside the notebook's content, and the answer runs R code
+in your session.
+
+Not everybody has your extension, so ask before you rely on it. An extension can
+announce what it supports, and then `frontend_has()` tells you:
+
+```r
+if (frontend_has("hello")) {
+  # use the extension
+} else {
+  # say it in the cell instead
+}
+```
+
+## Test it like the rest of your package
+
+None of this needs a notebook to be tested. `local_mock_kernel()` stands in for
+the kernel during a test, and records what your code would have sent:
+
+```r
+test_that("swatches are shown as HTML", {
+  kernel <- local_mock_kernel()
+
+  display(swatches("#1b7a5e"))
+
+  html <- kernel$outputs()[[1]]$data[["text/html"]]
+  expect_match(html, "#1b7a5e")
+})
+```
+
+It plays the other side of comms as well, so you can test the conversation
+before the extension exists.
+
+## What we are building with it
+
+hera draws nothing on its own. It is the way in, and r-jupyter is our attempt to
+see how far it goes: errors as panels, data frames as tables, progress on the
+cell that runs, items in the status bar, live htmlwidgets. Each is an ordinary R
+package on hera, most with a JupyterLab extension. They are not released yet.
+They come next, one after the other, and you can follow them in
+[Features](/features/index.qmd).
+
+You don't need to be part of r-jupyter to build on hera. If there is something
+you have always wanted a notebook to do for R, you can now write it as a
+package.
+
+## Get started
+
+hera needs xeus-r 1.0.0. On conda-forge, xeus-r comes with it:
+
+```bash
+mamba create -n xeus-r -c conda-forge xeus-r jupyterlab
+```
+
+Then, in hera's documentation:
+
+- [A peacock in your notebook](https://r-jupyter.github.io/hera/articles/representations.html)
+  goes further with representations;
+- [Comms](https://r-jupyter.github.io/hera/articles/comms.html) covers both
+  sides of the conversation;
+- [Frontends](https://r-jupyter.github.io/hera/articles/frontends.html) says how
+  to know what a notebook supports.
+
+An idea, or something that's missing?
+[Tell us](https://github.com/r-jupyter/hera/issues).
+
+::: {.callout-warning}
+Don't install hera in the R library of xeus-r 0.11 or older. Those kernels come
+with a package of their own that is also named hera, and this one would replace
+it.
+:::
