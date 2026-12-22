@@ -13,19 +13,21 @@ toc: false
 
 ```{=html}
 <!-- The features, around hera, as a honeycomb. The logos are copies of those
-of the packages (man/figures/logo.svg). -->
+of the packages (man/figures/logo.svg). rj-unreleased greys out what is not
+released yet: when a package is, remove the class, and ", not released yet"
+from its label and title. -->
 <svg class="rj-honeycomb" viewBox="-15 -15 2170 1565" role="group" aria-label="The features of r-jupyter, around hera">
-  <a href="features/index.html#display" aria-label="Rich representations"><title>Rich representations</title><g transform="translate(0 0)"><image href="assets/hexes/display.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#errors" aria-label="Errors as panels"><title>Errors as panels</title><g transform="translate(540 0)"><image href="assets/hexes/errors.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#notifications" aria-label="Notifications"><title>Notifications</title><g transform="translate(1080 0)"><image href="assets/hexes/notifications.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#statusbar" aria-label="The status bar"><title>The status bar</title><g transform="translate(1620 0)"><image href="assets/hexes/statusbar.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="https://r-jupyter.github.io/jupyter/" aria-label="The jupyter package"><title>The jupyter package</title><g transform="translate(270 468)"><image href="assets/hexes/jupyter.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="https://r-jupyter.github.io/hera/" aria-label="hera"><title>hera</title><g transform="translate(810 468)"><image href="assets/hexes/hera.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#widgets" aria-label="Jupyter widgets"><title>Jupyter widgets</title><g transform="translate(1350 468)"><image href="assets/hexes/widgets.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#progress" aria-label="Progress"><title>Progress</title><g transform="translate(0 935)"><image href="assets/hexes/progress.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#htmlwidgets" aria-label="htmlwidgets"><title>htmlwidgets</title><g transform="translate(540 935)"><image href="assets/hexes/htmlwidgets.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="features/index.html#conflicted" aria-label="Conflicts"><title>Conflicts</title><g transform="translate(1080 935)"><image href="assets/hexes/conflicted.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
-  <a href="https://github.com/r-jupyter/roadmap/issues/16" aria-label="Clickable code, a design"><title>Clickable code, a design</title><g transform="translate(1620 935)"><image href="assets/hexes/run.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#display" aria-label="Rich representations, not released yet"><title>Rich representations, not released yet</title><g transform="translate(0 0)"><image href="assets/hexes/display.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#errors" aria-label="Errors as panels, not released yet"><title>Errors as panels, not released yet</title><g transform="translate(540 0)"><image href="assets/hexes/errors.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#notifications" aria-label="Notifications, not released yet"><title>Notifications, not released yet</title><g transform="translate(1080 0)"><image href="assets/hexes/notifications.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#statusbar" aria-label="The status bar, not released yet"><title>The status bar, not released yet</title><g transform="translate(1620 0)"><image href="assets/hexes/statusbar.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="https://r-jupyter.github.io/jupyter/" aria-label="The jupyter package, not released yet"><title>The jupyter package, not released yet</title><g transform="translate(270 468)"><image href="assets/hexes/jupyter.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="https://r-jupyter.github.io/hera/" aria-label="hera, not released yet"><title>hera, not released yet</title><g transform="translate(810 468)"><image href="assets/hexes/hera.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#widgets" aria-label="Jupyter widgets, not released yet"><title>Jupyter widgets, not released yet</title><g transform="translate(1350 468)"><image href="assets/hexes/widgets.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#progress" aria-label="Progress, not released yet"><title>Progress, not released yet</title><g transform="translate(0 935)"><image href="assets/hexes/progress.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#htmlwidgets" aria-label="htmlwidgets, not released yet"><title>htmlwidgets, not released yet</title><g transform="translate(540 935)"><image href="assets/hexes/htmlwidgets.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="features/index.html#conflicted" aria-label="Conflicts, not released yet"><title>Conflicts, not released yet</title><g transform="translate(1080 935)"><image href="assets/hexes/conflicted.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
+  <a class="rj-unreleased" href="https://github.com/r-jupyter/roadmap/issues/16" aria-label="Clickable code, a design"><title>Clickable code, a design</title><g transform="translate(1620 935)"><image href="assets/hexes/run.svg" width="520" height="600"/><polygon points="260,0 520,150 520,450 260,600 0,450 0,150" fill="none"/></g></a>
 </svg>
 ```
 
@@ -44,7 +46,7 @@ install what is missing.
 ::: {.callout-note}
 ## Nothing is released yet
 
-Most of it needs xeus-r 1.0.0. Meanwhile, [the preview](get-started.qmd)
+Hexagons are grey until their package is released. Most of it needs xeus-r 1.0.0. Meanwhile, [the preview](get-started.qmd)
 runs what has been merged, on your own computer.
 :::
 
