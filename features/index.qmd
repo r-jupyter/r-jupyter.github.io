@@ -65,6 +65,24 @@ use it too.
 | JupyterLab | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 | Status | core |
 
+## Progress {#progress}
+
+The progress of R code as a thin bar on the cell that runs it, for any code
+that reports it with [progressr](https://progressr.futureverse.org),
+[cli](https://cli.r-lib.org) or purrr's `.progress = TRUE`.
+`jupyter::setup("progress")` turns it on. It can also show [as a
+notification](https://r-jupyter.github.io/jupyter.notifications/articles/progress.html),
+which says how the computation ended, and [in the status
+bar](https://r-jupyter.github.io/jupyter.statusbar/articles/progress.html):
+[Showing progress](https://r-jupyter.github.io/jupyter.progress/articles/progress.html)
+says how to choose.
+
+| | |
+|---|---|
+| R | [jupyter.progress](https://r-jupyter.github.io/jupyter.progress/) |
+| JupyterLab | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
+| Status | additional |
+
 ## htmlwidgets {#htmlwidgets}
 
 leaflet maps, DT tables and other
@@ -113,4 +131,4 @@ Not features of their own, but what the features stand on:
   through which extensions tell R what the frontend supports.
 
 Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap):
-clickable code in outputs, the progress of running code, and more.
+clickable code in outputs, and more.

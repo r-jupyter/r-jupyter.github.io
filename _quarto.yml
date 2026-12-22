@@ -36,6 +36,8 @@ website:
           - text: The status bar
             href: features/index.qmd#statusbar
           - text: "---"
+          - text: Progress
+            href: features/index.qmd#progress
           - text: htmlwidgets
             href: features/index.qmd#htmlwidgets
           - text: Jupyter widgets

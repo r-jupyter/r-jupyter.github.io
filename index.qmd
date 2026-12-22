@@ -76,6 +76,17 @@ updates it while the code runs.
 :::
 
 ::: {.rj-feature}
+### [Progress](features/index.qmd#progress)
+How far the code got, as a thin bar on the cell that runs it, as a
+notification, or in the status bar.
+
+[jupyter.progress](https://r-jupyter.github.io/jupyter.progress/) ·
+[jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress)
+
+[Additional feature]{.rj-status}
+:::
+
+::: {.rj-feature}
 ### [htmlwidgets](features/index.qmd#htmlwidgets)
 leaflet maps, DT tables and other htmlwidgets, live, sending inputs back
 to R.
