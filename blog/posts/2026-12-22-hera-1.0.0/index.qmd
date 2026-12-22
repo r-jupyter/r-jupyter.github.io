@@ -14,7 +14,7 @@ photo:
 ![](https://images.unsplash.com/photo-1785103023528-b6020bcccfef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8cGVhY29ja3xlbnwwfHx8fDE3OTc5NTY0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="A peacock with a bright blue neck, in front of its fanned tail, full of blue and green eyes"}
 
 ::: photo-credit
-Photo by [Marcel Frerick](https://unsplash.com/@martschl?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [Found with [`iconographe::unsplash_search("peacock")`](https://github.com/tadascience/iconographe)]{.photo-found}
+Photo by [Marcel Frerick](https://unsplash.com/@martschl?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("peacock")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
 A notebook is more than a place to run code. It can show pictures, ask
