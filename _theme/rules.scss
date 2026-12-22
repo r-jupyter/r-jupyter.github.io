@@ -120,6 +120,19 @@ pre:not(.sourceCode) {
   a:focus-visible polygon {
     stroke: #d9b23a;
   }
+
+  // Not released yet: grey, until the pointer or the keyboard is on it.
+  .rj-unreleased image {
+    filter: grayscale(1);
+    opacity: 0.45;
+    transition: filter 0.2s, opacity 0.2s;
+  }
+
+  .rj-unreleased:hover image,
+  .rj-unreleased:focus-visible image {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 .rj-features {
