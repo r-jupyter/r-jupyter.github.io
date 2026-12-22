@@ -20,6 +20,7 @@ both.
 | `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
+| `_blog/` | The header of posts: `title-block.html`, and `post.lua`, which fills it |
 | `_quarto.yml` | Navigation bar, footer, theme |
 | `_theme/` | The peacock theme: `light.scss`, `dark.scss`, and `rules.scss` for both |
 | `assets/` | The logo, from r-jupyter/.github, and the feathers and the eye, from jupyter.pkgdown |
@@ -51,6 +52,20 @@ date: 2027-01-15
 categories: [demos, notifications]
 ---
 ```
+
+A post that opens with a photograph shows it above its title, with the credit
+that follows it:
+
+```markdown
+![](https://images.unsplash.com/...){fig-alt="What the photograph shows"}
+
+::: photo-credit
+Photo by [Photographer](...) on [Unsplash](...) [Found with [`iconographe::unsplash_search("...")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+```
+
+The same address in `image`, in the front matter, shows it in the blog's list.
+Authors show with a picture when `blog/posts/_metadata.yml` has one for them.
 
 Categories: one of `releases`, `design` or `demos`, then the features the
 post is about. Screenshots of JupyterLab go next to the post, in light and
