@@ -2,6 +2,7 @@ project:
   type: website
   resources:
     - assets/*.svg
+    - assets/hexes/*.svg
 
 website:
   title: r-jupyter
