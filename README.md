@@ -23,6 +23,7 @@ both.
 | `_quarto.yml` | Navigation bar, footer, theme |
 | `_theme/` | The peacock theme: `light.scss`, `dark.scss`, and `rules.scss` for both |
 | `assets/` | The logo, from r-jupyter/.github, and the feathers and the eye, from jupyter.pkgdown |
+| `assets/hexes/` | The logos of the packages, copies of their `man/figures/logo.svg`, for the honeycomb of the home page. `dev/logo/` of [jupyter](https://github.com/r-jupyter/jupyter) draws them |
 
 Planned articles are [issues labelled `article`](https://github.com/r-jupyter/r-jupyter.github.io/issues?q=is%3Aissue+label%3Aarticle).
 

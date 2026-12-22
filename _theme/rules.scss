@@ -97,6 +97,31 @@ pre:not(.sourceCode) {
   margin-bottom: 1.25rem;
 }
 
+// The honeycomb of the features: a gold edge says which one a click opens.
+.rj-honeycomb {
+  display: block;
+  height: auto;
+  margin: 0.5rem auto 2rem;
+  max-width: 34rem;
+  width: 100%;
+
+  a {
+    outline: none;
+  }
+
+  polygon {
+    pointer-events: all;
+    stroke: transparent;
+    stroke-linejoin: round;
+    stroke-width: 22;
+  }
+
+  a:hover polygon,
+  a:focus-visible polygon {
+    stroke: #d9b23a;
+  }
+}
+
 .rj-features {
   display: grid;
   gap: 1rem;
