@@ -164,6 +164,30 @@ pre:not(.sourceCode) {
   font-size: 0.85em;
 }
 
+// Under the photograph of a post: its credit, and on the right, how it was
+// found. As on tada.science.
+
+.photo-credit {
+  color: var(--bs-secondary-color);
+  display: flow-root;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  margin-top: -0.5rem;
+}
+
+.photo-credit p {
+  margin: 0;
+}
+
+.photo-credit a,
+.photo-credit code {
+  color: inherit;
+}
+
+.photo-found {
+  float: right;
+}
+
 // Screenshots of JupyterLab, as jupyter.pkgdown::jupyterlab_screenshot()
 // frames them on the packages' sites: the one of the theme that matches
 // the light switch.

@@ -4,7 +4,18 @@ description: "We rebuilt the R kernel for Jupyter on R's own read-eval-print loo
 author: Romain François
 date: 2026-12-22
 categories: [releases, design]
+image: "https://images.unsplash.com/photo-1762604305625-c6a6147be9d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8emV1c3xlbnwwfHx8fDE3OTc5NTY1NTh8MA&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "An ancient Greek temple covered in scaffolding, under a clear blue sky"
+photo:
+  url: "https://unsplash.com/photos/ancient-greek-temple-with-scaffolding-under-clear-sky-I7viNPhosjc?utm_source=iconographe&utm_medium=referral"
+  author: "Po-Hsuan Huang"
 ---
+
+![](https://images.unsplash.com/photo-1762604305625-c6a6147be9d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8emV1c3xlbnwwfHx8fDE3OTc5NTY1NTh8MA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="An ancient Greek temple covered in scaffolding, under a clear blue sky"}
+
+::: photo-credit
+Photo by [Po-Hsuan Huang](https://unsplash.com/@aben20807?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [Found with [`iconographe::unsplash_search("zeus")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
 
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) is a Jupyter kernel for R: the
 program that runs your code when you use R in a notebook. Version 1.0.0 looks
