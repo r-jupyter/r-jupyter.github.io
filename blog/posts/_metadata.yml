@@ -3,3 +3,15 @@
 # about.
 toc: false
 title-block-banner: false
+date-format: "MMM D, YYYY"
+# The avatars of authors, in the header of their posts.
+avatars:
+  "Romain François": /assets/romain.jpeg
+# The header of posts: the photograph, the title, then the date, categories
+# and authors on one line.
+filters:
+  - ../../_blog/post.lua
+format:
+  html:
+    template-partials:
+      - ../../_blog/title-block.html
