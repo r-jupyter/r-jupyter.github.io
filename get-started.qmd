@@ -3,8 +3,8 @@ title: Get started
 description: Try r-jupyter today with the preview, until its packages and extensions are released.
 ---
 
-Nothing in r-jupyter is released yet: most of it needs xeus-r 1.0.0. Until
-then, [the preview](https://github.com/r-jupyter/preview) builds the kernel
+[hera](https://r-jupyter.github.io/hera/) is released. The packages and
+extensions that bring the features are not yet. Until then, [the preview](https://github.com/r-jupyter/preview) builds the kernel
 from source with the R packages and the JupyterLab extensions around it, and
 opens a notebook that shows them.
 
