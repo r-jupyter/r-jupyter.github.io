@@ -7,7 +7,7 @@ project:
 website:
   title: paon.science
   description: "The R in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
-  site-url: https://r-jupyter.github.io
+  site-url: https://paon.science
   repo-url: https://github.com/r-jupyter/r-jupyter.github.io
   favicon: assets/favicon.png
   open-graph: true

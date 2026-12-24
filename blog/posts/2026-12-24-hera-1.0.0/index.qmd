@@ -22,7 +22,7 @@ A notebook is more than a place to run code. It can show pictures, ask
 questions, and put things around your code as well as under it. Much of that has
 been easier to reach from Python than from R.
 
-[hera](https://r-jupyter.github.io/hera/) 1.0.0 is an R package that opens it to
+[hera](https://paon.science/hera/) 1.0.0 is an R package that opens it to
 R. It works with [xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter
 kernel for R, [also in version 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd), and
 it is for anyone who writes R functions that people will use in a notebook. This
@@ -188,7 +188,7 @@ hera it can talk to a JupyterLab extension that does, through a *comm*: a
 channel on which both sides send messages.
 
 Here is a preview of a package we are building that way,
-[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/). It
+[jupyter.notifications](https://paon.science/jupyter.notifications/). It
 shows JupyterLab's own notifications from R. They can follow a computation while
 its cell is still running:
 
@@ -228,7 +228,7 @@ click on the answer runs an R function in your session:
 jupyter.notifications and its JupyterLab extension,
 [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications),
 are still in development, and can change before their first release. Until then,
-[a tour of notifications](https://r-jupyter.github.io/jupyter.notifications/articles/tour.html)
+[a tour of notifications](https://paon.science/jupyter.notifications/articles/tour.html)
 shows more, and [our preview](https://github.com/r-jupyter/preview) lets you try
 them.
 :::
@@ -279,11 +279,11 @@ change `mime_bundle()`, and make it show something of yours.
 
 To go further, in hera's documentation:
 
-- [A peacock in your notebook](https://r-jupyter.github.io/hera/articles/representations.html)
+- [A peacock in your notebook](https://paon.science/hera/articles/representations.html)
   goes further with representations;
-- [Comms](https://r-jupyter.github.io/hera/articles/comms.html) covers both
+- [Comms](https://paon.science/hera/articles/comms.html) covers both
   sides of the conversation;
-- [Frontends](https://r-jupyter.github.io/hera/articles/frontends.html) says how
+- [Frontends](https://paon.science/hera/articles/frontends.html) says how
   to know what a notebook supports.
 
 An idea, or something that's missing?

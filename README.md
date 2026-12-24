@@ -1,11 +1,11 @@
 # r-jupyter.github.io
 
 The website of [r-jupyter](https://github.com/r-jupyter), at
-<https://r-jupyter.github.io>, built with [Quarto](https://quarto.org).
+<https://paon.science>, built with [Quarto](https://quarto.org).
 Design: [r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
 
 The R packages' sites are not here: each package builds its own with
-pkgdown, at `r-jupyter.github.io/<package>/`, with the template
+pkgdown, at `paon.science/<package>/`, with the template
 [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown). This site
 takes the root, and both share the look. The site is organised by feature:
 each pairs an R package with a JupyterLab extension, and its page links to
@@ -97,7 +97,7 @@ only re-run what changed.
 A post can come with a notebook that runs in the browser: it lives in
 [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), which publishes it
 in JupyterLite. Link to
-`https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`,
+`https://paon.science/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`,
 and add a page for the notebook in `demos/`, with an `image` for its card, and
 screenshots of it in JupyterLab, in light and dark.
 
@@ -113,5 +113,5 @@ The `publish` workflow renders the site on every pull request, and deploys
 it to GitHub Pages from `main`.
 
 Open pull requests, drafts included, have a preview online, at
-`https://r-jupyter.github.io/website-preview/pr-<number>/`. It follows them within
+`https://paon.science/website-preview/pr-<number>/`. It follows them within
 15 minutes or so: see [r-jupyter/website-preview](https://github.com/r-jupyter/website-preview).

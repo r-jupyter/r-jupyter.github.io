@@ -135,7 +135,7 @@ things:
 - **The kernel** contains its R code, and works by itself. It no longer needs
   [evaluate](https://github.com/r-lib/evaluate), [IRdisplay](https://github.com/IRkernel/IRdisplay) 
   or [repr](https://github.com/IRkernel/repr).
-- **[hera](https://r-jupyter.github.io/hera/)** is a package for whoever wants
+- **[hera](https://paon.science/hera/)** is a package for whoever wants
   to do more: show objects richly, or talk with JupyterLab.
   [hera 1.0.0: extend Jupyter from R](../2026-12-24-hera-1.0.0/index.qmd) is a
   tour of it.

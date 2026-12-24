@@ -5,7 +5,7 @@ Instructions for coding agents and contributors.
 ## What this is
 
 The Quarto website of r-jupyter, served at the root of
-<https://r-jupyter.github.io>. Design:
+<https://paon.science>. Design:
 [r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
 The README says what is where.
 

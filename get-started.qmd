@@ -16,7 +16,7 @@ listing:
 ---
 
 The kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r), and
-[hera](https://r-jupyter.github.io/hera/), the package that the others build on,
+[hera](https://paon.science/hera/), the package that the others build on,
 are released, in version 1.0.0. With [Pixi](https://pixi.sh):
 
 ```bash

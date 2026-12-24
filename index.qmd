@@ -54,7 +54,7 @@ the other.
 Data frames as tables, htmltools tags as HTML, and a panel to choose how
 values are shown.
 
-[jupyter.display](https://r-jupyter.github.io/jupyter.display/) ·
+[jupyter.display](https://paon.science/jupyter.display/) ·
 [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display)
 :::
 
@@ -63,7 +63,7 @@ values are shown.
 `notify("Model fitted")` shows JupyterLab's own toasts, while the cell is
 still running.
 
-[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/) ·
+[jupyter.notifications](https://paon.science/jupyter.notifications/) ·
 [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications)
 :::
 
@@ -72,7 +72,7 @@ still running.
 `status_item("Fitting")` shows an item in JupyterLab's status bar, and
 updates it while the code runs.
 
-[jupyter.statusbar](https://r-jupyter.github.io/jupyter.statusbar/) ·
+[jupyter.statusbar](https://paon.science/jupyter.statusbar/) ·
 [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar)
 :::
 
@@ -81,7 +81,7 @@ updates it while the code runs.
 How far the code got, as a thin bar on the cell that runs it, as a
 notification, or in the status bar.
 
-[jupyter.progress](https://r-jupyter.github.io/jupyter.progress/) ·
+[jupyter.progress](https://paon.science/jupyter.progress/) ·
 [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress)
 
 [Additional feature]{.rj-status}
@@ -114,7 +114,7 @@ protocol as ipywidgets.
 
 - **[xeus-r](https://github.com/jupyter-xeus/xeus-r)** runs R code and speaks
   the Jupyter protocol. It provides capabilities, not products.
-- **[hera](https://r-jupyter.github.io/hera/)** is the R API that packages
+- **[hera](https://paon.science/hera/)** is the R API that packages
   use to reach the kernel: rich representations, `display()`, comms.
 - **R packages on hera** and **JupyterLab extensions** build the features.
   Extensions tell R what they support through

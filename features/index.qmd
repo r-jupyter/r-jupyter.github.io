@@ -37,7 +37,7 @@ are shown; tables and HTML need no extension.
 
 | | |
 |---|---|
-| R | [jupyter.display](https://r-jupyter.github.io/jupyter.display/) |
+| R | [jupyter.display](https://paon.science/jupyter.display/) |
 | JupyterLab | [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display), optional |
 | Status | core |
 
@@ -49,7 +49,7 @@ is still running and without writing to its output, and
 
 | | |
 |---|---|
-| R | [jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/) |
+| R | [jupyter.notifications](https://paon.science/jupyter.notifications/) |
 | JupyterLab | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Status | core |
 
@@ -61,7 +61,7 @@ use it too.
 
 | | |
 |---|---|
-| R | [jupyter.statusbar](https://r-jupyter.github.io/jupyter.statusbar/) |
+| R | [jupyter.statusbar](https://paon.science/jupyter.statusbar/) |
 | JupyterLab | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 | Status | core |
 
@@ -71,15 +71,15 @@ The progress of R code as a thin bar on the cell that runs it, for any code
 that reports it with [progressr](https://progressr.futureverse.org),
 [cli](https://cli.r-lib.org) or purrr's `.progress = TRUE`.
 `jupyter::setup("progress")` turns it on. It can also show [as a
-notification](https://r-jupyter.github.io/jupyter.notifications/articles/progress.html),
+notification](https://paon.science/jupyter.notifications/articles/progress.html),
 which says how the computation ended, and [in the status
-bar](https://r-jupyter.github.io/jupyter.statusbar/articles/progress.html):
-[Showing progress](https://r-jupyter.github.io/jupyter.progress/articles/progress.html)
+bar](https://paon.science/jupyter.statusbar/articles/progress.html):
+[Showing progress](https://paon.science/jupyter.progress/articles/progress.html)
 says how to choose.
 
 | | |
 |---|---|
-| R | [jupyter.progress](https://r-jupyter.github.io/jupyter.progress/) |
+| R | [jupyter.progress](https://paon.science/jupyter.progress/) |
 | JupyterLab | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
 | Status | additional |
 
@@ -113,7 +113,7 @@ shown and resolved from the notebook.
 
 | | |
 |---|---|
-| R | [jupyter.conflicted](https://r-jupyter.github.io/jupyter.conflicted/) |
+| R | [jupyter.conflicted](https://paon.science/jupyter.conflicted/) |
 | JupyterLab | [jupyterlab-r-conflicted](https://github.com/r-jupyter/jupyterlab-r-conflicted) |
 | Status | additional, an experiment |
 
@@ -122,9 +122,9 @@ shown and resolved from the notebook.
 Not features of their own, but what the features stand on:
 
 - [xeus-r](https://github.com/jupyter-xeus/xeus-r), the kernel;
-- [hera](https://r-jupyter.github.io/hera/), the R API through which packages
+- [hera](https://paon.science/hera/), the R API through which packages
   reach the kernel;
-- [jupyter](https://r-jupyter.github.io/jupyter/), which attaches the core
+- [jupyter](https://paon.science/jupyter/), which attaches the core
   packages, and [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
   which installs their extensions;
 - [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),

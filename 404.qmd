@@ -6,5 +6,5 @@ toc: false
 This page doesn't exist, or not anymore.
 
 The packages' own sites live under their names, such as
-[r-jupyter.github.io/hera](https://r-jupyter.github.io/hera/). From
+[paon.science/hera](https://paon.science/hera/). From
 [the home page](/index.html), the menus lead to all of them.
