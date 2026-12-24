@@ -12,6 +12,14 @@ palettes a class, and says how to show it, with hera's `mime_types()` and
 
 From the article [hera 1.0.0: extend Jupyter from R](../blog/posts/2026-12-24-hera-1.0.0/index.qmd).
 
+::: {.rj-screenshot .rj-screenshot-light}
+![](palettes-light.png){fig-alt="A JupyterLab notebook. Two cells define the color_palette class and how to show it. Then rainbow(20), terrain.colors(20) and hcl.colors(20) each show as a strip of twenty colored squares."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme. Two cells define the color_palette class and how to show it. Then rainbow(20), terrain.colors(20) and hcl.colors(20) each show as a strip of twenty colored squares."}
+:::
+
 ## In your browser
 
 [Open the notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=palettes.ipynb){.btn .btn-primary}

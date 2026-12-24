@@ -91,7 +91,8 @@ A post can come with a notebook that runs in the browser: it lives in
 [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), which publishes it
 in JupyterLite. Link to
 `https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`,
-and add a page for the notebook in `demos/`, with an `image` for its card.
+and add a page for the notebook in `demos/`, with an `image` for its card, and
+screenshots of it in JupyterLab, in light and dark.
 
 ## Publishing
 

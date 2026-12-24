@@ -11,6 +11,14 @@ ggplot2, in the size you choose.
 
 From the article [xeus-r 1.0.0: your cells run in R's own console](../blog/posts/2026-12-24-xeus-r-1.0.0/index.qmd).
 
+::: {.rj-screenshot .rj-screenshot-light}
+![](xeus-r-light.png){fig-alt="A JupyterLab notebook. A cell summarises mtcars with dplyr, and shows a tibble. Then two options set the size of plots, and a cell draws a boxplot of insect counts by spray."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](xeus-r-dark.png){fig-alt="A JupyterLab notebook in the dark theme. A cell summarises mtcars with dplyr, and shows a tibble. Then two options set the size of plots, and a cell draws a boxplot of insect counts by spray."}
+:::
+
 ## In your browser
 
 [Open the notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb){.btn .btn-primary}
