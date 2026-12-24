@@ -266,7 +266,7 @@ are released:
 You don't need to be part of r-jupyter to build on hera. If there is something
 you have always wanted a notebook to do for R, you can now write it as a
 package. You might also need to write a JupyterLab extension: documentation on how
-to do that, specific to R, [is on the way](/develop/index.qmd).
+to do that, specific to R, [is on the way](https://github.com/r-jupyter/roadmap/issues/33).
 
 ## Get started
 
