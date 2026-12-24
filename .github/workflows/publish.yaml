@@ -32,11 +32,13 @@ jobs:
           pixi-version: v0.86.0
           run-install: false
 
-      # The notebook of the article on xeus-r 1.0.0, in JupyterLite, next to it.
-      - name: Build the article's JupyterLite
+      # The notebooks of articles, each in a JupyterLite next to its article.
+      - name: Build the JupyterLite of articles
         run: |
-          post=blog/posts/2026-12-24-xeus-r-1.0.0
-          pixi run --locked --manifest-path "$post/_lite/pixi.toml" build "$PWD/_site/$post/lite"
+          for lite in blog/posts/*/_lite; do
+            post=$(dirname "$lite")
+            pixi run --locked --manifest-path "$lite/pixi.toml" build "$PWD/_site/$post/lite"
+          done
 
       - uses: actions/upload-pages-artifact@v4
         with:

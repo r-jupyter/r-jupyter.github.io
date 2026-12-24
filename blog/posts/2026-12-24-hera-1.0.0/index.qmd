@@ -257,6 +257,10 @@ xeus-r comes with it:
 mamba create -n xeus-r -c conda-forge xeus-r jupyterlab
 ```
 
+Or try it with nothing to install:
+[the color palettes of this article](lite/lab/index.html?path=palettes.ipynb), in
+a notebook that opens in JupyterLite and runs R in your browser.
+
 Then, in hera's documentation:
 
 - [A peacock in your notebook](https://r-jupyter.github.io/hera/articles/representations.html)
