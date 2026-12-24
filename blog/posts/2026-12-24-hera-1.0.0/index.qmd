@@ -28,48 +28,66 @@ in a notebook. This is a tour, from the inside of a cell outwards.
 
 ## Show your objects your way
 
-Here is a small class for a set of colours. In a console, it can only print
-their codes:
+R comes with functions that make color palettes, such as `rainbow()` and
+`terrain.colors()`. They return the codes of the colors. Here is a small class
+for them, which in a console can only print these codes:
 
 ```r
-swatches <- function(...) structure(c(...), class = "swatches")
+color_palette <- function(colors) structure(colors, class = "color_palette")
 
-print.swatches <- function(x, ...) cat("<swatches>", unclass(x), "\n")
+print.color_palette <- function(x, ...) cat("<color_palette>", unclass(x), "\n")
 ```
 
-In a notebook, we would rather see the colours. That takes two methods:
+In a notebook, we would rather see the colors. That takes two methods:
 `mime_types()` says which formats the object can be shown in, and
 `mime_bundle()` makes them.
 
 ```r
 library(hera)
 
-mime_types.swatches <- function(x) c("text/plain", "text/html")
+mime_types.color_palette <- function(x) c("text/plain", "text/html")
 
-mime_bundle.swatches <- function(x, mimetypes = mime_types(x), ...) {
-  boxes <- sprintf(
-    '<span style="display:inline-block; width:3em; height:3em; background:%s"></span>',
-    x
-  )
+mime_bundle.color_palette <- function(x, mimetypes = mime_types(x), ...) {
+  style <- "display:inline-block; width:3em; height:3em; background:"
+  boxes <- sprintf('<span title="%s" style="%s%s"></span>', x, style, x)
   list(
     data = list(
       "text/plain" = paste(x, collapse = " "),
-      "text/html" = paste(boxes, collapse = "")
+      "text/html" = paste0("<div>", paste(boxes, collapse = ""), "</div>")
     ),
     metadata = list()
   )
 }
 ```
 
-Now a cell that ends with some swatches shows them:
+Now a cell that ends with a palette shows it:
 
 ```r
-swatches("#f37726", "#1b7a5e", "#7fd6a4", "#d9b23a", "#2f73c8")
+color_palette(rainbow(8))
 ```
 
 ```{=html}
-<p role="img" aria-label="Five coloured squares: orange, teal, mint, gold and blue"><span style="display:inline-block; width:3em; height:3em; background:#f37726"></span><span style="display:inline-block; width:3em; height:3em; background:#1b7a5e"></span><span style="display:inline-block; width:3em; height:3em; background:#7fd6a4"></span><span style="display:inline-block; width:3em; height:3em; background:#d9b23a"></span><span style="display:inline-block; width:3em; height:3em; background:#2f73c8"></span></p>
+<div class="mb-3" role="img" aria-label="Eight colored squares, the palette of rainbow(): red, amber, lime, green, cyan, blue, purple and pink"><div><span title="#FF0000" style="display:inline-block; width:3em; height:3em; background:#FF0000"></span><span title="#FFBF00" style="display:inline-block; width:3em; height:3em; background:#FFBF00"></span><span title="#80FF00" style="display:inline-block; width:3em; height:3em; background:#80FF00"></span><span title="#00FF40" style="display:inline-block; width:3em; height:3em; background:#00FF40"></span><span title="#00FFFF" style="display:inline-block; width:3em; height:3em; background:#00FFFF"></span><span title="#0040FF" style="display:inline-block; width:3em; height:3em; background:#0040FF"></span><span title="#8000FF" style="display:inline-block; width:3em; height:3em; background:#8000FF"></span><span title="#FF00BF" style="display:inline-block; width:3em; height:3em; background:#FF00BF"></span></div></div>
 ```
+
+```r
+color_palette(terrain.colors(8))
+```
+
+```{=html}
+<div class="mb-3" role="img" aria-label="Eight colored squares, the palette of terrain.colors(): from green, through yellow and tan, to light gray"><div><span title="#00A600" style="display:inline-block; width:3em; height:3em; background:#00A600"></span><span title="#3EBB00" style="display:inline-block; width:3em; height:3em; background:#3EBB00"></span><span title="#8BD000" style="display:inline-block; width:3em; height:3em; background:#8BD000"></span><span title="#E6E600" style="display:inline-block; width:3em; height:3em; background:#E6E600"></span><span title="#E9BD3A" style="display:inline-block; width:3em; height:3em; background:#E9BD3A"></span><span title="#ECB176" style="display:inline-block; width:3em; height:3em; background:#ECB176"></span><span title="#EFC2B3" style="display:inline-block; width:3em; height:3em; background:#EFC2B3"></span><span title="#F2F2F2" style="display:inline-block; width:3em; height:3em; background:#F2F2F2"></span></div></div>
+```
+
+Point at a square, and a popup gives the code of its color. This is how the
+palettes look in JupyterLab:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](palettes-light.png){fig-alt="A JupyterLab notebook with two cells, color_palette(rainbow(8)) and color_palette(terrain.colors(8)). Under each, its palette shows as a strip of eight colored squares."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme, with two cells, color_palette(rainbow(8)) and color_palette(terrain.colors(8)). Under each, its palette shows as a strip of eight colored squares."}
+:::
 
 The notebook receives both formats, and picks the richest one it can show. HTML
 is only one choice: SVG, PNG, Markdown and LaTeX work the same way. You don't
@@ -82,28 +100,49 @@ don't need it.
 ## React to what happens
 
 A package can also respond when a cell fails. `on_uncaught_error()` calls your
-function for each error that ends a cell. This one gives a hint:
+function for the errors that end a cell: all of them, or those of the classes
+you ask for.
+
+Take a typo in dplyr's `summarise()`. The error it throws is of class
+`rlang_error`, and carries more than a message: `call` is the call to
+`summarise()`, and `parent` is the error that R found inside. That is enough to
+give a hint:
 
 ```r
-on_uncaught_error(function(condition) {
-  if (grepl("could not find function", conditionMessage(condition))) {
+on_uncaught_error(class = "rlang_error", function(condition) {
+  reason <- conditionMessage(condition$parent %||% condition)
+  in_summarise <- rlang::is_call(condition$call, "summarise")
+  if (in_summarise && grepl("^object .* not found", reason)) {
     display_data(list(
-      "text/markdown" = "Did you attach the package with `library()`?"
+      "text/markdown" = "Is it a column of your data? `names()` lists them."
     ))
   }
 })
 ```
 
-From then on, calling `ggplot()` too early shows the hint, then the error:
+From then on, a misspelled column shows the hint, then the error:
 
-> Did you attach the package with `library()`?
+```r
+library(dplyr)
 
+mtcars |>
+  group_by(cyl) |>
+  summarise(mpg = mean(mgp))
 ```
-Error in ggplot(mtcars) : could not find function "ggplot"
+
+> Is it a column of your data? `names()` lists them.
+
+```{=html}
+<pre><code><strong><span style="color:#b27d12">Error</span> in `summarise()` at cell-3.R:3:1:</strong>
+<span style="color:#258f8f">ℹ</span> In argument: `mpg = mean(mgp)`.
+<span style="color:#258f8f">ℹ</span> In group 1: `cyl = 4`.
+<strong>Caused by error:</strong>
+<span style="color:#b27d12">!</span> object 'mgp' not found
+<span style="opacity:0.7">Run `rlang::last_trace()` to see where the error occurred.</span></code></pre>
 ```
 
-A package would more likely do this for its own errors, by their class:
-`on_uncaught_error(handler, class = "my_package_error")`.
+A package would more likely do this for its own errors, with a class of their
+own: `on_uncaught_error(handler, class = "my_package_error")`.
 
 ## Reach beyond the cell
 
@@ -160,13 +199,13 @@ None of this needs a notebook to be tested. `local_mock_kernel()` stands in for
 the kernel during a test, and records what your code would have sent:
 
 ```r
-test_that("swatches are shown as HTML", {
+test_that("palettes are shown as HTML", {
   kernel <- local_mock_kernel()
 
-  display(swatches("#1b7a5e"))
+  display(color_palette(terrain.colors(3)))
 
   html <- kernel$outputs()[[1]]$data[["text/html"]]
-  expect_match(html, "#1b7a5e")
+  expect_match(html, "#00A600")
 })
 ```
 
