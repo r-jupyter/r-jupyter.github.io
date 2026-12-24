@@ -101,6 +101,11 @@ in JupyterLite. Link to
 and add a page for the notebook in `demos/`, with an `image` for its card, and
 screenshots of it in JupyterLab, in light and dark.
 
+Its page also opens it in [Notebook.link](https://notebook.link), at
+`https://notebook.link/github/r-jupyter/notebooks/commit/<commit>/?path=1.0.0/files/<notebook>.ipynb`.
+The link names a commit, so that the notebook and its packages stay as they were.
+The logo in that button, `assets/notebook-link.svg`, belongs to QuantStack.
+
 ## Publishing
 
 The `publish` workflow renders the site on every pull request, and deploys

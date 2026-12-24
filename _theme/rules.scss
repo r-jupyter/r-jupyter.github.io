@@ -182,6 +182,52 @@ pre:not(.sourceCode) {
   overflow: hidden;
 }
 
+// The buttons that open a demo notebook.
+.rj-open p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn {
+    align-items: center;
+    display: inline-flex;
+  }
+}
+
+// In the colors of Notebook.link, with its logo.
+.btn.rj-notebook-link {
+  align-items: center;
+  background: #1f295c;
+  border-color: #1f295c;
+  color: #fff;
+  display: inline-flex;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-top: 0;
+
+  &::before {
+    align-self: stretch;
+    aspect-ratio: 1;
+    background: url("/assets/notebook-link.svg") center / cover;
+    content: "";
+    min-height: 2.4rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: #2c3a80;
+    border-color: #f6f07e;
+    color: #fff;
+  }
+}
+
+[data-bs-theme="dark"] .btn.rj-notebook-link,
+.quarto-dark .btn.rj-notebook-link {
+  border-color: #5b69b8;
+}
+
 // The related articles, at the end of a post (_blog/post.lua).
 .rj-related {
   display: grid;
