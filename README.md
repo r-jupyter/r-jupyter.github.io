@@ -21,10 +21,11 @@ both.
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
 | `_blog/` | The header of posts: `title-block.html`, and `post.lua`, which fills it |
+| `_honeycomb.qmd` | The features as a honeycomb, included in the home page and in articles: in grey until their package is released |
 | `_quarto.yml` | Navigation bar, footer, theme |
 | `_theme/` | The peacock theme: `light.scss`, `dark.scss`, and `rules.scss` for both |
 | `assets/` | The logo, from r-jupyter/.github, and the feathers and the eye, from jupyter.pkgdown |
-| `assets/hexes/` | The logos of the packages, copies of their `man/figures/logo.svg`, for the honeycomb of the home page. `dev/logo/` of [jupyter](https://github.com/r-jupyter/jupyter) draws them |
+| `assets/hexes/` | The logos of the packages, copies of their `man/figures/logo.svg`, for `_honeycomb.qmd`. `dev/logo/` of [jupyter](https://github.com/r-jupyter/jupyter) draws them |
 
 Planned articles are [issues labelled `article`](https://github.com/r-jupyter/r-jupyter.github.io/issues?q=is%3Aissue+label%3Aarticle).
 

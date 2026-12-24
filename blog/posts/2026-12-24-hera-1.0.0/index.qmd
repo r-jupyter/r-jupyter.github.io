@@ -245,7 +245,10 @@ see how far it goes: errors as panels, data frames as tables, progress on the
 cell that runs, items in the status bar, live htmlwidgets. Each is an ordinary R
 package on hera, most with a JupyterLab extension. They are not released yet.
 They come next, one after the other, and you can follow them in
-[Features](/features/index.qmd).
+[Features](/features/index.qmd). Here they are, around hera, in grey until they
+are released:
+
+{{< include /_honeycomb.qmd >}}
 
 You don't need to be part of r-jupyter to build on hera. If there is something
 you have always wanted a notebook to do for R, you can now write it as a
