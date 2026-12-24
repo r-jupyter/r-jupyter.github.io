@@ -94,9 +94,21 @@ palettes look in JupyterLab:
 nothing to install: the notebook opens in JupyterLite.
 
 The notebook receives both formats, and picks the richest one it can show. HTML
-is only one choice: SVG, PNG, Markdown and LaTeX work the same way. You don't
-have to wait for the end of the cell either: `display()` shows an object at any
-point, such as at each step of a loop.
+is only one choice: SVG, PNG, Markdown and LaTeX work the same way.
+
+When a palette is the value of a cell, the kernel calls these two methods.
+`display()` calls them too, to show an object at any point, such as at each step
+of a loop:
+
+```r
+for (n in c(5, 10, 20)) {
+  display(color_palette(hcl.colors(n)))
+}
+```
+
+```{=html}
+<div class="mb-3" role="img" aria-label="Three strips of colored squares, one under the other, from dark purple, through blue and green, to yellow: the palettes of hcl.colors() with 5, 10 and 20 colors"><div><span title="#4B0055" style="display:inline-block; width:1.5em; height:1.5em; background:#4B0055"></span><span title="#00588B" style="display:inline-block; width:1.5em; height:1.5em; background:#00588B"></span><span title="#009B95" style="display:inline-block; width:1.5em; height:1.5em; background:#009B95"></span><span title="#53CC67" style="display:inline-block; width:1.5em; height:1.5em; background:#53CC67"></span><span title="#FDE333" style="display:inline-block; width:1.5em; height:1.5em; background:#FDE333"></span></div><div><span title="#4B0055" style="display:inline-block; width:1.5em; height:1.5em; background:#4B0055"></span><span title="#422C70" style="display:inline-block; width:1.5em; height:1.5em; background:#422C70"></span><span title="#185086" style="display:inline-block; width:1.5em; height:1.5em; background:#185086"></span><span title="#007094" style="display:inline-block; width:1.5em; height:1.5em; background:#007094"></span><span title="#008E98" style="display:inline-block; width:1.5em; height:1.5em; background:#008E98"></span><span title="#00A890" style="display:inline-block; width:1.5em; height:1.5em; background:#00A890"></span><span title="#00BE7D" style="display:inline-block; width:1.5em; height:1.5em; background:#00BE7D"></span><span title="#6CD05E" style="display:inline-block; width:1.5em; height:1.5em; background:#6CD05E"></span><span title="#BBDD38" style="display:inline-block; width:1.5em; height:1.5em; background:#BBDD38"></span><span title="#FDE333" style="display:inline-block; width:1.5em; height:1.5em; background:#FDE333"></span></div><div><span title="#4B0055" style="display:inline-block; width:1.5em; height:1.5em; background:#4B0055"></span><span title="#491562" style="display:inline-block; width:1.5em; height:1.5em; background:#491562"></span><span title="#432A6F" style="display:inline-block; width:1.5em; height:1.5em; background:#432A6F"></span><span title="#383B7A" style="display:inline-block; width:1.5em; height:1.5em; background:#383B7A"></span><span title="#214C85" style="display:inline-block; width:1.5em; height:1.5em; background:#214C85"></span><span title="#005C8D" style="display:inline-block; width:1.5em; height:1.5em; background:#005C8D"></span><span title="#006B93" style="display:inline-block; width:1.5em; height:1.5em; background:#006B93"></span><span title="#007A96" style="display:inline-block; width:1.5em; height:1.5em; background:#007A96"></span><span title="#008898" style="display:inline-block; width:1.5em; height:1.5em; background:#008898"></span><span title="#009597" style="display:inline-block; width:1.5em; height:1.5em; background:#009597"></span><span title="#00A193" style="display:inline-block; width:1.5em; height:1.5em; background:#00A193"></span><span title="#00AD8D" style="display:inline-block; width:1.5em; height:1.5em; background:#00AD8D"></span><span title="#00B884" style="display:inline-block; width:1.5em; height:1.5em; background:#00B884"></span><span title="#00C279" style="display:inline-block; width:1.5em; height:1.5em; background:#00C279"></span><span title="#46CA6B" style="display:inline-block; width:1.5em; height:1.5em; background:#46CA6B"></span><span title="#76D25A" style="display:inline-block; width:1.5em; height:1.5em; background:#76D25A"></span><span title="#9CD948" style="display:inline-block; width:1.5em; height:1.5em; background:#9CD948"></span><span title="#BFDE36" style="display:inline-block; width:1.5em; height:1.5em; background:#BFDE36"></span><span title="#DFE22B" style="display:inline-block; width:1.5em; height:1.5em; background:#DFE22B"></span><span title="#FDE333" style="display:inline-block; width:1.5em; height:1.5em; background:#FDE333"></span></div></div>
+```
 
 In a package, hera can stay in `Suggests`. Your users who never open a notebook
 don't need it.
