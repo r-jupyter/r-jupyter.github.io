@@ -27,19 +27,6 @@ jobs:
       - name: Render
         run: quarto render
 
-      - uses: prefix-dev/setup-pixi@v0.11.3
-        with:
-          pixi-version: v0.86.0
-          run-install: false
-
-      # The notebooks of articles, each in a JupyterLite next to its article.
-      - name: Build the JupyterLite of articles
-        run: |
-          for lite in blog/posts/*/_lite; do
-            post=$(dirname "$lite")
-            pixi run --locked --manifest-path "$lite/pixi.toml" build "$PWD/_site/$post/lite"
-          done
-
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

@@ -205,7 +205,7 @@ With [Pixi](https://pixi.sh), that is all you need: xeus-r comes with R and hera
 Then create a notebook with the **xr** kernel.
 
 Or try it with nothing to install:
-[this notebook](lite/lab/index.html?path=xeus-r.ipynb)
+[this notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb)
 opens in JupyterLite, and runs R in your browser.
 
 If something doesn't behave as it does in R's console, we want to know:

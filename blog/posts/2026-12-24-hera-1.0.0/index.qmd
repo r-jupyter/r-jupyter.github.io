@@ -90,7 +90,7 @@ palettes look in JupyterLab:
 ![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme, with two cells, color_palette(rainbow(20)) and color_palette(terrain.colors(20)). Under each, its palette shows as a strip of twenty colored squares."}
 :::
 
-[You can try it in your browser](lite/lab/index.html?path=palettes.ipynb), with
+[You can try it in your browser](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=palettes.ipynb), with
 nothing to install: the notebook opens in JupyterLite.
 
 The notebook receives both formats, and picks the richest one it can show. HTML

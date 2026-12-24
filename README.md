@@ -86,18 +86,10 @@ Posts don't run code yet. Running R in the xeus-r kernel when the site
 builds is planned; `execute: freeze: auto` is already set, so that CI will
 only re-run what changed.
 
-A post can come with a notebook that runs in the browser: a `_lite/` folder
-next to its `index.qmd`, with the notebook in `files/`, and a `pixi.toml` that
-locks the kernel and its packages. The `publish` workflow builds each of them
-into `lite/`, next to the rendered post, which links to
-`lite/lab/index.html?path=<notebook>.ipynb`. Quarto ignores the folder, so
-after `quarto render`, build them with:
-
-```bash
-for lite in blog/posts/*/_lite; do
-  pixi run --manifest-path "$lite/pixi.toml" build "$PWD/_site/$(dirname "$lite")/lite"
-done
-```
+A post can come with a notebook that runs in the browser: it lives in
+[r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), which publishes it
+in JupyterLite. Link to
+`https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`.
 
 ## Publishing
 
