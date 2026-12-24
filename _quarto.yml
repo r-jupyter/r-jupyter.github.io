@@ -51,8 +51,6 @@ website:
       - text: Blog
         href: blog/index.qmd
     right:
-      - text: Roadmap
-        href: https://github.com/r-jupyter/roadmap
       - text: Preview
         href: https://github.com/r-jupyter/preview
       - icon: github
