@@ -23,8 +23,9 @@ been easier to reach from Python than from R.
 
 [hera](https://r-jupyter.github.io/hera/) 1.0.0 is an R package that opens it to
 R. It works with [xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter
-kernel for R, and it is for anyone who writes R functions that people will use
-in a notebook. This is a tour, from the inside of a cell outwards.
+kernel for R, [also in version 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd), and
+it is for anyone who writes R functions that people will use in a notebook. This
+is a tour, from the inside of a cell outwards.
 
 ## Show your objects your way
 
@@ -147,29 +148,36 @@ own: `on_uncaught_error(handler, class = "my_package_error")`.
 ## Reach beyond the cell
 
 So far, everything appeared under a cell. JupyterLab has much more to offer:
-notifications, a status bar, side panels. R can't draw there by itself, but it
-can talk to a JupyterLab extension that does, through a *comm*: a channel on
-which both sides send messages.
+notifications, a status bar, side panels. R can't draw there by itself, but with
+hera it can talk to a JupyterLab extension that does, through a *comm*: a
+channel on which both sides send messages.
 
-On the R side, that is a few lines:
+Here is a preview of a package we are building that way,
+[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/). It
+shows JupyterLab's own notifications from R. They can follow a computation while
+its cell is still running:
 
 ```r
-comm <- comm_new("hello")
-comm$open(list(text = "Model fitted"))
+library(jupyter.notifications)
+
+n <- notify_progress("Fitting models")
+for (i in 1:10) {
+  Sys.sleep(0.5)
+  n$update(progress = i / 10)
+}
+n$update("Models fitted", type = "success", emoji = "✅")
 ```
 
-And in the extension, in TypeScript, a function receives them:
+::: {.rj-screenshot .rj-screenshot-light}
+![](progress-light.png){fig-alt="A JupyterLab notebook whose cell is still running, and a notification in the corner: Fitting models (60%)."}
+:::
 
-```ts
-kernel.registerCommTarget('hello', (comm, msg) => {
-  Notification.info(msg.content.data.text as string);
-});
-```
+::: {.rj-screenshot .rj-screenshot-dark}
+![](progress-dark.png){fig-alt="A JupyterLab notebook in the dark theme, whose cell is still running, and a notification in the corner: Fitting models (60%)."}
+:::
 
-It works in the other direction too. A click in JupyterLab can call an R
-function, which is what
-[jupyter.notifications](https://r-jupyter.github.io/jupyter.notifications/), one
-of the packages we are building on hera, does here:
+It works in the other direction too. A notification can ask a question, and a
+click on the answer runs an R function in your session:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](actions-light.png){fig-alt="A JupyterLab notebook. A cell calls notify_warning() with two actions, and a notification in the corner asks which data set the analysis should use, with the buttons Sample and Full."}
@@ -179,19 +187,16 @@ of the packages we are building on hera, does here:
 ![](actions-dark.png){fig-alt="A JupyterLab notebook in the dark theme. A cell calls notify_warning() with two actions, and a notification in the corner asks which data set the analysis should use, with the buttons Sample and Full."}
 :::
 
-The question is asked outside the notebook's content, and the answer runs R code
-in your session.
+::: {.callout-note}
+## Not released yet
 
-Not everybody has your extension, so ask before you rely on it. An extension can
-announce what it supports, and then `frontend_has()` tells you:
-
-```r
-if (frontend_has("hello")) {
-  # use the extension
-} else {
-  # say it in the cell instead
-}
-```
+jupyter.notifications and its JupyterLab extension,
+[jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications),
+are still in development, and can change before their first release. Until then,
+[a tour of notifications](https://r-jupyter.github.io/jupyter.notifications/articles/tour.html)
+shows more, and [our preview](https://github.com/r-jupyter/preview) lets you try
+them.
+:::
 
 ## Test it like the rest of your package
 
@@ -227,7 +232,8 @@ package.
 
 ## Get started
 
-hera needs xeus-r 1.0.0. On conda-forge, xeus-r comes with it:
+hera needs [xeus-r 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd). On conda-forge,
+xeus-r comes with it:
 
 ```bash
 mamba create -n xeus-r -c conda-forge xeus-r jupyterlab
