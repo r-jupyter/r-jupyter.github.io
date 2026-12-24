@@ -48,8 +48,6 @@ website:
             href: features/index.qmd#conflicted
       - text: Demo notebooks
         href: demos/index.qmd
-      - text: Develop
-        href: develop/index.qmd
       - text: Blog
         href: blog/index.qmd
     right:
