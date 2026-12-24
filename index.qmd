@@ -1,5 +1,5 @@
 ---
-pagetitle: "r-jupyter: R as a first-class citizen in Jupyter"
+pagetitle: "The R in Jupyter"
 toc: false
 ---
 

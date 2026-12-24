@@ -5,8 +5,8 @@ project:
     - assets/hexes/*.svg
 
 website:
-  title: r-jupyter
-  description: "R as a first-class citizen in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
+  title: paon.science
+  description: "The R in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
   site-url: https://r-jupyter.github.io
   repo-url: https://github.com/r-jupyter/r-jupyter.github.io
   favicon: assets/favicon.png
@@ -18,8 +18,9 @@ website:
   # extension. Items point to sections of features/index.qmd until each
   # feature has a page of its own (features/<name>.qmd).
   navbar:
+    title: 'paon.science<span class="rj-subtitle">: the R in Jupyter</span>'
     logo: assets/logo.svg
-    logo-alt: "r-jupyter: the eye of a peacock feather"
+    logo-alt: "The eye of a peacock feather"
     left:
       - text: Get started
         href: get-started.qmd
@@ -61,7 +62,7 @@ website:
         aria-label: The r-jupyter organisation on GitHub
 
   page-footer:
-    left: "[r-jupyter](https://github.com/r-jupyter): R as a first-class citizen in Jupyter."
+    left: "paon.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
     right: "Built with [Quarto](https://quarto.org). The kernel is [xeus-r](https://github.com/jupyter-xeus/xeus-r)."
 
 format:
