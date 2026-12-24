@@ -17,14 +17,16 @@ both.
 | --- | --- |
 | `index.qmd` | The home page: what r-jupyter is, and its features |
 | `get-started.qmd` | How to try it: the preview today, releases later |
+| `demos.qmd` | The demo notebooks, which are in [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), with their articles |
 | `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
 | `_blog/` | The header of posts: `title-block.html`, and `post.lua`, which fills it |
+| `_honeycomb.qmd` | The features as a honeycomb, included in the home page and in articles: in grey until their package is released |
 | `_quarto.yml` | Navigation bar, footer, theme |
 | `_theme/` | The peacock theme: `light.scss`, `dark.scss`, and `rules.scss` for both |
 | `assets/` | The logo, from r-jupyter/.github, and the feathers and the eye, from jupyter.pkgdown |
-| `assets/hexes/` | The logos of the packages, copies of their `man/figures/logo.svg`, for the honeycomb of the home page. `dev/logo/` of [jupyter](https://github.com/r-jupyter/jupyter) draws them |
+| `assets/hexes/` | The logos of the packages, copies of their `man/figures/logo.svg`, for `_honeycomb.qmd`. `dev/logo/` of [jupyter](https://github.com/r-jupyter/jupyter) draws them |
 
 Planned articles are [issues labelled `article`](https://github.com/r-jupyter/r-jupyter.github.io/issues?q=is%3Aissue+label%3Aarticle).
 
@@ -65,7 +67,16 @@ Photo by [Photographer](...) on [Unsplash](...) [🔍 [`iconographe::unsplash_se
 ```
 
 The same address in `image`, in the front matter, shows it in the blog's list.
-Authors show with a picture when `blog/posts/_metadata.yml` has one for them.
+Authors show with a picture and a link when `blog/posts/_metadata.yml` has them,
+in `avatars` and `author-urls`. A post with several authors lists them, and can
+give a link of its own:
+
+```yaml
+author:
+  - Romain François
+  - name: Second Author
+    url: https://example.com
+```
 
 Categories: one of `releases`, `design` or `demos`, then the features the
 post is about. Screenshots of JupyterLab go next to the post, in light and
@@ -75,6 +86,12 @@ dark, as the packages' sites show them: see `.rj-screenshot` in
 Posts don't run code yet. Running R in the xeus-r kernel when the site
 builds is planned; `execute: freeze: auto` is already set, so that CI will
 only re-run what changed.
+
+A post can come with a notebook that runs in the browser: it lives in
+[r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), which publishes it
+in JupyterLite. Link to
+`https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`,
+and add the notebook to `demos.qmd`.
 
 ## Publishing
 
