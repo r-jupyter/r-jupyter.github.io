@@ -15,9 +15,7 @@ pixi run jupyter lab
 ```
 
 xeus-r comes with R and hera. Create a notebook with the **xr** kernel. Or try it
-with nothing to install:
-[the article on xeus-r 1.0.0](blog/posts/2026-12-24-xeus-r-1.0.0/index.qmd#try-it)
-has a notebook that runs in your browser.
+with nothing to install: the [demo notebooks](demos/index.qmd) run in your browser.
 
 The packages and the JupyterLab extensions of the
 [features](features/index.qmd) are not released yet. Until they are,

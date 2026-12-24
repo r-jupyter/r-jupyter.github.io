@@ -194,19 +194,13 @@ have the complete list of changes.
 
 ## Try it
 
-```bash
-pixi init --channel conda-forge xeus-r-notebooks
-cd xeus-r-notebooks
-pixi add xeus-r jupyterlab
-pixi run jupyter lab
-```
+Start with [the demo notebook](/demos/xeus-r.qmd): data structures, a tibble, and
+plots with base graphics and ggplot2. Run it in your browser, with nothing to
+install, or on your computer with the few commands that its page gives.
 
-With [Pixi](https://pixi.sh), that is all you need: xeus-r comes with R and hera.
-Then create a notebook with the **xr** kernel.
-
-Or try it with nothing to install:
-[this notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb)
-opens in JupyterLite, and runs R in your browser.
+Then try the examples of this article in it: add a cell, call a function that
+fails, and ask for its `traceback()`. For notebooks of your own,
+[Get started](/get-started.qmd) says how to install xeus-r.
 
 If something doesn't behave as it does in R's console, we want to know:
 [open an issue](https://github.com/jupyter-xeus/xeus-r/issues). 
