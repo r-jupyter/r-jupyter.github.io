@@ -23,9 +23,9 @@
       $for(post-authors)$
       <span class="rj-post-author">
         $if(it.avatar)$<img src="$it.avatar$" alt="">$endif$
-        <span>$if(it.url)$<a href="$it.url$">$it.name$</a>$else$$it.name$$endif$$if(it.comma)$,$endif$</span>
+        $it.name$
       </span>
-      $if(it.and)$and$endif$
+      $sep$ and
       $endfor$
     </div>
     $endif$
