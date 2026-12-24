@@ -256,14 +256,13 @@ package.
 
 ## Get started
 
-hera needs [xeus-r 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd). On conda-forge,
-xeus-r comes with it:
+Start with the palettes of this article: they have
+[a demo notebook](/demos/palettes.qmd). Run it in your browser, or on your
+computer with the few commands that its page gives. They install
+[xeus-r 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd), which comes with hera. Then
+change `mime_bundle()`, and make it show something of yours.
 
-```bash
-mamba create -n xeus-r -c conda-forge xeus-r jupyterlab
-```
-
-Then, in hera's documentation:
+To go further, in hera's documentation:
 
 - [A peacock in your notebook](https://r-jupyter.github.io/hera/articles/representations.html)
   goes further with representations;
