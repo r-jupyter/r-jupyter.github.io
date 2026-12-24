@@ -22,10 +22,7 @@ From the article [hera 1.0.0: extend Jupyter from R](../blog/posts/2026-12-24-he
 
 ## In your browser
 
-::: {.rj-open}
-[Open in JupyterLite](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=palettes.ipynb){.btn .btn-primary}
-[Open in Notebook.link](https://notebook.link/github/r-jupyter/notebooks/commit/6aa5f854d7b673ed7409f62056ccf5d68c948875/?path=1.0.0/files/palettes.ipynb){.btn .rj-notebook-link}
-:::
+{{< include _open-palettes.qmd >}}
 
 Nothing to install: R and the packages it needs are already there. Run the cells
 in order, with Shift+Enter.

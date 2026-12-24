@@ -22,10 +22,7 @@ From the article [xeus-r 1.0.0: your cells run in R's own console](../blog/posts
 
 ## In your browser
 
-::: {.rj-open}
-[Open in JupyterLite](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb){.btn .btn-primary}
-[Open in Notebook.link](https://notebook.link/github/r-jupyter/notebooks/commit/6aa5f854d7b673ed7409f62056ccf5d68c948875/?path=1.0.0/files/xeus-r.ipynb){.btn .rj-notebook-link}
-:::
+{{< include _open-xeus-r.qmd >}}
 
 Nothing to install: R and the packages it needs are already there. Run the cells
 in order, with Shift+Enter.

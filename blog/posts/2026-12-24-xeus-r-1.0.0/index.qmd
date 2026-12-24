@@ -197,8 +197,10 @@ have the complete list of changes.
 
 Start with [the demo notebook](/demos/xeus-r.qmd): data structures, a tibble,
 plots with base graphics and ggplot2, and the error of this article, with its
-`traceback()`. Run it in your browser, with nothing to install, or on your
-computer with the few commands that its page gives.
+`traceback()`. Run it on your computer with the few commands that its page gives,
+or in your browser, with nothing to install:
+
+{{< include /demos/_open-xeus-r.qmd >}}
 
 For notebooks of your own, [Get started](/get-started.qmd) says how to install
 xeus-r.
