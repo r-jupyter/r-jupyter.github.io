@@ -17,6 +17,7 @@ both.
 | --- | --- |
 | `index.qmd` | The home page: what r-jupyter is, and its features |
 | `get-started.qmd` | How to try it: the preview today, releases later |
+| `demos.qmd` | The demo notebooks, which are in [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), with their articles |
 | `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
@@ -89,7 +90,8 @@ only re-run what changed.
 A post can come with a notebook that runs in the browser: it lives in
 [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks), which publishes it
 in JupyterLite. Link to
-`https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`.
+`https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=<notebook>.ipynb`,
+and add the notebook to `demos.qmd`.
 
 ## Publishing
 
