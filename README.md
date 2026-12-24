@@ -98,3 +98,7 @@ screenshots of it in JupyterLab, in light and dark.
 
 The `publish` workflow renders the site on every pull request, and deploys
 it to GitHub Pages from `main`.
+
+Open pull requests, drafts included, have a preview online, at
+`https://r-jupyter.github.io/website-preview/pr-<number>/`. It follows them within
+15 minutes or so: see [r-jupyter/website-preview](https://github.com/r-jupyter/website-preview).
