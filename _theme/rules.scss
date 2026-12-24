@@ -12,15 +12,18 @@
   border-top: 3px solid transparent;
 }
 
-// The colors of the eye of a feather, as a line, on the night of the logo.
-#quarto-header > .navbar {
+// The colors of the eye of a feather, as a line, on the night of the logo: for
+// the navbar and the footer.
+:root {
   --rj-plumage: linear-gradient(90deg, #1f9e90, #2766bd 35%, #1f9e90 60%, #f2b632 82%, #f37726) top / 100% 3px no-repeat border-box;
+}
 
+#quarto-header > .navbar {
   background: var(--rj-plumage), linear-gradient(90deg, #06161f, #0f3441) border-box;
 }
 
 // A feather lies in the navbar, where there is room for it.
-@media (min-width: 1200px) {
+@media (min-width: 992px) {
   #quarto-header > .navbar {
     background:
       var(--rj-plumage),
@@ -125,7 +128,36 @@ pre:not(.sourceCode) {
 }
 
 .nav-footer {
-  border-top: 1px solid var(--rj-border);
+  align-items: center;
+  background:
+    var(--rj-plumage),
+    url("/assets/footer-fan.svg") bottom center / auto 56px no-repeat,
+    linear-gradient(90deg, #06161f, #0f3441 50%, #06161f) border-box;
+  border-top: 3px solid transparent;
+  min-height: 66px;
+  padding-bottom: 0;
+  padding-top: 0;
+
+  a {
+    color: #7fd6a4;
+  }
+
+  .rj-name {
+    color: #fff;
+  }
+
+  // The fan is there instead.
+  .nav-footer-center {
+    display: none;
+  }
+}
+
+// The text goes above the fan where they don't fit side by side.
+@media (max-width: 767.98px) {
+  .nav-footer {
+    padding-bottom: 60px;
+    padding-top: 0.75rem;
+  }
 }
 
 // The home page
@@ -275,15 +307,16 @@ pre:not(.sourceCode) {
   opacity: 0.5;
 }
 
-// What the site is, after its name in the navbar, where there is room for it.
-.rj-subtitle {
-  opacity: 0.75;
+// What the site is, below its name in the navbar.
+.navbar-title {
+  display: inline-block;
+  line-height: 1.15;
 }
 
-@media (max-width: 575.98px) {
-  .rj-subtitle {
-    display: none;
-  }
+.rj-subtitle {
+  display: block;
+  font-size: 0.7em;
+  opacity: 0.75;
 }
 
 // The related articles, at the end of a post (_blog/post.lua).

@@ -17,7 +17,7 @@ website:
   # Features, not packages: each pairs an R package with a JupyterLab
   # extension.
   navbar:
-    title: 'paon<span class="rj-tld">.science</span><span class="rj-subtitle">: the R in Jupyter</span>'
+    title: 'paon<span class="rj-tld">.science</span><span class="rj-subtitle">the R in Jupyter</span>'
     logo: assets/logo.svg
     logo-alt: "The eye of a peacock feather"
     left:
@@ -33,7 +33,7 @@ website:
         aria-label: The r-jupyter organisation on GitHub
 
   page-footer:
-    left: "paon.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
+    left: "[paon]{.rj-name}.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
     right: "Built with [Quarto](https://quarto.org). The kernel is [xeus-r](https://github.com/jupyter-xeus/xeus-r)."
 
 format:
