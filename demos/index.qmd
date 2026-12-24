@@ -1,0 +1,14 @@
+---
+title: Demo notebooks
+description: Notebooks to run in your browser, with nothing to install, or on your computer.
+listing:
+  contents: "*.qmd"
+  type: grid
+  grid-columns: 2
+  fields: [image, title, description]
+  image-height: 13rem
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
+toc: false
+---

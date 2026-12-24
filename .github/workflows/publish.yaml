@@ -1,4 +1,4 @@
-# Builds the site at https://r-jupyter.github.io/: on pull requests to check
+# Builds the site at https://paon.science/: on pull requests to check
 # it, and on main to publish it with GitHub Pages.
 on:
   push:

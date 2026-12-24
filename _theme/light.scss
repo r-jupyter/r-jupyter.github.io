@@ -14,10 +14,12 @@ $rj-orange: #f37726;
 $primary: $rj-teal;
 $link-color: $rj-teal;
 $link-hover-color: $rj-teal-deep;
-$navbar-bg: #ffffff;
-$navbar-fg: #343a40;
-$navbar-hl: $rj-teal;
-$footer-bg: #ffffff;
+// The night of the logo, in both themes.
+$navbar-bg: #08202b;
+$navbar-fg: #e6ebf2;
+$navbar-hl: $rj-mint;
+$footer-bg: #08202b;
+$footer-fg: #b9c6cf;
 $code-block-bg: #f7faf9;
 $code-block-border-left: $rj-gold;
 

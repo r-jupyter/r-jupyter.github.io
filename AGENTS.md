@@ -5,7 +5,7 @@ Instructions for coding agents and contributors.
 ## What this is
 
 The Quarto website of r-jupyter, served at the root of
-<https://r-jupyter.github.io>. Design:
+<https://paon.science>. Design:
 [r-jupyter/roadmap#17](https://github.com/r-jupyter/roadmap/issues/17).
 The README says what is where.
 
@@ -13,10 +13,10 @@ The README says what is where.
 
 - **Features, not packages.** A feature is an R package and a JupyterLab
   extension that work together, and the site presents them together: the
-  *Features* menu, `features/index.qmd`, and later a page per feature
+  *Features* page, `features/index.qmd`, and later a page per feature
   (`features/<name>.qmd`), which links to the package's pkgdown site and to
-  the extension's repository. When a feature gets its page, point its menu
-  item there instead of the section of `features/index.qmd`.
+  the extension's repository. When a feature gets its page, link to
+  it from its section of that page.
 - **The look is the pkgdown template's.** `_theme/` follows
   `inst/pkgdown/BS5/extra.scss` of jupyter.pkgdown, and `assets/` holds
   copies of its images and of the organisation's avatar

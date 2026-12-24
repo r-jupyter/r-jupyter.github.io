@@ -13,10 +13,12 @@ $body-bg: $rj-navy;
 $body-color: #e6ebf2;
 $link-color: $rj-mint;
 $link-hover-color: $rj-gold;
-$navbar-bg: $rj-navy;
+// The night of the logo, in both themes.
+$navbar-bg: #08202b;
 $navbar-fg: #e6ebf2;
 $navbar-hl: $rj-mint;
-$footer-bg: $rj-navy;
+$footer-bg: #08202b;
+$footer-fg: #b9c6cf;
 $code-block-bg: #101f40;
 $code-block-border-left: $rj-gold;
 // cosmo's are for a light page: black output, dark purple inline code.

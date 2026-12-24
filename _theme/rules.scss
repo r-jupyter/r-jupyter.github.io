@@ -8,8 +8,28 @@
 // active item.
 
 .navbar {
-  border-top: 3px solid #f37726;
   border-bottom: 1px solid var(--rj-border);
+  border-top: 3px solid transparent;
+}
+
+// The colors of the eye of a feather, as a line, on the night of the logo: for
+// the navbar and the footer.
+:root {
+  --rj-plumage: linear-gradient(90deg, #1f9e90, #2766bd 35%, #1f9e90 60%, #f2b632 82%, #f37726) top / 100% 3px no-repeat border-box;
+}
+
+#quarto-header > .navbar {
+  background: var(--rj-plumage), linear-gradient(90deg, #06161f, #0f3441) border-box;
+}
+
+// A feather lies in the navbar, where there is room for it.
+@media (min-width: 992px) {
+  #quarto-header > .navbar {
+    background:
+      var(--rj-plumage),
+      url("/assets/navbar-feather.svg") right 8.5rem center / auto 62px no-repeat,
+      linear-gradient(90deg, #06161f, #0f3441) border-box;
+  }
 }
 
 .navbar .nav-link {
@@ -20,21 +40,47 @@
   box-shadow: inset 0 -2px 0 #d9b23a;
 }
 
+// The logo takes the full height of the navbar, from its left edge on wide
+// screens. On small ones, the button of the menu comes before it.
+.navbar {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+.navbar > .navbar-container {
+  min-height: 62px;
+}
+
+.navbar-brand.navbar-brand-logo {
+  margin-right: 0.75rem;
+  padding: 0;
+}
+
 .navbar-brand img.navbar-logo {
-  height: 32px;
-  max-height: 32px;
-  width: 32px;
+  height: 62px;
+  max-height: 62px;
+  padding: 0;
+  width: 62px;
+}
+
+@media (min-width: 992px) {
+  #quarto-header > .navbar {
+    padding-left: 0;
+  }
+
+  .navbar > .navbar-container {
+    padding-left: 0;
+  }
 }
 
 // Feathers down the right of the page, as if fanned out from the logo.
 // They are pale enough to read text on.
 
-body {
-  overflow-x: clip;
-}
-
+// Clipped here and not on body, whose overflow applies to the window, which
+// could then still scroll sideways.
 #quarto-content {
   isolation: isolate;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -66,10 +112,9 @@ main h2::before {
   width: 0.62em;
 }
 
-// No eye in listings and the home page's hero.
+// No eye in listings.
 
-.quarto-listing h2::before,
-.rj-hero h2::before {
+.quarto-listing h2::before {
   display: none;
 }
 
@@ -83,7 +128,36 @@ pre:not(.sourceCode) {
 }
 
 .nav-footer {
-  border-top: 1px solid var(--rj-border);
+  align-items: center;
+  background:
+    var(--rj-plumage),
+    url("/assets/footer-fan.svg") bottom center / auto 56px no-repeat,
+    linear-gradient(90deg, #06161f, #0f3441 50%, #06161f) border-box;
+  border-top: 3px solid transparent;
+  min-height: 66px;
+  padding-bottom: 0;
+  padding-top: 0;
+
+  a {
+    color: #7fd6a4;
+  }
+
+  .rj-name {
+    color: #fff;
+  }
+
+  // The fan is there instead.
+  .nav-footer-center {
+    display: none;
+  }
+}
+
+// The text goes above the fan where they don't fit side by side.
+@media (max-width: 767.98px) {
+  .nav-footer {
+    padding-bottom: 60px;
+    padding-top: 0.75rem;
+  }
 }
 
 // The home page
@@ -99,14 +173,24 @@ pre:not(.sourceCode) {
 
 // The honeycomb of the features: a gold edge says which one a click opens.
 .rj-honeycomb {
-  display: block;
-  height: auto;
+  aspect-ratio: 2170 / 1565;
   margin: 0.5rem auto 2rem;
   max-width: 34rem;
+  position: relative;
   width: 100%;
 
+  // The boxes of neighbours overlap: only the hexagons take the pointer.
   a {
     outline: none;
+    pointer-events: none;
+    position: absolute;
+    width: calc(100% * 550 / 2170);
+  }
+
+  svg {
+    display: block;
+    height: auto;
+    width: 100%;
   }
 
   polygon {
@@ -162,6 +246,123 @@ pre:not(.sourceCode) {
 .rj-feature .rj-status {
   color: var(--bs-secondary-color);
   font-size: 0.85em;
+}
+
+// The cards of the demo notebooks, bordered as the features are.
+.quarto-listing .quarto-grid-item {
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+// The buttons that open a demo notebook.
+.rj-open p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn {
+    align-items: center;
+    display: inline-flex;
+  }
+}
+
+// In the colors of Notebook.link, with its logo.
+.btn.rj-notebook-link {
+  align-items: center;
+  background: #1f295c;
+  border-color: #1f295c;
+  color: #fff;
+  display: inline-flex;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-top: 0;
+
+  &::before {
+    align-self: stretch;
+    aspect-ratio: 1;
+    background: url("/assets/notebook-link.svg") center / cover;
+    content: "";
+    min-height: 2.4rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: #2c3a80;
+    border-color: #f6f07e;
+    color: #fff;
+  }
+}
+
+[data-bs-theme="dark"] .btn.rj-notebook-link,
+.quarto-dark .btn.rj-notebook-link {
+  border-color: #5b69b8;
+}
+
+// The name of the site in the navbar: paon, then .science in light gray.
+.rj-tld {
+  opacity: 0.5;
+}
+
+// What the site is, below its name in the navbar.
+.navbar-title {
+  display: inline-block;
+  line-height: 1.15;
+}
+
+.rj-subtitle {
+  display: block;
+  font-size: 0.7em;
+  opacity: 0.75;
+}
+
+// The related articles, at the end of a post (_blog/post.lua).
+.rj-related {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin: 1rem 0 2rem;
+}
+
+a.rj-related-card {
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 0.9rem;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #d9b23a;
+  }
+
+  img {
+    height: 11rem;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  span {
+    padding: 0 1rem;
+  }
+
+  .rj-related-title {
+    color: var(--rj-title);
+    font-weight: 600;
+    margin: 0.8rem 0 0.3rem;
+  }
+
+  .rj-related-description {
+    font-size: 0.9em;
+  }
 }
 
 // The header of posts (_blog/title-block.html), as on tada.science: the
@@ -272,6 +473,16 @@ pre:not(.sourceCode) {
   height: 1.75rem;
   object-fit: cover;
   width: 1.75rem;
+}
+
+.rj-post-author a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rj-post-author a:hover,
+.rj-post-author a:focus-visible {
+  text-decoration: underline;
 }
 
 .rj-post-header .description {

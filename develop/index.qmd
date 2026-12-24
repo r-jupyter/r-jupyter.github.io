@@ -11,11 +11,11 @@ listing:
 ---
 
 A feature of r-jupyter is an R package on
-[hera](https://r-jupyter.github.io/hera/), a JupyterLab extension, or both,
+[hera](https://paon.science/hera/), a JupyterLab extension, or both,
 talking through a protocol of their own. Extensions don't need to live in
 r-jupyter to be part of the ecosystem.
 
 Until these articles are written, the
 [architecture](https://github.com/r-jupyter/roadmap/blob/main/ARCHITECTURE.md),
-[hera's articles](https://r-jupyter.github.io/hera/articles/) and the code of
+[hera's articles](https://paon.science/hera/articles/) and the code of
 the existing packages and extensions are the way in.

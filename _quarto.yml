@@ -5,9 +5,9 @@ project:
     - assets/hexes/*.svg
 
 website:
-  title: r-jupyter
-  description: "R as a first-class citizen in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
-  site-url: https://r-jupyter.github.io
+  title: paon.science
+  description: "The R in Jupyter: packages and JupyterLab extensions around the xeus-r kernel."
+  site-url: https://paon.science
   repo-url: https://github.com/r-jupyter/r-jupyter.github.io
   favicon: assets/favicon.png
   open-graph: true
@@ -15,51 +15,25 @@ website:
   page-navigation: true
 
   # Features, not packages: each pairs an R package with a JupyterLab
-  # extension. Items point to sections of features/index.qmd until each
-  # feature has a page of its own (features/<name>.qmd).
+  # extension.
   navbar:
+    title: 'paon<span class="rj-tld">.science</span><span class="rj-subtitle">the R in Jupyter</span>'
     logo: assets/logo.svg
-    logo-alt: "r-jupyter: the eye of a peacock feather"
+    logo-alt: "The eye of a peacock feather"
     left:
       - text: Get started
         href: get-started.qmd
-      - text: Features
-        menu:
-          - text: All features
-            href: features/index.qmd
-          - text: "---"
-          - text: Errors as panels
-            href: features/index.qmd#errors
-          - text: Rich representations
-            href: features/index.qmd#display
-          - text: Notifications
-            href: features/index.qmd#notifications
-          - text: The status bar
-            href: features/index.qmd#statusbar
-          - text: "---"
-          - text: Progress
-            href: features/index.qmd#progress
-          - text: htmlwidgets
-            href: features/index.qmd#htmlwidgets
-          - text: Jupyter widgets
-            href: features/index.qmd#widgets
-          - text: Conflicts
-            href: features/index.qmd#conflicted
-      - text: Develop
-        href: develop/index.qmd
+      - text: Demo
+        href: demos/index.qmd
       - text: Blog
         href: blog/index.qmd
     right:
-      - text: Roadmap
-        href: https://github.com/r-jupyter/roadmap
-      - text: Preview
-        href: https://github.com/r-jupyter/preview
       - icon: github
         href: https://github.com/r-jupyter
         aria-label: The r-jupyter organisation on GitHub
 
   page-footer:
-    left: "[r-jupyter](https://github.com/r-jupyter): R as a first-class citizen in Jupyter."
+    left: "[paon]{.rj-name}.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
     right: "Built with [Quarto](https://quarto.org). The kernel is [xeus-r](https://github.com/jupyter-xeus/xeus-r)."
 
 format:

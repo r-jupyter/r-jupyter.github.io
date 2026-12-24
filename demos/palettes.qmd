@@ -1,0 +1,48 @@
+---
+title: "Color palettes"
+description: "Teach the notebook to show a color palette as its colors, with hera."
+image: palettes.svg
+image-alt: "Three strips of twenty colors, one above the other: the palettes of rainbow(), terrain.colors() and hcl.colors()"
+toc: false
+---
+
+In R, a palette is a vector of codes, such as `#FF4D00`. This notebook gives
+palettes a class, and says how to show it, with hera's `mime_types()` and
+`mime_bundle()`: a cell that ends with a palette then shows its colors.
+
+From the article [hera 1.0.0: extend Jupyter from R](../blog/posts/2026-12-24-hera-1.0.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](palettes-light.png){fig-alt="A JupyterLab notebook. Two cells define the color_palette class and how to show it. Then rainbow(20), terrain.colors(20) and hcl.colors(20) each show as a strip of twenty colored squares."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme. Two cells define the color_palette class and how to show it. Then rainbow(20), terrain.colors(20) and hcl.colors(20) each show as a strip of twenty colored squares."}
+:::
+
+## In your browser
+
+{{< include _open-palettes.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, with Shift+Enter.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge palettes-demo
+cd palettes-demo
+pixi add xeus-r=1.0.0 jupyterlab
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/palettes.ipynb
+pixi run jupyter lab palettes.ipynb
+```
+
+xeus-r comes with R and hera, which is all this notebook needs.
