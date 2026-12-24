@@ -194,13 +194,13 @@ have the complete list of changes.
 
 ## Try it
 
-Start with [the demo notebook](/demos/xeus-r.qmd): data structures, a tibble, and
-plots with base graphics and ggplot2. Run it in your browser, with nothing to
-install, or on your computer with the few commands that its page gives.
+Start with [the demo notebook](/demos/xeus-r.qmd): data structures, a tibble,
+plots with base graphics and ggplot2, and the error of this article, with its
+`traceback()`. Run it in your browser, with nothing to install, or on your
+computer with the few commands that its page gives.
 
-Then try the examples of this article in it: add a cell, call a function that
-fails, and ask for its `traceback()`. For notebooks of your own,
-[Get started](/get-started.qmd) says how to install xeus-r.
+For notebooks of your own, [Get started](/get-started.qmd) says how to install
+xeus-r.
 
 If something doesn't behave as it does in R's console, we want to know:
 [open an issue](https://github.com/jupyter-xeus/xeus-r/issues). 
