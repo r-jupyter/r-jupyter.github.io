@@ -1,6 +1,18 @@
 ---
 title: Get started
 description: Install xeus-r and hera, and try the rest of r-jupyter with the preview, until it is released.
+listing:
+  id: demos
+  contents:
+    - "demos/*.qmd"
+    - "!demos/index.qmd"
+  type: grid
+  grid-columns: 2
+  fields: [image, title, description]
+  image-height: 13rem
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
 ---
 
 The kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r), and
@@ -14,8 +26,16 @@ pixi add xeus-r jupyterlab
 pixi run jupyter lab
 ```
 
-xeus-r comes with R and hera. Create a notebook with the **xr** kernel. Or try it
-with nothing to install: the [demo notebooks](demos/index.qmd) run in your browser.
+xeus-r comes with R and hera. Create a notebook with the **xr** kernel.
+
+## Try a demo notebook
+
+These notebooks run in your browser, with nothing to install, or on your computer:
+
+::: {#demos}
+:::
+
+## The features
 
 The packages and the JupyterLab extensions of the
 [features](features/index.qmd) are not released yet. Until they are,
