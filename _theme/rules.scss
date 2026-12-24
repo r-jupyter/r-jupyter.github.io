@@ -8,8 +8,25 @@
 // active item.
 
 .navbar {
-  border-top: 3px solid #f37726;
   border-bottom: 1px solid var(--rj-border);
+  border-top: 3px solid transparent;
+}
+
+// The colors of the eye of a feather, as a line, on the night of the logo.
+#quarto-header > .navbar {
+  --rj-plumage: linear-gradient(90deg, #1f9e90, #2766bd 35%, #1f9e90 60%, #f2b632 82%, #f37726) top / 100% 3px no-repeat border-box;
+
+  background: var(--rj-plumage), linear-gradient(90deg, #06161f, #0f3441) border-box;
+}
+
+// A feather lies in the navbar, where there is room for it.
+@media (min-width: 1200px) {
+  #quarto-header > .navbar {
+    background:
+      var(--rj-plumage),
+      url("/assets/navbar-feather.svg") right 8.5rem center / auto 62px no-repeat,
+      linear-gradient(90deg, #06161f, #0f3441) border-box;
+  }
 }
 
 .navbar .nav-link {

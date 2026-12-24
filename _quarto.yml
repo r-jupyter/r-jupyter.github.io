@@ -15,8 +15,7 @@ website:
   page-navigation: true
 
   # Features, not packages: each pairs an R package with a JupyterLab
-  # extension. Items point to sections of features/index.qmd until each
-  # feature has a page of its own (features/<name>.qmd).
+  # extension.
   navbar:
     title: 'paon<span class="rj-tld">.science</span><span class="rj-subtitle">: the R in Jupyter</span>'
     logo: assets/logo.svg
@@ -25,27 +24,7 @@ website:
       - text: Get started
         href: get-started.qmd
       - text: Features
-        menu:
-          - text: All features
-            href: features/index.qmd
-          - text: "---"
-          - text: Errors as panels
-            href: features/index.qmd#errors
-          - text: Rich representations
-            href: features/index.qmd#display
-          - text: Notifications
-            href: features/index.qmd#notifications
-          - text: The status bar
-            href: features/index.qmd#statusbar
-          - text: "---"
-          - text: Progress
-            href: features/index.qmd#progress
-          - text: htmlwidgets
-            href: features/index.qmd#htmlwidgets
-          - text: Jupyter widgets
-            href: features/index.qmd#widgets
-          - text: Conflicts
-            href: features/index.qmd#conflicted
+        href: features/index.qmd
       - text: Demo notebooks
         href: demos/index.qmd
       - text: Blog
