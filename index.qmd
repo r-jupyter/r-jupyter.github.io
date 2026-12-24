@@ -4,10 +4,6 @@ toc: false
 ---
 
 ::: {.rj-hero}
-![](assets/logo.svg){width=120 fig-alt="r-jupyter: the eye of a peacock feather, with three moons on an orbit around it"}
-
-## R as a first-class citizen in Jupyter {.unnumbered}
-
 [R packages and JupyterLab extensions around [xeus-r](https://github.com/jupyter-xeus/xeus-r), the Jupyter kernel for R.]{.rj-tagline}
 :::
 

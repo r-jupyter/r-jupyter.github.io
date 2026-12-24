@@ -66,10 +66,9 @@ main h2::before {
   width: 0.62em;
 }
 
-// No eye in listings and the home page's hero.
+// No eye in listings.
 
-.quarto-listing h2::before,
-.rj-hero h2::before {
+.quarto-listing h2::before {
   display: none;
 }
 
