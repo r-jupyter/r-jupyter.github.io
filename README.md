@@ -78,6 +78,13 @@ author:
     url: https://example.com
 ```
 
+A post ends with cards for its related articles, listed by the names of their
+folders:
+
+```yaml
+related: [2026-12-24-hera-1.0.0]
+```
+
 Categories: one of `releases`, `design` or `demos`, then the features the
 post is about. Screenshots of JupyterLab go next to the post, in light and
 dark, as the packages' sites show them: see `.rj-screenshot` in

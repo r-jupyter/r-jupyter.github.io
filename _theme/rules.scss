@@ -182,6 +182,52 @@ pre:not(.sourceCode) {
   overflow: hidden;
 }
 
+// The related articles, at the end of a post (_blog/post.lua).
+.rj-related {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin: 1rem 0 2rem;
+}
+
+a.rj-related-card {
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 0.9rem;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: #d9b23a;
+  }
+
+  img {
+    height: 11rem;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  span {
+    padding: 0 1rem;
+  }
+
+  .rj-related-title {
+    color: var(--rj-title);
+    font-weight: 600;
+    margin: 0.8rem 0 0.3rem;
+  }
+
+  .rj-related-description {
+    font-size: 0.9em;
+  }
+}
+
 // The header of posts (_blog/title-block.html), as on tada.science: the
 // photograph and its credit, the title, then the date, the categories and
 // the authors on one line.

@@ -4,6 +4,7 @@ description: "We rebuilt the R kernel for Jupyter on R's own read-eval-print loo
 author: Romain François
 date: 2026-12-24
 categories: [releases, design, xeus-r, xeus]
+related: [2026-12-24-hera-1.0.0]
 image: "https://images.unsplash.com/photo-1762604305625-c6a6147be9d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8emV1c3xlbnwwfHx8fDE3OTc5NTY1NTh8MA&ixlib=rb-4.1.0&q=80&w=1080"
 image-alt: "An ancient Greek temple covered in scaffolding, under a clear blue sky"
 photo:

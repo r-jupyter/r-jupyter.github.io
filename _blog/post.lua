@@ -7,6 +7,9 @@
 -- Authors show with their avatar and a link, from the avatars and author-urls
 -- of blog/posts/_metadata.yml, in the post-authors variable. An author's own
 -- url, in the front matter of a post, comes first.
+--
+-- The posts listed in related, by the names of their folders, show as cards at
+-- the end, with the title, description and image of their own front matter.
 
 local str = pandoc.utils.stringify
 
@@ -71,8 +74,50 @@ local function authors(meta)
   return pandoc.MetaList(result)
 end
 
+-- The front matter of another post.
+local function front_matter(folder)
+  local path = pandoc.path.join({ quarto.project.directory, "blog", "posts", folder, "index.qmd" })
+  local file = io.open(path, "r")
+  if file == nil then error("related: there is no post in blog/posts/" .. folder) end
+  local text = file:read("a")
+  file:close()
+  return pandoc.read(text, "markdown").meta
+end
+
+local function related(doc)
+  local folders = doc.meta.related
+  if folders == nil then return end
+  if pandoc.utils.type(folders) ~= "List" then folders = { folders } end
+
+  local cards = pandoc.List()
+  for _, folder in ipairs(folders) do
+    folder = str(folder)
+    local meta = front_matter(folder)
+    local card = pandoc.List()
+    if meta.image then
+      local src = str(meta.image)
+      if not src:match("^%a+://") and not src:match("^/") then
+        src = "/blog/posts/" .. folder .. "/" .. src
+      end
+      -- The title says what the link is: the image is decorative.
+      card:insert(pandoc.RawInline("html", '<img src="' .. escape(src) .. '" alt="" loading="lazy">'))
+    end
+    card:insert(pandoc.Span(pandoc.Inlines(str(meta.title)), { class = "rj-related-title" }))
+    if meta.description then
+      card:insert(pandoc.Span(pandoc.Inlines(str(meta.description)), { class = "rj-related-description" }))
+    end
+    cards:insert(pandoc.Plain({
+      pandoc.Link(card, "/blog/posts/" .. folder .. "/index.qmd", "", { class = "rj-related-card" })
+    }))
+  end
+
+  doc.blocks:insert(pandoc.Header(2, "Related articles", { id = "related-articles" }))
+  doc.blocks:insert(pandoc.Div(cards, { class = "rj-related" }))
+end
+
 function Pandoc(doc)
   lead_image(doc)
   doc.meta["post-authors"] = authors(doc.meta)
+  related(doc)
   return doc
 end
