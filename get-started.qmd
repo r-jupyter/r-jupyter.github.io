@@ -1,10 +1,27 @@
 ---
 title: Get started
-description: Try r-jupyter today with the preview, until its packages and extensions are released.
+description: Install xeus-r and hera, and try the rest of r-jupyter with the preview, until it is released.
 ---
 
-Nothing in r-jupyter is released yet: most of it needs xeus-r 1.0.0. Until
-then, [the preview](https://github.com/r-jupyter/preview) builds the kernel
+The kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r), and
+[hera](https://r-jupyter.github.io/hera/), the package that the others build on,
+are released, in version 1.0.0. With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge xeus-r-notebooks
+cd xeus-r-notebooks
+pixi add xeus-r jupyterlab
+pixi run jupyter lab
+```
+
+xeus-r comes with R and hera. Create a notebook with the **xr** kernel. Or try it
+with nothing to install:
+[the article on xeus-r 1.0.0](blog/posts/2026-12-24-xeus-r-1.0.0/index.qmd#try-it)
+has a notebook that runs in your browser.
+
+The packages and the JupyterLab extensions of the
+[features](features/index.qmd) are not released yet. Until they are,
+[the preview](https://github.com/r-jupyter/preview) builds the kernel
 from source with the R packages and the JupyterLab extensions around it, and
 opens a notebook that shows them.
 
@@ -35,6 +52,5 @@ notebook.
 ::: {.callout-tip}
 ## Coming
 
-How to install released versions, with conda, pixi or pak, and how to try
-r-jupyter in the browser with JupyterLite.
+How to install the features, as they are released.
 :::

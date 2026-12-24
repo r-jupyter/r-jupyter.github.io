@@ -27,17 +27,6 @@ jobs:
       - name: Render
         run: quarto render
 
-      - uses: prefix-dev/setup-pixi@v0.11.3
-        with:
-          pixi-version: v0.86.0
-          run-install: false
-
-      # The notebook of the article on xeus-r 1.0.0, in JupyterLite, next to it.
-      - name: Build the article's JupyterLite
-        run: |
-          post=blog/posts/2026-12-24-xeus-r-1.0.0
-          pixi run --locked --manifest-path "$post/_lite/pixi.toml" build "$PWD/_site/$post/lite"
-
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
