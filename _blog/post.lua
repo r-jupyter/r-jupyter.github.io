@@ -4,9 +4,8 @@
 -- image, and the photo credit that follows it, if any, leave the body for
 -- the lead-image variable.
 --
--- Authors show with their avatar and a link, from the avatars and author-urls
--- of blog/posts/_metadata.yml, in the post-authors variable. An author's own
--- url, in the front matter of a post, comes first.
+-- Authors show with their avatar, from the avatars of
+-- blog/posts/_metadata.yml, in the post-authors variable.
 
 local str = pandoc.utils.stringify
 
@@ -47,25 +46,16 @@ end
 local function authors(meta)
   local avatars = {}
   for name, path in pairs(meta.avatars or {}) do avatars[name] = str(path) end
-  local urls = {}
-  for name, url in pairs(meta["author-urls"] or {}) do urls[name] = str(url) end
 
   local list = meta.author or {}
   -- One author, as a name or with fields, is a list of one.
   if pandoc.utils.type(list) ~= "List" then list = { list } end
 
   local result = {}
-  for i, author in ipairs(list) do
+  for _, author in ipairs(list) do
     local name = str(author.name or author)
     local entry = { name = pandoc.MetaString(name) }
     if avatars[name] then entry.avatar = pandoc.MetaString(avatars[name]) end
-    -- Quarto leaves names in author, and the other fields in by-author.
-    local fields = (meta["by-author"] or {})[i] or {}
-    local url = fields.url and str(fields.url) or urls[name]
-    if url then entry.url = pandoc.MetaString(url) end
-    -- A, B and C.
-    if i < #list - 1 then entry.comma = true end
-    if i == #list - 1 then entry["and"] = true end
     table.insert(result, pandoc.MetaMap(entry))
   end
   return pandoc.MetaList(result)

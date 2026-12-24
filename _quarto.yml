@@ -45,8 +45,6 @@ website:
             href: features/index.qmd#widgets
           - text: Conflicts
             href: features/index.qmd#conflicted
-      - text: Demo notebooks
-        href: demos.qmd
       - text: Develop
         href: develop/index.qmd
       - text: Blog
