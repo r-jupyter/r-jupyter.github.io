@@ -1,0 +1,215 @@
+---
+title: "xeus-r 1.0.0: your cells run in R's own console"
+description: "We rebuilt the R kernel for Jupyter on R's own read-eval-print loop. What that changes in a notebook, and why it makes a better foundation."
+author: Romain François
+date: 2026-12-24
+categories: [releases, design, xeus-r, xeus]
+image: "https://images.unsplash.com/photo-1762604305625-c6a6147be9d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8emV1c3xlbnwwfHx8fDE3OTc5NTY1NTh8MA&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "An ancient Greek temple covered in scaffolding, under a clear blue sky"
+photo:
+  url: "https://unsplash.com/photos/ancient-greek-temple-with-scaffolding-under-clear-sky-I7viNPhosjc?utm_source=iconographe&utm_medium=referral"
+  author: "Po-Hsuan Huang"
+---
+
+![](https://images.unsplash.com/photo-1762604305625-c6a6147be9d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8emV1c3xlbnwwfHx8fDE3OTc5NTY1NTh8MA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="An ancient Greek temple covered in scaffolding, under a clear blue sky"}
+
+::: photo-credit
+Photo by [Po-Hsuan Huang](https://unsplash.com/@aben20807?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("zeus")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) is a Jupyter kernel for R: 
+the program that runs your code when you use R in a notebook. For version 1.0.0, 
+we redesigned it to take better advantage of [xeus](https://github.com/jupyter-xeus/xeus)
+and truly embrace embedding R. Until now, the kernel imitated
+R's console via [evaluate](https://github.com/r-lib/evaluate). Now it uses it.
+
+Here is a small way to see the difference. `sys.nframe()` says how deep in the
+call stack R is. At the top of a cell, it should be 0:
+
+| | `sys.nframe()` |
+| --- | --- |
+| R's console | 0 |
+| xeus-r 0.11.2 | 17 |
+| xeus-r 1.0.0 | 0 |
+
+In 0.11.2, 17 calls stood between R and your code. They came from the kernel and
+from [evaluate](https://evaluate.r-lib.org), the package it used to run cells.
+evaluate does its job very well: it records what code outputs, for documents
+such as R Markdown. But a notebook is an interactive session, and each thing R
+does in one had to be imitated on top, one at a time.
+
+## R does it, so it works
+
+With R's own loop in charge, there is less to imitate. Take a function that
+fails:
+
+```r
+g <- function() stop("boom")
+g()
+```
+
+In 0.11.2, the kernel wrote its own report, with its own calls in it:
+
+```
+--- Error
+boom
+
+--- Traceback (most recent call last)
+4: eval(expr, envir)
+3: g()
+2: stop("boom")
+1: .handleSimpleError(function (cnd)
+    ...
+```
+
+and `traceback()`, in the next cell, answered `No traceback available`. In
+1.0.0, the error is the one R prints:
+
+```
+Error in g() : boom
+```
+
+and `traceback()` knows which cell each call came from:
+
+```
+2: stop("boom") at cell-4.R#1
+1: g() at cell-4.R#2
+```
+
+The same goes for much of what makes a session interactive:
+
+- `options(error = )` runs your handler, where 0.11.2 ignored it.
+- Warnings read as they do in R, and `warnings()` gives the latest ones. In
+  0.11.2, it missed those of your cells.
+- Every visible value of a cell is shown, not only the last.
+
+## Two threads
+
+R's loop reads some code, runs it, prints the result, and starts again. It never
+returns, and it wants the thread that R started on. A kernel has a loop of its
+own, to listen to Jupyter. The two can't share a thread, unless one of them
+gives way.
+
+So on Linux, macOS and Windows, each now has its own. R keeps the main thread,
+and when it asks for its next line of input, as it would from a keyboard, the
+kernel gives it the next cell. In the browser, where the two do share a thread,
+the kernel moves R's loop forward one step at a time.
+
+This also means that the kernel still listens while R is busy. Run this, then
+interrupt it:
+
+```r
+while (TRUE) print(1)
+```
+
+When we tried it on macOS, 0.11.2 was still stuck several seconds after the
+interrupt. 1.0.0 stops, and runs the next cell.
+
+Handling two threads that would otherwise assume they run the show, comes
+with some struggles and care. [cpp11](https://github.com/r-lib/cpp11) helps 
+on the R side, and the lessons learned in implementing xeus-r 1.0.0 will 
+inform the design of [tada/shi](https://github.com/tadascience/shi) later: 
+a C++20 first interoperability library with R. In time, xeus-r will 
+use shi. 
+
+## Harder to break
+
+An error in R doesn't behave like one in C++, the language of the kernel. It
+jumps straight out, past the code that would have cleaned up. Every place where
+the two languages meet now has an explicit boundary, with the help of
+[cpp11](https://cpp11.r-lib.org).
+
+We also wrote down what the kernel promises, as tests. For example, each cell
+you run gets exactly one reply, even when it fails, when you interrupt it, or
+when showing its result is what fails. Without that reply, a notebook waits
+forever. The kernel had 2 test functions of its own in 0.11.2. It now has
+about 300, in Python and R, besides those in C++.
+
+## A kernel, and a package to extend it
+
+The R code of the kernel used to be a package, hera, which notebooks and other
+packages used too. A change to one could break the other. They are now two
+things:
+
+- **The kernel** contains its R code, and works by itself. It no longer needs
+  [evaluate](https://github.com/r-lib/evaluate), [IRdisplay](https://github.com/IRkernel/IRdisplay) 
+  or [repr](https://github.com/IRkernel/repr).
+- **[hera](https://r-jupyter.github.io/hera/)** is a package for whoever wants
+  to do more: show objects richly, or talk with JupyterLab.
+  [hera 1.0.0: extend Jupyter from R](../2026-12-24-hera-1.0.0/index.qmd) is a
+  tour of it.
+
+They meet through a small set of functions, grouped in *capabilities*. Once
+released, a capability doesn't change: a new behaviour gets a new one. That is
+what lets the kernel and the packages built on it move at their own pace.
+
+`xeusr_capabilities()` lists them, with the functions of hera that use each one,
+and whether your kernel provides it:
+
+```r
+hera::xeusr_capabilities()[, c("capability", "functions", "available")]
+```
+
+```
+              capability                             functions available
+1                display             display(), display_data()      TRUE
+2           clear_output                        clear_output()      TRUE
+3             text_plain                         mime_bundle()      TRUE
+4                   comm                 comm_*(), CommManager      TRUE
+5           cell_options                        cell_options()      TRUE
+6  frontend_capabilities                          frontend_*()      TRUE
+7         uncaught_error                   on_uncaught_error()      TRUE
+8             error_data                          error_data()      TRUE
+9                    log                           xeusr_log()      TRUE
+10         parent_header parent_header(), with_parent_header()      TRUE
+```
+
+A package asks for the capability it needs, instead of comparing version
+numbers:
+
+```r
+if (xeusr_has_capability("comm")) {
+  # talk with JupyterLab
+}
+```
+
+Outside a kernel, `xeusr_has_capability()` is always `FALSE`, so the same code
+is safe in a script.
+
+## What to know before you upgrade
+
+This release needs R 4.6 or later, and it takes one step back: **HTML from
+htmltools, htmlwidgets and help pages are shown as text.** The code
+that rendered them is no longer in the kernel. 
+
+New packages will bring them back, on top of hera: they are the 
+[features](/features/index.qmd) of this site, and they come next, one after the other. 
+If your notebooks depend on these outputs, stay on 0.11.2 for now.
+
+In JupyterLite, you can't interrupt running code yet
+([#281](https://github.com/jupyter-xeus/xeus-r/issues/281)).
+
+The [release notes](https://github.com/jupyter-xeus/xeus-r/releases/tag/1.0.0)
+have the complete list of changes.
+
+## Try it
+
+```bash
+pixi init --channel conda-forge xeus-r-notebooks
+cd xeus-r-notebooks
+pixi add xeus-r jupyterlab
+pixi run jupyter lab
+```
+
+With [Pixi](https://pixi.sh), that is all you need: xeus-r comes with R and hera.
+Then create a notebook with the **xr** kernel.
+
+Or try it with nothing to install:
+[this notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb)
+opens in JupyterLite, and runs R in your browser.
+
+If something doesn't behave as it does in R's console, we want to know:
+[open an issue](https://github.com/jupyter-xeus/xeus-r/issues). 
+
+For the longer story of how this was done, with what surprised us, read
+[The road to a native R REPL](https://github.com/jupyter-xeus/xeus-r/blob/main/docs/native-repl.md).

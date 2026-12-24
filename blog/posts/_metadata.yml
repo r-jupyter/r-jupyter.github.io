@@ -7,6 +7,9 @@ date-format: "MMM D, YYYY"
 # The avatars of authors, in the header of their posts.
 avatars:
   "Romain François": /assets/romain.jpeg
+# Where their names link to.
+author-urls:
+  "Romain François": https://github.com/romainfrancois
 # The header of posts: the photograph, the title, then the date, categories
 # and authors on one line.
 filters:
