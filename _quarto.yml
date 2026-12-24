@@ -23,7 +23,7 @@ website:
     left:
       - text: Get started
         href: get-started.qmd
-      - text: Demo notebooks
+      - text: Demo
         href: demos/index.qmd
       - text: Blog
         href: blog/index.qmd
