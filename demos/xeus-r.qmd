@@ -1,0 +1,34 @@
+---
+title: "xeus-r 1.0.0"
+description: "A first look at R in a notebook: data structures, and plots."
+image: xeus-r.png
+image-alt: "A ggplot2 scatter plot of highway mileage against engine size, with a color for each class of car"
+toc: false
+---
+
+Vectors, lists, data frames and tibbles, then plots with base graphics and
+ggplot2, in the size you choose.
+
+From the article [xeus-r 1.0.0: your cells run in R's own console](../blog/posts/2026-12-24-xeus-r-1.0.0/index.qmd).
+
+## In your browser
+
+[Open the notebook](https://r-jupyter.github.io/notebooks/1.0.0/lab/index.html?path=xeus-r.ipynb){.btn .btn-primary}
+
+Nothing to install: it opens in [JupyterLite](https://jupyterlite.readthedocs.io),
+with R and the packages it needs. Run the cells in order, with Shift+Enter.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge xeus-r-demo
+cd xeus-r-demo
+pixi add xeus-r=1.0.0 jupyterlab r-dplyr r-ggplot2
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/xeus-r.ipynb
+pixi run jupyter lab xeus-r.ipynb
+```
+
+xeus-r comes with R. The notebook also uses dplyr and ggplot2, which are
+`r-dplyr` and `r-ggplot2` on conda-forge.

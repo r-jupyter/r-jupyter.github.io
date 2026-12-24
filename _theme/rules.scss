@@ -164,6 +164,14 @@ pre:not(.sourceCode) {
   font-size: 0.85em;
 }
 
+// The cards of the demo notebooks, bordered as the features are.
+.quarto-listing .quarto-grid-item {
+  background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
 // The header of posts (_blog/title-block.html), as on tada.science: the
 // photograph and its credit, the title, then the date, the categories and
 // the authors on one line.
