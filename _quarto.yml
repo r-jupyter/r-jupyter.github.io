@@ -18,7 +18,7 @@ website:
   # extension. Items point to sections of features/index.qmd until each
   # feature has a page of its own (features/<name>.qmd).
   navbar:
-    title: 'paon.science<span class="rj-subtitle">: the R in Jupyter</span>'
+    title: 'paon<span class="rj-tld">.science</span><span class="rj-subtitle">: the R in Jupyter</span>'
     logo: assets/logo.svg
     logo-alt: "The eye of a peacock feather"
     left:

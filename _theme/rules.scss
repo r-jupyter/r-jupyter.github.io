@@ -227,6 +227,11 @@ pre:not(.sourceCode) {
   border-color: #5b69b8;
 }
 
+// The name of the site in the navbar: paon, then .science in light gray.
+.rj-tld {
+  opacity: 0.5;
+}
+
 // What the site is, after its name in the navbar, where there is room for it.
 .rj-subtitle {
   opacity: 0.75;
