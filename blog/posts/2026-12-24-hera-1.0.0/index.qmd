@@ -49,7 +49,7 @@ library(hera)
 mime_types.color_palette <- function(x) c("text/plain", "text/html")
 
 mime_bundle.color_palette <- function(x, mimetypes = mime_types(x), ...) {
-  style <- "display:inline-block; width:3em; height:3em; background:"
+  style <- "display:inline-block; width:1.5em; height:1.5em; background:"
   boxes <- sprintf('<span title="%s" style="%s%s"></span>', x, style, x)
   list(
     data = list(
@@ -64,30 +64,30 @@ mime_bundle.color_palette <- function(x, mimetypes = mime_types(x), ...) {
 Now a cell that ends with a palette shows it:
 
 ```r
-color_palette(rainbow(8))
+color_palette(rainbow(20))
 ```
 
 ```{=html}
-<div class="mb-3" role="img" aria-label="Eight colored squares, the palette of rainbow(): red, amber, lime, green, cyan, blue, purple and pink"><div><span title="#FF0000" style="display:inline-block; width:3em; height:3em; background:#FF0000"></span><span title="#FFBF00" style="display:inline-block; width:3em; height:3em; background:#FFBF00"></span><span title="#80FF00" style="display:inline-block; width:3em; height:3em; background:#80FF00"></span><span title="#00FF40" style="display:inline-block; width:3em; height:3em; background:#00FF40"></span><span title="#00FFFF" style="display:inline-block; width:3em; height:3em; background:#00FFFF"></span><span title="#0040FF" style="display:inline-block; width:3em; height:3em; background:#0040FF"></span><span title="#8000FF" style="display:inline-block; width:3em; height:3em; background:#8000FF"></span><span title="#FF00BF" style="display:inline-block; width:3em; height:3em; background:#FF00BF"></span></div></div>
+<div class="mb-3" role="img" aria-label="Twenty colored squares, the palette of rainbow(): from red, through yellow, green, cyan, blue and purple, to pink"><div><span title="#FF0000" style="display:inline-block; width:1.5em; height:1.5em; background:#FF0000"></span><span title="#FF4D00" style="display:inline-block; width:1.5em; height:1.5em; background:#FF4D00"></span><span title="#FF9900" style="display:inline-block; width:1.5em; height:1.5em; background:#FF9900"></span><span title="#FFE500" style="display:inline-block; width:1.5em; height:1.5em; background:#FFE500"></span><span title="#CCFF00" style="display:inline-block; width:1.5em; height:1.5em; background:#CCFF00"></span><span title="#80FF00" style="display:inline-block; width:1.5em; height:1.5em; background:#80FF00"></span><span title="#33FF00" style="display:inline-block; width:1.5em; height:1.5em; background:#33FF00"></span><span title="#00FF19" style="display:inline-block; width:1.5em; height:1.5em; background:#00FF19"></span><span title="#00FF66" style="display:inline-block; width:1.5em; height:1.5em; background:#00FF66"></span><span title="#00FFB2" style="display:inline-block; width:1.5em; height:1.5em; background:#00FFB2"></span><span title="#00FFFF" style="display:inline-block; width:1.5em; height:1.5em; background:#00FFFF"></span><span title="#00B3FF" style="display:inline-block; width:1.5em; height:1.5em; background:#00B3FF"></span><span title="#0066FF" style="display:inline-block; width:1.5em; height:1.5em; background:#0066FF"></span><span title="#001AFF" style="display:inline-block; width:1.5em; height:1.5em; background:#001AFF"></span><span title="#3300FF" style="display:inline-block; width:1.5em; height:1.5em; background:#3300FF"></span><span title="#7F00FF" style="display:inline-block; width:1.5em; height:1.5em; background:#7F00FF"></span><span title="#CC00FF" style="display:inline-block; width:1.5em; height:1.5em; background:#CC00FF"></span><span title="#FF00E6" style="display:inline-block; width:1.5em; height:1.5em; background:#FF00E6"></span><span title="#FF0099" style="display:inline-block; width:1.5em; height:1.5em; background:#FF0099"></span><span title="#FF004D" style="display:inline-block; width:1.5em; height:1.5em; background:#FF004D"></span></div></div>
 ```
 
 ```r
-color_palette(terrain.colors(8))
+color_palette(terrain.colors(20))
 ```
 
 ```{=html}
-<div class="mb-3" role="img" aria-label="Eight colored squares, the palette of terrain.colors(): from green, through yellow and tan, to light gray"><div><span title="#00A600" style="display:inline-block; width:3em; height:3em; background:#00A600"></span><span title="#3EBB00" style="display:inline-block; width:3em; height:3em; background:#3EBB00"></span><span title="#8BD000" style="display:inline-block; width:3em; height:3em; background:#8BD000"></span><span title="#E6E600" style="display:inline-block; width:3em; height:3em; background:#E6E600"></span><span title="#E9BD3A" style="display:inline-block; width:3em; height:3em; background:#E9BD3A"></span><span title="#ECB176" style="display:inline-block; width:3em; height:3em; background:#ECB176"></span><span title="#EFC2B3" style="display:inline-block; width:3em; height:3em; background:#EFC2B3"></span><span title="#F2F2F2" style="display:inline-block; width:3em; height:3em; background:#F2F2F2"></span></div></div>
+<div class="mb-3" role="img" aria-label="Twenty colored squares, the palette of terrain.colors(): from green, through yellow and tan, to light gray"><div><span title="#00A600" style="display:inline-block; width:1.5em; height:1.5em; background:#00A600"></span><span title="#13AD00" style="display:inline-block; width:1.5em; height:1.5em; background:#13AD00"></span><span title="#28B400" style="display:inline-block; width:1.5em; height:1.5em; background:#28B400"></span><span title="#3EBB00" style="display:inline-block; width:1.5em; height:1.5em; background:#3EBB00"></span><span title="#56C200" style="display:inline-block; width:1.5em; height:1.5em; background:#56C200"></span><span title="#70C900" style="display:inline-block; width:1.5em; height:1.5em; background:#70C900"></span><span title="#8BD000" style="display:inline-block; width:1.5em; height:1.5em; background:#8BD000"></span><span title="#A7D700" style="display:inline-block; width:1.5em; height:1.5em; background:#A7D700"></span><span title="#C6DE00" style="display:inline-block; width:1.5em; height:1.5em; background:#C6DE00"></span><span title="#E6E600" style="display:inline-block; width:1.5em; height:1.5em; background:#E6E600"></span><span title="#E7D217" style="display:inline-block; width:1.5em; height:1.5em; background:#E7D217"></span><span title="#E8C32E" style="display:inline-block; width:1.5em; height:1.5em; background:#E8C32E"></span><span title="#E9B846" style="display:inline-block; width:1.5em; height:1.5em; background:#E9B846"></span><span title="#EBB25E" style="display:inline-block; width:1.5em; height:1.5em; background:#EBB25E"></span><span title="#ECB176" style="display:inline-block; width:1.5em; height:1.5em; background:#ECB176"></span><span title="#EDB48E" style="display:inline-block; width:1.5em; height:1.5em; background:#EDB48E"></span><span title="#EEBCA7" style="display:inline-block; width:1.5em; height:1.5em; background:#EEBCA7"></span><span title="#F0C9C0" style="display:inline-block; width:1.5em; height:1.5em; background:#F0C9C0"></span><span title="#F1DBD9" style="display:inline-block; width:1.5em; height:1.5em; background:#F1DBD9"></span><span title="#F2F2F2" style="display:inline-block; width:1.5em; height:1.5em; background:#F2F2F2"></span></div></div>
 ```
 
 Point at a square, and a popup gives the code of its color. This is how the
 palettes look in JupyterLab:
 
 ::: {.rj-screenshot .rj-screenshot-light}
-![](palettes-light.png){fig-alt="A JupyterLab notebook with two cells, color_palette(rainbow(8)) and color_palette(terrain.colors(8)). Under each, its palette shows as a strip of eight colored squares."}
+![](palettes-light.png){fig-alt="A JupyterLab notebook with two cells, color_palette(rainbow(20)) and color_palette(terrain.colors(20)). Under each, its palette shows as a strip of twenty colored squares."}
 :::
 
 ::: {.rj-screenshot .rj-screenshot-dark}
-![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme, with two cells, color_palette(rainbow(8)) and color_palette(terrain.colors(8)). Under each, its palette shows as a strip of eight colored squares."}
+![](palettes-dark.png){fig-alt="A JupyterLab notebook in the dark theme, with two cells, color_palette(rainbow(20)) and color_palette(terrain.colors(20)). Under each, its palette shows as a strip of twenty colored squares."}
 :::
 
 [You can try it in your browser](lite/lab/index.html?path=palettes.ipynb), with
