@@ -23,8 +23,6 @@ website:
     left:
       - text: Get started
         href: get-started.qmd
-      - text: Features
-        href: features/index.qmd
       - text: Demo notebooks
         href: demos/index.qmd
       - text: Blog
