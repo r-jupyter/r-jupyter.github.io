@@ -51,8 +51,6 @@ website:
       - text: Blog
         href: blog/index.qmd
     right:
-      - text: Preview
-        href: https://github.com/r-jupyter/preview
       - icon: github
         href: https://github.com/r-jupyter
         aria-label: The r-jupyter organisation on GitHub
