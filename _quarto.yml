@@ -31,6 +31,9 @@ website:
       - icon: github
         href: https://github.com/r-jupyter
         aria-label: The r-jupyter organisation on GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/company/paon-science/
+        aria-label: paon.science on LinkedIn
 
   page-footer:
     left: "[paon]{.rj-name}.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
