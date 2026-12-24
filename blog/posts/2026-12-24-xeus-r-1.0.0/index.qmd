@@ -207,9 +207,7 @@ Or try it with nothing to install:
 opens in JupyterLite, and runs R in your browser.
 
 If something doesn't behave as it does in R's console, we want to know:
-[open an issue](https://github.com/jupyter-xeus/xeus-r/issues). For the longer
-story of how this was done, with what surprised us, read
-[The road to a native R REPL](https://github.com/jupyter-xeus/xeus-r/blob/main/docs/native-repl.md).
+[open an issue](https://github.com/jupyter-xeus/xeus-r/issues). 
 
-xeus-r is a [Project Jupyter](https://jupyter.org) effort. Thank you to everyone
-who has contributed to it.
+For the longer story of how this was done, with what surprised us, read
+[The road to a native R REPL](https://github.com/jupyter-xeus/xeus-r/blob/main/docs/native-repl.md).
