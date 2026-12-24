@@ -145,6 +145,24 @@ mtcars |>
 A package would more likely do this for its own errors, with a class of their
 own: `on_uncaught_error(handler, class = "my_package_error")`.
 
+We are building on this too. With
+[jupyter.errors](https://github.com/r-jupyter/jupyter.errors) and its JupyterLab
+extension, [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors),
+the same error becomes a panel, with the message and its cause on one side, and
+the backtrace on the other:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](errors-light.png){fig-alt="An R error in JupyterLab: a cell calls summarise() with a misspelled column. Under it, the hint, then a red panel, with the message and its cause on the left, and the backtrace on the right."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](errors-dark.png){fig-alt="An R error in JupyterLab, in the dark theme: a cell calls summarise() with a misspelled column. Under it, the hint, then a red panel, with the message and its cause on the left, and the backtrace on the right."}
+:::
+
+From R, `last_error()` shows the last panel again, and `show_error()` makes one
+for an error that your code catches. This is a preview: neither the package nor
+the extension is released yet, and they can still change.
+
 ## Reach beyond the cell
 
 So far, everything appeared under a cell. JupyterLab has much more to offer:
