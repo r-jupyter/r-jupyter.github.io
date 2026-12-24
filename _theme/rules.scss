@@ -99,14 +99,24 @@ pre:not(.sourceCode) {
 
 // The honeycomb of the features: a gold edge says which one a click opens.
 .rj-honeycomb {
-  display: block;
-  height: auto;
+  aspect-ratio: 2170 / 1565;
   margin: 0.5rem auto 2rem;
   max-width: 34rem;
+  position: relative;
   width: 100%;
 
+  // The boxes of neighbours overlap: only the hexagons take the pointer.
   a {
     outline: none;
+    pointer-events: none;
+    position: absolute;
+    width: calc(100% * 550 / 2170);
+  }
+
+  svg {
+    display: block;
+    height: auto;
+    width: 100%;
   }
 
   polygon {
