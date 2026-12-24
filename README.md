@@ -65,7 +65,16 @@ Photo by [Photographer](...) on [Unsplash](...) [🔍 [`iconographe::unsplash_se
 ```
 
 The same address in `image`, in the front matter, shows it in the blog's list.
-Authors show with a picture when `blog/posts/_metadata.yml` has one for them.
+Authors show with a picture and a link when `blog/posts/_metadata.yml` has them,
+in `avatars` and `author-urls`. A post with several authors lists them, and can
+give a link of its own:
+
+```yaml
+author:
+  - Romain François
+  - name: Second Author
+    url: https://example.com
+```
 
 Categories: one of `releases`, `design` or `demos`, then the features the
 post is about. Screenshots of JupyterLab go next to the post, in light and
