@@ -1,5 +1,5 @@
 ---
-title: "jupyter.errors 0.1.0: R errors as panels"
+title: "R errors as panels: jupyterlab-r-errors and jupyter.errors 0.1.0"
 description: "In JupyterLab, an R error shows what went wrong, what caused it, and the calls that led there, and you can bring the last one back."
 author: Romain François
 date: 2026-12-26
@@ -38,8 +38,7 @@ Error in `read_station()` at cell-2.R:12:1:
 Run `rlang::last_trace()` to see where the error occurred.
 ```
 
-And here is the same one in JupyterLab, with
-[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) 0.1.0:
+And here is the same one in JupyterLab, as a panel:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](cli-light.png){fig-alt="The same error as a panel. On the left, the message and its two bullets, with the argument and the function in color. On the right, the backtrace, with the cell and the line of the call."}
@@ -49,17 +48,25 @@ And here is the same one in JupyterLab, with
 ![](cli-dark.png){fig-alt="The same error as a panel. On the left, the message and its two bullets, with the argument and the function in color. On the right, the backtrace, with the cell and the line of the call."}
 :::
 
-What went wrong is on the left, how the code got there on the right. There is nothing
-to change in your code, and no R package to attach: install the extension, and
-the errors of [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the Jupyter kernel for R,
-show as panels.
+What went wrong is on the left, how the code got there on the right.
+
+Two new packages do this, for [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the
+Jupyter kernel for R:
+
+- [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a JupyterLab
+  extension, shows errors as panels. Install it, and that's all: there is nothing to
+  change in your code, and no R package to attach.
+- [jupyter.errors](https://paon.science/jupyter.errors/), an R package, brings the last
+  error back when you need it again.
+
+Each works without the other. Both are 0.1.0, their first release.
 
 ## What the author meant
 
-Many packages write their errors with [cli](https://cli.r-lib.org), as the cell above does.
-Its call to `cli_abort()` says more than a sentence: there is a problem and two hints, an argument, a
-function. The panel keeps all that. Hints have their own lines, and arguments and
-functions their colors.
+Many packages write their errors with [cli](https://cli.r-lib.org), as the cell above
+does. Its call to `cli_abort()` says more than a sentence: there is a problem and two
+hints, an argument, a function. The panel keeps all that. Hints have their own lines,
+and arguments and functions their colors.
 
 ## What caused it
 
@@ -90,9 +97,8 @@ line in the notebook. When the problem is deeper, **Show all frames** has the re
 ## The last error, again
 
 You fix the typo, run the cell again, and the error is gone. Then you wonder what it
-said. That is what the R package, [jupyter.errors](https://paon.science/jupyter.errors/),
-is for. Attach it at the top of your notebook, and `last_error()` brings the panel
-back:
+said. That is what jupyter.errors is for. Attach it at the top of your notebook, and
+`last_error()` brings the panel back:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](last-light.png){fig-alt="A cell with last_error(). Under it, the panel of the dplyr error again."}
@@ -138,6 +144,9 @@ pixi run jupyter lab
 Then start a notebook, and make a mistake.
 [Errors as panels](https://paon.science/jupyter.errors/articles/errors.html) says more
 about reading them.
+
+jupyter.errors is built on [hera](../2026-12-24-hera-1.0.0/index.qmd), like the other
+packages of r-jupyter.
 
 An error that doesn't show well?
 [Tell us](https://github.com/r-jupyter/jupyterlab-r-errors/issues).
