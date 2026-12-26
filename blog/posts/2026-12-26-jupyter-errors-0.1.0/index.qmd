@@ -5,10 +5,20 @@ author: Romain François
 date: 2026-12-26
 categories: [releases, demos, errors]
 related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1513082325166-c105b20374bb?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mjl8fGVycm9yfGVufDB8fHx8MTc5ODMwMDAxNHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
+image-alt: "A blue ceramic plate, broken into pieces on a concrete floor"
+photo:
+  url: "https://unsplash.com/photos/broken-blue-ceramic-plate-Odc4dcsjUBw?utm_source=iconographe&utm_medium=referral"
+  author: "CHUTTERSNAP"
 ---
 
+![](https://images.unsplash.com/photo-1513082325166-c105b20374bb?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mjl8fGVycm9yfGVufDB8fHx8MTc5ODMwMDAxNHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max){fig-alt="A blue ceramic plate, broken into pieces on a concrete floor"}
+
+::: photo-credit
+Photo by [CHUTTERSNAP](https://unsplash.com/@chuttersnap?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("error")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
 <!-- TODO before publishing:
-- a photograph, with its credit;
 - the date, and the name of this folder, which starts with it;
 - r-jupyter.errors and jupyterlab-r-errors are on conda-forge: try the commands of
   "Get started";
