@@ -1,0 +1,153 @@
+---
+title: "R errors as panels: jupyterlab-r-errors and jupyter.errors 0.1.0"
+description: "In JupyterLab, an R error shows what went wrong, what caused it, and the calls that led there, and you can bring the last one back."
+author: Romain François
+date: 2026-12-26
+categories: [releases, demos, errors]
+related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1513082325166-c105b20374bb?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mjl8fGVycm9yfGVufDB8fHx8MTc5ODMwMDAxNHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
+image-alt: "A blue ceramic plate, broken into pieces on a concrete floor"
+photo:
+  url: "https://unsplash.com/photos/broken-blue-ceramic-plate-Odc4dcsjUBw?utm_source=iconographe&utm_medium=referral"
+  author: "CHUTTERSNAP"
+---
+
+![](https://images.unsplash.com/photo-1513082325166-c105b20374bb?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mjl8fGVycm9yfGVufDB8fHx8MTc5ODMwMDAxNHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max){fig-alt="A blue ceramic plate, broken into pieces on a concrete floor"}
+
+::: photo-credit
+Photo by [CHUTTERSNAP](https://unsplash.com/@chuttersnap?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("error")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+<!-- TODO before publishing:
+- the date, and the name of this folder, which starts with it;
+- r-jupyter.errors and jupyterlab-r-errors are on conda-forge: try the commands of
+  "Get started";
+- errors.ipynb is in r-jupyter/notebooks: add demos/errors.qmd and
+  demos/_open-errors.qmd, and include the buttons where marked below;
+- once the post about jupyter.display is out, add it to `related`.
+-->
+
+You will see many errors in a notebook, so they had better be easy to read. Here is
+one from a function that looks for a file:
+
+```
+Error in `read_station()` at cell-2.R:12:1:
+! Can't find lyon.csv.
+ℹ `file` is the name of a file in stations/.
+ℹ See `list.files()` for those that exist.
+Run `rlang::last_trace()` to see where the error occurred.
+```
+
+And here is the same one in JupyterLab, as a panel:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](cli-light.png){fig-alt="The same error as a panel. On the left, the message and its two bullets, with the argument and the function in color. On the right, the backtrace, with the cell and the line of the call."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](cli-dark.png){fig-alt="The same error as a panel. On the left, the message and its two bullets, with the argument and the function in color. On the right, the backtrace, with the cell and the line of the call."}
+:::
+
+What went wrong is on the left, how the code got there on the right, or below when the
+notebook is narrow.
+
+Two things make this possible for [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the
+Jupyter kernel for R:
+
+- [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a JupyterLab
+  extension, shows errors as panels. 
+- [jupyter.errors](https://paon.science/jupyter.errors/), an R package, brings the last
+  error back when you need it again.
+
+Each works without the other. Both are 0.1.0, their first release.
+
+## What the author meant
+
+Many packages write their errors with [cli](https://cli.r-lib.org), as the cell above
+does. Its call to `cli_abort()` says more than a sentence: there is a problem and two
+hints, an argument, a function. The panel keeps all that. 
+
+Hints have their own lines, and arguments and functions their colors.
+
+## What caused it
+
+An error often hides another one. Here is a dplyr pipeline with a typo:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](chain-light.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](chain-dark.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames."}
+:::
+
+dplyr says which argument of `mutate()` failed. R says why, under *Caused by error*:
+there is no `heigth`.
+
+The backtrace has only the calls that lead from your cell to the error, with their
+line in the notebook. When the problem is deeper, **Show all frames** has the rest:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](frames-light.png){fig-alt="The same panel after a click on Show all 9 frames: the calls inside dplyr, indented as a tree."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](frames-dark.png){fig-alt="The same panel after a click on Show all 9 frames: the calls inside dplyr, indented as a tree."}
+:::
+
+## The last error, again
+
+You fix the typo, run the cell again, and the error is gone. Then you wonder what it
+said. That is what jupyter.errors is for. Attach it at the top of your notebook, and
+`last_error()` brings the panel back:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](last-light.png){fig-alt="A cell with last_error(). Under it, the panel of the dplyr error again."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](last-dark.png){fig-alt="A cell with last_error(). Under it, the panel of the dplyr error again."}
+:::
+
+## How it works
+
+When an error ends a cell, its calls are still there for the kernel to look at. xeus-r
+describes the error as data: the message and its markup, the causes, the calls. The
+extension draws the panel from that data, rather than from the text.
+
+The kernel sends it only where something can show it. The extension says that it is
+there, and without it you get the text, as before. The panels are saved with the
+notebook, and come back when you open it again.
+
+If you prefer the text, `options(xeusr.error_data = FALSE)` goes back to it:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](text-light.png){fig-alt="A cell that sets the option to FALSE, then fails. Under it, the error of read_station(\"lyon.csv\") as text, with the message and its two bullets, on a red background."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](text-dark.png){fig-alt="A cell that sets the option to FALSE, then fails. Under it, the error of read_station(\"lyon.csv\") as text, with the message and its two bullets, on a red background."}
+:::
+
+## Get started
+
+<!-- TODO: {{</* include /demos/_open-errors.qmd */>}} -->
+
+On your computer, with [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge errors-demo
+cd errors-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-errors r-jupyter.errors r-dplyr
+pixi run jupyter lab
+```
+
+Then start a notebook, and make a mistake.
+[Errors as panels](https://paon.science/jupyter.errors/articles/errors.html) says more
+about reading them.
+
+jupyter.errors is built on [hera](../2026-12-24-hera-1.0.0/index.qmd), like the other
+packages of r-jupyter.
+
+An error that doesn't show well?
+[Tell us](https://github.com/r-jupyter/jupyterlab-r-errors/issues).
