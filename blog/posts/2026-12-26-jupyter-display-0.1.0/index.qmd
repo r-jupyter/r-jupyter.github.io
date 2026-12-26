@@ -5,13 +5,21 @@ author: Romain François
 date: 2026-12-26
 categories: [releases, demos, display]
 related: [2026-12-24-hera-1.0.0, 2026-12-24-xeus-r-1.0.0]
-image: correlations-light.png
-image-alt: "A matrix of correlations in a notebook, each cell colored from blue to red by its value"
+image: "https://images.unsplash.com/photo-1779591211924-c98e0d7a1125?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8ZGlzcGxheXxlbnwwfDB8fHwxNzk4Mjc3ODA4fDA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
+image-alt: "A wall of shelves lit from behind, like a table: in each of its cells, two or three small painted wooden dolls, all different"
+photo:
+  url: "https://unsplash.com/photos/illuminated-wall-display-featuring-numerous-colorful-bottles-1Mk0JiiFxgI?utm_source=iconographe&utm_medium=referral"
+  author: "Lens Fables"
 ---
+
+![](https://images.unsplash.com/photo-1779591211924-c98e0d7a1125?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OXx8ZGlzcGxheXxlbnwwfDB8fHwxNzk4Mjc3ODA4fDA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max){fig-alt="A wall of shelves lit from behind, like a table: in each of its cells, two or three small painted wooden dolls, all different"}
+
+::: photo-credit
+Photo by [Lens Fables](https://unsplash.com/@lensfables?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
 
 <!-- TODO before publishing:
 - the date, and the name of this folder, which starts with it;
-- a photograph with its credit above the first paragraph, and in `image`;
 - r-jupyter.display is on conda-forge: try the commands of "Get started";
 - r-jupyter.display is on emscripten-forge, and tables.ipynb in r-jupyter/notebooks:
   add demos/tables.qmd and demos/_open-tables.qmd, and include the buttons where
