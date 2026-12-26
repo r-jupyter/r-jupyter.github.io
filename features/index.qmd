@@ -126,9 +126,7 @@ Not features of their own, but what the features stand on:
   reach the kernel;
 - [jupyter](https://paon.science/jupyter/), which attaches the core
   packages, and [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
-  which installs their extensions;
-- [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
-  through which extensions tell R what the frontend supports.
+  which installs their extensions.
 
 Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap):
 clickable code in outputs, and more.
