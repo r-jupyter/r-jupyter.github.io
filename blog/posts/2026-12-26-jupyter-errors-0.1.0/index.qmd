@@ -51,12 +51,11 @@ And here is the same one in JupyterLab, as a panel:
 What went wrong is on the left, how the code got there on the right, or below when the
 notebook is narrow.
 
-Two new packages do this, for [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the
+Two things make this possible for [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the
 Jupyter kernel for R:
 
 - [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a JupyterLab
-  extension, shows errors as panels. Install it, and that's all: there is nothing to
-  change in your code, and no R package to attach.
+  extension, shows errors as panels. 
 - [jupyter.errors](https://paon.science/jupyter.errors/), an R package, brings the last
   error back when you need it again.
 
@@ -66,8 +65,9 @@ Each works without the other. Both are 0.1.0, their first release.
 
 Many packages write their errors with [cli](https://cli.r-lib.org), as the cell above
 does. Its call to `cli_abort()` says more than a sentence: there is a problem and two
-hints, an argument, a function. The panel keeps all that. Hints have their own lines,
-and arguments and functions their colors.
+hints, an argument, a function. The panel keeps all that. 
+
+Hints have their own lines, and arguments and functions their colors.
 
 ## What caused it
 
