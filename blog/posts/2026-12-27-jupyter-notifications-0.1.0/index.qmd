@@ -5,12 +5,21 @@ author: Romain François
 date: 2026-12-27
 categories: [releases, demos, notifications]
 related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OHx8bm90aWZpY2F0aW9ufGVufDB8fHx8MTc5ODM1NjI2NHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
+image-alt: "A speech bubble on a green board, outlined by sheets of yellow lined paper, with three crumpled balls of yellow paper in it as an ellipsis"
+photo:
+  url: "https://unsplash.com/photos/three-crumpled-yellow-papers-on-green-surface-surrounded-by-yellow-lined-papers-V5vqWC9gyEU?utm_source=iconographe&utm_medium=referral"
+  author: "Volodymyr Hryshchenko"
 ---
+
+![](https://images.unsplash.com/photo-1577563908411-5077b6dc7624?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OHx8bm90aWZpY2F0aW9ufGVufDB8fHx8MTc5ODM1NjI2NHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max){fig-alt="A speech bubble on a green board, outlined by sheets of yellow lined paper, with three crumpled balls of yellow paper in it as an ellipsis"}
+
+::: photo-credit
+Photo by [Volodymyr Hryshchenko](https://unsplash.com/@lunarts?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("notification")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
 
 <!-- TODO before publishing:
 - the date, and the name of this folder, which starts with it;
-- a photograph, with its credit: `image`, `image-alt` and `photo` above, and the
-  picture here;
 - r-jupyter.notifications and jupyterlab-r-notifications are on conda-forge: try the
   commands of "Get started";
 - the notebook is in r-jupyter/notebooks: add demos/notifications.qmd and
