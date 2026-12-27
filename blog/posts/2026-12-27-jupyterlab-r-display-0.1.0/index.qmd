@@ -1,0 +1,127 @@
+---
+title: "Choose how R shows your data: jupyterlab-r-display 0.1.0"
+description: "A panel in JupyterLab to choose how data frames, matrices and HTML show in your R notebooks, without a line of code."
+author: Romain François
+date: 2026-12-27
+categories: [releases, demos, display]
+related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1780328863518-59a2105192ac?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8M3x8ZGlzcGxheXxlbnwwfHx8fDE3OTgyNzc3OTN8MA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
+image-alt: "The silhouette of someone walking through a dark exhibition room, past an orange wall covered with colorful prints and tote bags"
+photo:
+  url: "https://unsplash.com/photos/a-person-walks-past-an-orange-wall-filled-with-artwork-iPoWZw1HsH8?utm_source=iconographe&utm_medium=referral"
+  author: "Jimmy Liu"
+---
+
+![](https://images.unsplash.com/photo-1780328863518-59a2105192ac?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8M3x8ZGlzcGxheXxlbnwwfHx8fDE3OTgyNzc3OTN8MA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max){fig-alt="The silhouette of someone walking through a dark exhibition room, past an orange wall covered with colorful prints and tote bags"}
+
+::: photo-credit
+Photo by [Jimmy Liu](https://unsplash.com/@jimmy__liu?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+<!-- TODO before publishing:
+- after the post about jupyter.display: add it to `related`, and link to it where
+  marked below;
+- the date, and the name of this folder, which starts with it;
+- jupyterlab-r-display is on conda-forge: try the commands of "Get started".
+-->
+
+<!-- TODO: link jupyter.display to its post. -->
+
+With [jupyter.display](https://paon.science/jupyter.display/), your data frames show as
+tables in a notebook, and you choose how, with a few functions. But when you are looking
+at a table that is too long, you want to change it, not to remember that the function is
+`display_options()` and the option `max_rows`.
+
+[jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display) 0.1.0 is a
+JupyterLab extension that puts these choices next to your notebook, in a panel:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](panel-light.png){fig-alt="A notebook with a data frame shown as a table. On the right, a panel titled Display lists the classes data.frame and matrix, each with a ticked checkbox, a description, and its options max_rows and max_cols."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](panel-dark.png){fig-alt="A notebook with a data frame shown as a table. On the right, a panel titled Display lists the classes data.frame and matrix, each with a ticked checkbox, a description, and its options max_rows and max_cols."}
+:::
+
+The **Display** panel opens from the right side of JupyterLab. It lists what
+jupyter.display can show: data frames, matrices, HTML. For each, it says how it shows, and
+what you can change.
+
+## Fewer rows
+
+A table with 32 rows takes most of the screen. Type 8 in `max_rows`, press Enter, and run
+the cell again:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](options-light.png){fig-alt="In the panel, max_rows of data.frame is 8, with a note that says default 60. In the notebook, a data frame of 32 rows shows its first four and last four rows."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](options-dark.png){fig-alt="In the panel, max_rows of data.frame is 8, with a note that says default 60. In the notebook, a data frame of 32 rows shows its first four and last four rows."}
+:::
+
+The panel reminds you of the default. **Reset** goes back to it.
+
+What is already in the notebook stays as it is: a choice applies to the cells that you run
+from then on.
+
+## Text, please
+
+Sometimes you want what R prints in a console, to copy it into an email for instance.
+Untick `data.frame`, and data frames show as text. Tick it, and they are tables again.
+
+## Another way to see it
+
+A class can have several representations. Your code can add one, and so can a package.
+The panel then has a list to choose from. Here, someone looks at correlations, and has
+added a way to show a matrix with colors:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](providers-light.png){fig-alt="In the panel, a list under matrix is set to correlations. In the notebook, a matrix of correlations shows as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](providers-dark.png){fig-alt="In the panel, a list under matrix is set to correlations. In the notebook, a matrix of correlations shows as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
+:::
+
+You see what is available, with a description of each, and nothing changes until you
+choose. The code of this one is in
+[jupyter.display's article](https://paon.science/jupyter.display/articles/tables.html#your-own-way).
+
+## The panel and your code agree
+
+Everything the panel does, code can do too: `display_options()`, `display_disable()`,
+`display_use()`. Hover over a checkbox, and it tells you which function does the same.
+
+It goes both ways. When a cell changes how something shows, the panel follows. That is
+because it keeps nothing for itself: it shows what R says, and asks R when you change
+something.
+
+The panel's choices last as long as the R session. To keep one, write it in the first
+cell of the notebook: the people you share it with will see the same thing, with the
+extension or without it.
+
+## Get started
+
+On your computer, with [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge display-demo
+cd display-demo
+pixi add jupyterlab jupyterlab-r-display
+pixi run jupyter lab
+```
+
+The extension brings [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the Jupyter kernel
+for R, and jupyter.display with it. Start a notebook with:
+
+```r
+library(jupyter.display)
+```
+
+Then open the panel, on the right.
+
+This is a first version. Next, we would like to put these choices on the output itself,
+and to remember them from one session to the next.
+[The plan is here](https://github.com/r-jupyter/roadmap/issues/24), and your ideas are
+[welcome](https://github.com/r-jupyter/jupyterlab-r-display/issues).
