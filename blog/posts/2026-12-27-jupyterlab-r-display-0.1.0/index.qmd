@@ -4,7 +4,7 @@ description: "A panel in JupyterLab to choose how data frames, matrices and HTML
 author: Romain François
 date: 2026-12-27
 categories: [releases, demos, display]
-related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+related: [2026-12-26-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0]
 image: "https://images.unsplash.com/photo-1780328863518-59a2105192ac?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8M3x8ZGlzcGxheXxlbnwwfHx8fDE3OTgyNzc3OTN8MA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
 image-alt: "The silhouette of someone walking through a dark exhibition room, past an orange wall covered with colorful prints and tote bags"
 photo:
@@ -18,22 +18,23 @@ photo:
 Photo by [Jimmy Liu](https://unsplash.com/@jimmy__liu?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-<!-- TODO before publishing:
-- after the post about jupyter.display: add it to `related`, and link to it where
-  marked below;
+<!-- TODO before publishing, after the post about jupyter.display:
+- the name of its folder, in `related` and in the links, if its date changed;
 - the date, and the name of this folder, which starts with it;
 - jupyterlab-r-display is on conda-forge: try the commands of "Get started".
 -->
 
-<!-- TODO: link jupyter.display to its post. -->
+[jupyter.display](../2026-12-26-jupyter-display-0.1.0/index.qmd) turned your data frames
+into tables, and left you with the last word: `display_disable()` for text,
+`display_use()` for a representation of your own.
 
-With [jupyter.display](https://paon.science/jupyter.display/), your data frames show as
-tables in a notebook, and you choose how, with a few functions. But when you are looking
-at a table that is too long, you want to change it, not to remember that the function is
-`display_options()` and the option `max_rows`.
+These are functions, so you have to know them. When you are looking at a table that is too
+long, you want to make it shorter, not to remember that it takes `display_options()` and
+`max_rows`.
 
-[jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display) 0.1.0 is a
-JupyterLab extension that puts these choices next to your notebook, in a panel:
+[jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display) 0.1.0 is the
+second half: a JupyterLab extension that puts the same choices next to your notebook, in a
+panel:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](panel-light.png){fig-alt="A notebook with a data frame shown as a table. On the right, a panel titled Display lists the classes data.frame and matrix, each with a ticked checkbox, a description, and its options max_rows and max_cols."}
@@ -67,14 +68,15 @@ from then on.
 
 ## Text, please
 
-Sometimes you want what R prints in a console, to copy it into an email for instance.
-Untick `data.frame`, and data frames show as text. Tick it, and they are tables again.
+Last time, showing a data frame as text took `display_disable("data.frame")`, and
+`display_enable("data.frame")` to change your mind. Here, it is a checkbox: untick
+`data.frame`, and tick it again.
 
-## Another way to see it
+## The correlations, again
 
-A class can have several representations. Your code can add one, and so can a package.
-The panel then has a list to choose from. Here, someone looks at correlations, and has
-added a way to show a matrix with colors:
+Remember the matrix of correlations, and its colored cells? `display_provide()` offered
+them, under the name `correlations`. The panel now has a list for matrices, where you can
+pick them:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](providers-light.png){fig-alt="In the panel, a list under matrix is set to correlations. In the notebook, a matrix of correlations shows as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
@@ -84,14 +86,13 @@ added a way to show a matrix with colors:
 ![](providers-dark.png){fig-alt="In the panel, a list under matrix is set to correlations. In the notebook, a matrix of correlations shows as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
 :::
 
-You see what is available, with a description of each, and nothing changes until you
-choose. The code of this one is in
-[jupyter.display's article](https://paon.science/jupyter.display/articles/tables.html#your-own-way).
+The list says what each one offers, and it has those that packages provide too. As before,
+nothing changes until you choose.
 
 ## The panel and your code agree
 
-Everything the panel does, code can do too: `display_options()`, `display_disable()`,
-`display_use()`. Hover over a checkbox, and it tells you which function does the same.
+The functions are still there, and the panel does nothing that they can't. Hover over a
+checkbox, and it tells you which one does the same.
 
 It goes both ways. When a cell changes how something shows, the panel follows. That is
 because it keeps nothing for itself: it shows what R says, and asks R when you change
