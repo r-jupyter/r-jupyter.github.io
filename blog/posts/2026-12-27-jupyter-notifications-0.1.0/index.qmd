@@ -1,0 +1,144 @@
+---
+title: "Notifications from R: jupyter.notifications and jupyterlab-r-notifications 0.1.0"
+description: "R code can tell you how it is going while a cell runs, and ask you a question, with JupyterLab's own notifications."
+author: Romain François
+date: 2026-12-27
+categories: [releases, demos, notifications]
+related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+---
+
+<!-- TODO before publishing:
+- the date, and the name of this folder, which starts with it;
+- a photograph, with its credit: `image`, `image-alt` and `photo` above, and the
+  picture here;
+- r-jupyter.notifications and jupyterlab-r-notifications are on conda-forge: try the
+  commands of "Get started";
+- the notebook is in r-jupyter/notebooks: add demos/notifications.qmd and
+  demos/_open-notifications.qmd, and include the buttons where marked below;
+- once the posts about jupyter.display and jupyter.errors are out, add them to
+  `related`.
+-->
+
+You start a cell that takes ten minutes, and go and work on something else. Is it done
+yet? You scroll back to look. Not yet. You scroll back again.
+
+It would be simpler if R told you:
+
+```r
+library(jupyter.notifications)
+
+models <- lapply(datasets, fit_model)
+notify_success("Models fitted")
+```
+
+When the models are ready, JupyterLab says so in the corner of its window, wherever you
+are in the notebook. Nothing is added to the output of the cell.
+
+It takes two pieces, with [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the Jupyter
+kernel for R:
+
+- [jupyter.notifications](https://paon.science/jupyter.notifications/), an R package,
+  sends notifications.
+- [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications),
+  a JupyterLab extension, shows them.
+
+Both are 0.1.0, their first release.
+
+## Good news and bad news
+
+A notification can be information, a success, a warning or an error, and it can have
+an emoji:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](types-light.png){fig-alt="Six notifications stacked at the bottom right of a notebook: Deployed with a rocket, All tests pass with a party popper, Computation failed, Missing observations, Computation complete and Starting computation, each with the color of its type."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](types-dark.png){fig-alt="Six notifications stacked at the bottom right of a notebook: Deployed with a rocket, All tests pass with a party popper, Computation failed, Missing observations, Computation complete and Starting computation, each with the color of its type."}
+:::
+
+These are JupyterLab's own notifications, so they behave as the others do. Most go away
+after a few seconds, an error stays until you dismiss it, and the notification center,
+in the status bar, keeps them all.
+
+## How far along
+
+For a long computation, you may want to know more than when it ends.
+`notify_progress()` returns a notification that your code updates as it goes:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](progress-light.png){fig-alt="A notebook whose cell is still running. At the bottom right, a notification says Fitting models (70%), above a progress bar."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](progress-dark.png){fig-alt="A notebook whose cell is still running. At the bottom right, a notification says Fitting models (70%), above a progress bar."}
+:::
+
+The bar moves while the cell runs. At the end, the same notification turns into a
+success, and `$release()` leaves it to JupyterLab.
+
+## A question
+
+A notification can also ask you something. Give it `actions`, a list of functions, and
+it has a button for each:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](actions-light.png){fig-alt="A cell calls notify_warning() with two actions. At the bottom right, a notification asks: Which data set should the analysis use? It has two buttons, Sample and Full."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](actions-dark.png){fig-alt="A cell calls notify_warning() with two actions. At the bottom right, a notification asks: Which data set should the analysis use? It has two buttons, Sample and Full."}
+:::
+
+Click **Full**, and its function runs in your R session: here, it sets an option that the
+next cells can use. If a cell is running, the function waits for it to finish.
+
+The buttons know nothing of your code. JupyterLab only tells R which one you clicked, and
+R runs the function that it kept.
+
+## Anywhere else
+
+You can leave `notify()` in a script or a package. In a terminal, a notification is a
+message:
+
+```r
+notify("All tests pass", emoji = "🎉")
+#> 🎉 All tests pass
+```
+
+In a notebook without the extension, your code runs just the same.
+
+Nothing in the messages between R and JupyterLab is specific to either.
+[The protocol](https://github.com/r-jupyter/jupyter.notifications/blob/main/PROTOCOL.md)
+is a short document, for anyone who would like to show R's notifications in another
+frontend, or send them from another kernel.
+
+## Get started
+
+<!-- TODO: {{</* include /demos/_open-notifications.qmd */>}} -->
+
+On your computer, with [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge notifications-demo
+cd notifications-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-notifications r-jupyter.notifications
+pixi run jupyter lab
+```
+
+Then start a notebook, and say hello:
+
+```r
+jupyter.notifications::notify("Hello, JupyterLab!")
+```
+
+[A tour of notifications](https://paon.science/jupyter.notifications/articles/tour.html)
+goes through all of this, and
+[Showing progress](https://paon.science/jupyter.notifications/articles/progress.html)
+says more about long computations.
+
+jupyter.notifications is built on [hera](../2026-12-24-hera-1.0.0/index.qmd), like the
+other packages of r-jupyter.
+
+Something that R should tell you?
+[Tell us](https://github.com/r-jupyter/jupyter.notifications/issues).
