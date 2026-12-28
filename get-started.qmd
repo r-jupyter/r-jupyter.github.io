@@ -37,7 +37,7 @@ These notebooks run in your browser, with nothing to install, or on your compute
 
 ## The features
 
-Three are released. Add their packages to the ones above:
+Four are released. Add their packages to the ones above:
 
 - [jupyter.display](features/index.qmd#display), which shows data frames as tables:
   `r-jupyter.display`;
@@ -46,7 +46,10 @@ Three are released. Add their packages to the ones above:
   `jupyterlab-r-notifications`;
 - [jupyter.statusbar](features/index.qmd#statusbar), which shows what R is doing in
   JupyterLab's status bar: `r-jupyter.statusbar`, and its extension,
-  `jupyterlab-r-statusbar`.
+  `jupyterlab-r-statusbar`;
+- [jupyter.errors](features/index.qmd#errors), which brings back the panel of the last
+  error: `r-jupyter.errors`, and the extension that shows errors as panels,
+  `jupyterlab-r-errors`.
 
 The other packages and JupyterLab extensions of the [features](features/index.qmd) are
 not released yet. Until they are,
