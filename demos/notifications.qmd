@@ -1,0 +1,50 @@
+---
+title: "Notifications from R"
+description: "R code says how it is going while a cell runs, and asks a question with buttons, with jupyter.notifications."
+image: notifications.png
+image-alt: "A notification asks: Which data set should the analysis use? It has two buttons, Sample and Full"
+toc: false
+---
+
+News, good and bad, while a cell runs, and the progress of a computation, with
+JupyterLab's own notifications. Then a question: click a button, and its function
+runs in R.
+
+From the article [Notifications from R](../blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](notifications-light.png){fig-alt="A cell calls notify_warning() with two actions. At the bottom right, a notification asks: Which data set should the analysis use? It has two buttons, Sample and Full."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](notifications-dark.png){fig-alt="A cell calls notify_warning() with two actions. At the bottom right, a notification asks: Which data set should the analysis use? It has two buttons, Sample and Full."}
+:::
+
+## In your browser
+
+{{< include _open-notifications.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, with Shift+Enter.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge notifications-demo
+cd notifications-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-notifications r-jupyter.notifications
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/notifications.ipynb
+pixi run jupyter lab notifications.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.notifications,
+`r-jupyter.notifications` on conda-forge, and the JupyterLab extension
+`jupyterlab-r-notifications`.
