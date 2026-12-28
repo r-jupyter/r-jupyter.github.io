@@ -18,7 +18,7 @@ photo:
 Photo by [Edgar Chaparro](https://unsplash.com/@echaparro?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("bar")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-Not that kind of bar. This one is at the bottom of JupyterLab's window, where it says
+Not that kind of bar 🤪 🥃. This one is at the bottom of JupyterLab's window, where it says
 which kernel you use and whether it is busy.
 
 Busy with what, though? R can now say:
