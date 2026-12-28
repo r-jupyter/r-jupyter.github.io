@@ -1,0 +1,50 @@
+---
+title: "R in the status bar"
+description: "R code shows what it is doing in JupyterLab's status bar, and keeps it up to date while a cell runs, with jupyter.statusbar."
+image: statusbar.png
+image-alt: "In JupyterLab's status bar, a small progress bar and the text Model 72 of 100"
+toc: false
+---
+
+What R is doing, in JupyterLab's status bar: a text and a small progress bar, which
+change while a cell runs. Then items that go when their function ends, even when it
+fails.
+
+From the article [R in the status bar](../blog/posts/2026-12-28-jupyter-statusbar-0.1.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](statusbar-light.png){fig-alt="A notebook whose cell is still running. In the status bar, next to the name of the kernel, a small bar is almost three quarters full, with the text Model 72 of 100."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](statusbar-dark.png){fig-alt="A notebook whose cell is still running. In the status bar, next to the name of the kernel, a small bar is almost three quarters full, with the text Model 72 of 100."}
+:::
+
+## In your browser
+
+{{< include _open-statusbar.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, with Shift+Enter.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge statusbar-demo
+cd statusbar-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-statusbar r-jupyter.statusbar
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/statusbar.ipynb
+pixi run jupyter lab statusbar.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.statusbar,
+`r-jupyter.statusbar` on conda-forge, and the JupyterLab extension
+`jupyterlab-r-statusbar`.
