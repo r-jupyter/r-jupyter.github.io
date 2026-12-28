@@ -2,9 +2,9 @@
 title: "R in the status bar: jupyter.statusbar and jupyterlab-r-statusbar 0.1.0"
 description: "R code can show what it is doing in JupyterLab's status bar, and keep it up to date while a cell runs."
 author: Romain François
-date: 2026-12-27
+date: 2026-12-28
 categories: [releases, demos, statusbar]
-related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+related: [2026-12-28-jupyter-notifications-0.1.0, 2026-12-28-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
 image: "https://images.unsplash.com/photo-1597290282695-edc43d0e7129?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mnx8YmFyfGVufDB8fHx8MTc5ODM2MjE2NXww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
 image-alt: "A dimly lit bar at night: three wooden shelves full of bottles, lit in warm orange, behind a dark counter with empty stools"
 photo:
@@ -17,16 +17,6 @@ photo:
 ::: photo-credit
 Photo by [Edgar Chaparro](https://unsplash.com/@echaparro?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("bar")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
-
-<!-- TODO before publishing:
-- the date, and the name of this folder, which starts with it;
-- r-jupyter.statusbar and jupyterlab-r-statusbar are on conda-forge: try the
-  commands of "Get started";
-- the notebook is in r-jupyter/notebooks: add demos/statusbar.qmd and
-  demos/_open-statusbar.qmd, and include the buttons where marked below;
-- once the posts about jupyter.display, jupyter.errors and jupyter.notifications
-  are out, add them to `related`, and link to the last one where marked below.
--->
 
 Not that kind of bar. This one is at the bottom of JupyterLab's window, where it says
 which kernel you use and whether it is busy.
@@ -78,9 +68,7 @@ that kernel, hide when you go to another one, and are gone when the kernel resta
 
 ## A state, not an event
 
-<!-- TODO: link jupyter.notifications to its post. -->
-
-[jupyter.notifications](https://paon.science/jupyter.notifications/) tells you that
+[jupyter.notifications](../2026-12-28-jupyter-notifications-0.1.0/index.qmd) tells you that
 something happened: the models are ready, or the import failed. A status item tells you
 how things are now: which data is loaded, how far the simulation got. When that changes,
 the item changes with it, and there is nothing to dismiss.
@@ -107,7 +95,9 @@ protocol is there for you too.
 
 ## Get started
 
-<!-- TODO: {{</* include /demos/_open-statusbar.qmd */>}} -->
+The [demo notebook](../../../demos/statusbar.qmd) runs in your browser, with nothing to install:
+
+{{< include /demos/_open-statusbar.qmd >}}
 
 On your computer, with [Pixi](https://pixi.sh):
 
