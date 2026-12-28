@@ -117,8 +117,7 @@ protocol as ipywidgets.
 - **[hera](https://paon.science/hera/)** is the R API that packages
   use to reach the kernel: rich representations, `display()`, comms.
 - **R packages on hera** and **JupyterLab extensions** build the features.
-  Extensions tell R what they support through
-  [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities).
+  Extensions tell R what they support, so that R knows what will show.
 
 The [architecture](https://github.com/r-jupyter/roadmap/blob/main/ARCHITECTURE.md)
 explains the split. Extensions don't need to live in r-jupyter to be part of
