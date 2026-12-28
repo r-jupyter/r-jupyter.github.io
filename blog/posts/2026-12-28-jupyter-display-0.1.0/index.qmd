@@ -2,7 +2,7 @@
 title: "jupyter.display 0.1.0: your data frames as tables"
 description: "Data frames, tibbles, matrices, HTML and gt tables show as what they are in a Jupyter notebook, and you choose how."
 author: Romain François
-date: 2026-12-26
+date: 2026-12-28
 categories: [releases, demos, display]
 related: [2026-12-24-hera-1.0.0, 2026-12-24-xeus-r-1.0.0]
 image: "https://images.unsplash.com/photo-1774514580740-abec6ebeddaa?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Nnx8ZGlzcGxheXxlbnwwfDB8fHwxNzk4Mjc3ODA4fDA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
@@ -17,14 +17,6 @@ photo:
 ::: photo-credit
 Photo by [Neon Wang](https://unsplash.com/@neonwangphotography?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
-
-<!-- TODO before publishing:
-- the date, and the name of this folder, which starts with it;
-- r-jupyter.display is on conda-forge: try the commands of "Get started";
-- r-jupyter.display is on emscripten-forge, and tables.ipynb in r-jupyter/notebooks:
-  add demos/tables.qmd and demos/_open-tables.qmd, and include the buttons where
-  marked below.
--->
 
 End a cell with a data frame, and R does what it does in a console: it prints it.
 
@@ -99,8 +91,26 @@ open them in a browser, and the cell stays empty:
 ![](gt-dark.png){fig-alt="A cell makes a gt table. Under it, the table, with the title Four cars, and its miles per gallon in shades of blue."}
 :::
 
+A gt table can be interactive too. Add
+[`opt_interactive()`](https://gt.rstudio.com/reference/opt_interactive.html), and you can
+sort it, search it and turn its pages, right in the notebook:
+
+```r
+library(gt)
+
+gtcars |>
+  gt() |>
+  opt_interactive(use_search = TRUE)
+```
+
 Both are isolated from the rest of the notebook, so that their styles don't change
 your other cells.
+
+What you do in the table stays in the table: R doesn't hear about it. That is where
+[jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) will go further,
+once it is released: leaflet maps, DT tables and other
+[htmlwidgets](https://www.htmlwidgets.org/), live in the notebook, and sending what you
+do back to R.
 
 ## You choose
 
@@ -147,7 +157,9 @@ notebook behind your back: `display_methods()` lists what is available, and you 
 
 ## Get started
 
-<!-- TODO: {{</* include /demos/_open-tables.qmd */>}} -->
+The [demo notebook](../../../demos/tables.qmd) runs in your browser, with nothing to install:
+
+{{< include /demos/_open-tables.qmd >}}
 
 On your computer, with [Pixi](https://pixi.sh):
 
