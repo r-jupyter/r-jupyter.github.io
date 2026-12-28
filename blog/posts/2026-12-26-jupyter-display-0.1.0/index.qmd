@@ -18,13 +18,7 @@ photo:
 Photo by [Neon Wang](https://unsplash.com/@neonwangphotography?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-<!-- TODO before publishing:
-- the date, and the name of this folder, which starts with it;
-- r-jupyter.display is on conda-forge: try the commands of "Get started";
-- r-jupyter.display is on emscripten-forge, and tables.ipynb in r-jupyter/notebooks:
-  add demos/tables.qmd and demos/_open-tables.qmd, and include the buttons where
-  marked below.
--->
+<!-- TODO before publishing: the date, and the name of this folder, which starts with it. -->
 
 End a cell with a data frame, and R does what it does in a console: it prints it.
 
@@ -147,7 +141,9 @@ notebook behind your back: `display_methods()` lists what is available, and you 
 
 ## Get started
 
-<!-- TODO: {{</* include /demos/_open-tables.qmd */>}} -->
+The [demo notebook](../../../demos/tables.qmd) runs in your browser, with nothing to install:
+
+{{< include /demos/_open-tables.qmd >}}
 
 On your computer, with [Pixi](https://pixi.sh):
 
