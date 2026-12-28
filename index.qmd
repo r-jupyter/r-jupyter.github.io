@@ -26,8 +26,9 @@ install what is missing.
 
 [hera](blog/posts/2026-12-24-hera-1.0.0/index.qmd) 1.0.0 is out, with
 [xeus-r](blog/posts/2026-12-24-xeus-r-1.0.0/index.qmd) 1.0.0, and so are
-[jupyter.display](blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd) and
-[jupyter.notifications](blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd) 0.1.0. The
+[jupyter.display](blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd),
+[jupyter.notifications](blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd) and
+[jupyter.statusbar](blog/posts/2026-12-28-jupyter-statusbar-0.1.0/index.qmd) 0.1.0. The
 other hexagons are grey until their package is released. Meanwhile,
 [the preview](get-started.qmd#run-the-preview) runs what has been merged, on
 your own computer.

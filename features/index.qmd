@@ -63,7 +63,7 @@ use it too.
 |---|---|
 | R | [jupyter.statusbar](https://paon.science/jupyter.statusbar/) |
 | JupyterLab | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
-| Status | core |
+| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-statusbar-0.1.0/index.qmd) |
 
 ## Progress {#progress}
 

@@ -37,13 +37,16 @@ These notebooks run in your browser, with nothing to install, or on your compute
 
 ## The features
 
-Two are released. Add their packages to the ones above:
+Three are released. Add their packages to the ones above:
 
 - [jupyter.display](features/index.qmd#display), which shows data frames as tables:
   `r-jupyter.display`;
 - [jupyter.notifications](features/index.qmd#notifications), which sends notifications
   to JupyterLab: `r-jupyter.notifications`, and its extension,
-  `jupyterlab-r-notifications`.
+  `jupyterlab-r-notifications`;
+- [jupyter.statusbar](features/index.qmd#statusbar), which shows what R is doing in
+  JupyterLab's status bar: `r-jupyter.statusbar`, and its extension,
+  `jupyterlab-r-statusbar`.
 
 The other packages and JupyterLab extensions of the [features](features/index.qmd) are
 not released yet. Until they are,
