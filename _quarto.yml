@@ -34,6 +34,9 @@ website:
       - icon: linkedin
         href: https://www.linkedin.com/company/paon-science/
         aria-label: paon.science on LinkedIn
+      - icon: bluesky
+        href: https://bsky.app/profile/paon.science
+        aria-label: paon.science on Bluesky
 
   page-footer:
     left: "[paon]{.rj-name}.science: the R in Jupyter, by [r-jupyter](https://github.com/r-jupyter)."
