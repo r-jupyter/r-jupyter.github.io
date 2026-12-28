@@ -18,10 +18,7 @@ photo:
 Photo by [Volodymyr Hryshchenko](https://unsplash.com/@lunarts?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("notification")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-You start a cell that takes ten minutes, and go and work on something else. Is it done
-yet? You scroll back to look. Not yet. You scroll back again.
-
-It would be simpler if R told you:
+Let's dive in directly: 
 
 ```r
 library(jupyter.notifications)
