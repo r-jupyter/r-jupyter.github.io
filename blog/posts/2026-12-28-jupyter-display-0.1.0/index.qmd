@@ -91,8 +91,26 @@ open them in a browser, and the cell stays empty:
 ![](gt-dark.png){fig-alt="A cell makes a gt table. Under it, the table, with the title Four cars, and its miles per gallon in shades of blue."}
 :::
 
+A gt table can be interactive too. Add
+[`opt_interactive()`](https://gt.rstudio.com/reference/opt_interactive.html), and you can
+sort it, search it and turn its pages, right in the notebook:
+
+```r
+library(gt)
+
+gtcars |>
+  gt() |>
+  opt_interactive(use_search = TRUE)
+```
+
 Both are isolated from the rest of the notebook, so that their styles don't change
 your other cells.
+
+What you do in the table stays in the table: R doesn't hear about it. That is where
+[jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) will go further,
+once it is released: leaflet maps, DT tables and other
+[htmlwidgets](https://www.htmlwidgets.org/), live in the notebook, and sending what you
+do back to R.
 
 ## You choose
 
