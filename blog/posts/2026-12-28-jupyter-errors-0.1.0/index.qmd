@@ -2,9 +2,9 @@
 title: "R errors as panels: jupyterlab-r-errors and jupyter.errors 0.1.0"
 description: "In JupyterLab, an R error shows what went wrong, what caused it, and the calls that led there, and you can bring the last one back."
 author: Romain François
-date: 2026-12-26
+date: 2026-12-28
 categories: [releases, demos, errors]
-related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+related: [2026-12-28-jupyter-notifications-0.1.0, 2026-12-28-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
 image: "https://images.unsplash.com/photo-1513082325166-c105b20374bb?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mjl8fGVycm9yfGVufDB8fHx8MTc5ODMwMDAxNHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
 image-alt: "A blue ceramic plate, broken into pieces on a concrete floor"
 photo:
@@ -17,15 +17,6 @@ photo:
 ::: photo-credit
 Photo by [CHUTTERSNAP](https://unsplash.com/@chuttersnap?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("error")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
-
-<!-- TODO before publishing:
-- the date, and the name of this folder, which starts with it;
-- r-jupyter.errors and jupyterlab-r-errors are on conda-forge: try the commands of
-  "Get started";
-- errors.ipynb is in r-jupyter/notebooks: add demos/errors.qmd and
-  demos/_open-errors.qmd, and include the buttons where marked below;
-- once the post about jupyter.display is out, add it to `related`.
--->
 
 You will see many errors in a notebook, so they had better be easy to read. Here is
 one from a function that looks for a file:
@@ -131,7 +122,9 @@ If you prefer the text, `options(xeusr.error_data = FALSE)` goes back to it:
 
 ## Get started
 
-<!-- TODO: {{</* include /demos/_open-errors.qmd */>}} -->
+The [demo notebook](../../../demos/errors.qmd) runs in your browser, with nothing to install:
+
+{{< include /demos/_open-errors.qmd >}}
 
 On your computer, with [Pixi](https://pixi.sh):
 

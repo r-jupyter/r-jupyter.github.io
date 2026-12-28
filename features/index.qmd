@@ -25,9 +25,9 @@ and the backtrace on the other. `last_error()` shows the last one again, and
 
 | | |
 |---|---|
-| R | the xeus-r kernel, and [jupyter.errors](https://github.com/r-jupyter/jupyter.errors) |
+| R | the xeus-r kernel, and [jupyter.errors](https://paon.science/jupyter.errors/) |
 | JupyterLab | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
-| Status | core |
+| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd) |
 
 ## Rich representations {#display}
 
