@@ -2,9 +2,9 @@
 title: "Notifications from R: jupyter.notifications and jupyterlab-r-notifications 0.1.0"
 description: "R code can tell you how it is going while a cell runs, and ask you a question, with JupyterLab's own notifications."
 author: Romain François
-date: 2026-12-27
+date: 2026-12-28
 categories: [releases, demos, notifications]
-related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+related: [2026-12-28-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
 image: "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8OHx8bm90aWZpY2F0aW9ufGVufDB8fHx8MTc5ODM1NjI2NHww&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
 image-alt: "A speech bubble on a green board, outlined by sheets of yellow lined paper, with three crumpled balls of yellow paper in it as an ellipsis"
 photo:
@@ -17,16 +17,6 @@ photo:
 ::: photo-credit
 Photo by [Volodymyr Hryshchenko](https://unsplash.com/@lunarts?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("notification")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
-
-<!-- TODO before publishing:
-- the date, and the name of this folder, which starts with it;
-- r-jupyter.notifications and jupyterlab-r-notifications are on conda-forge: try the
-  commands of "Get started";
-- the notebook is in r-jupyter/notebooks: add demos/notifications.qmd and
-  demos/_open-notifications.qmd, and include the buttons where marked below;
-- once the posts about jupyter.display and jupyter.errors are out, add them to
-  `related`.
--->
 
 You start a cell that takes ten minutes, and go and work on something else. Is it done
 yet? You scroll back to look. Not yet. You scroll back again.
@@ -124,7 +114,9 @@ frontend, or send them from another kernel.
 
 ## Get started
 
-<!-- TODO: {{</* include /demos/_open-notifications.qmd */>}} -->
+The [demo notebook](../../../demos/notifications.qmd) runs in your browser, with nothing to install:
+
+{{< include /demos/_open-notifications.qmd >}}
 
 On your computer, with [Pixi](https://pixi.sh):
 

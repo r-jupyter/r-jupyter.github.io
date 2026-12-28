@@ -51,7 +51,7 @@ is still running and without writing to its output, and
 |---|---|
 | R | [jupyter.notifications](https://paon.science/jupyter.notifications/) |
 | JupyterLab | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
-| Status | core |
+| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd) |
 
 ## The status bar {#statusbar}
 
