@@ -1,0 +1,49 @@
+---
+title: "Tables and HTML"
+description: "Data frames, tibbles, matrices and HTML show as what they are, and you choose how, with jupyter.display."
+image: tables.png
+image-alt: "A matrix of correlations, as cells colored from dark blue, for the negative ones, to dark red, for the positive ones"
+toc: false
+---
+
+Data frames, tibbles and matrices show as tables, and what htmltools builds as
+HTML. Then turn a class off and on, and show a matrix of correlations in a way of
+your own, as colored cells.
+
+From the article [jupyter.display 0.1.0: your data frames as tables](../blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](tables-light.png){fig-alt="A cell calls display_use(), then shows a matrix of correlations, as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](tables-dark.png){fig-alt="A cell calls display_use(), then shows a matrix of correlations, as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
+:::
+
+## In your browser
+
+{{< include _open-tables.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, with Shift+Enter.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge tables-demo
+cd tables-demo
+pixi add xeus-r=1.0.0 jupyterlab r-jupyter.display r-dplyr
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/tables.ipynb
+pixi run jupyter lab tables.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.display and dplyr, which are
+`r-jupyter.display` and `r-dplyr` on conda-forge.

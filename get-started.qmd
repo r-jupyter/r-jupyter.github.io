@@ -37,8 +37,10 @@ These notebooks run in your browser, with nothing to install, or on your compute
 
 ## The features
 
-The packages and the JupyterLab extensions of the
-[features](features/index.qmd) are not released yet. Until they are,
+[jupyter.display](features/index.qmd#display), which shows data frames as tables,
+is released: add `r-jupyter.display` to the packages above. The other packages and
+the JupyterLab extensions of the [features](features/index.qmd) are not released
+yet. Until they are,
 [the preview](https://github.com/r-jupyter/preview) builds the kernel
 from source with the R packages and the JupyterLab extensions around it, and
 opens a notebook that shows them.
