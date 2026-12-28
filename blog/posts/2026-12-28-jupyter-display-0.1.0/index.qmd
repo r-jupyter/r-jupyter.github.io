@@ -2,7 +2,7 @@
 title: "jupyter.display 0.1.0: your data frames as tables"
 description: "Data frames, tibbles, matrices, HTML and gt tables show as what they are in a Jupyter notebook, and you choose how."
 author: Romain François
-date: 2026-12-26
+date: 2026-12-28
 categories: [releases, demos, display]
 related: [2026-12-24-hera-1.0.0, 2026-12-24-xeus-r-1.0.0]
 image: "https://images.unsplash.com/photo-1774514580740-abec6ebeddaa?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Nnx8ZGlzcGxheXxlbnwwfDB8fHwxNzk4Mjc3ODA4fDA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
@@ -17,8 +17,6 @@ photo:
 ::: photo-credit
 Photo by [Neon Wang](https://unsplash.com/@neonwangphotography?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
-
-<!-- TODO before publishing: the date, and the name of this folder, which starts with it. -->
 
 End a cell with a data frame, and R does what it does in a console: it prints it.
 

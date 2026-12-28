@@ -39,7 +39,7 @@ are shown; tables and HTML need no extension.
 |---|---|
 | R | [jupyter.display](https://paon.science/jupyter.display/) |
 | JupyterLab | [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display), optional |
-| Status | core; jupyter.display 0.1.0 is [released](../blog/posts/2026-12-26-jupyter-display-0.1.0/index.qmd) |
+| Status | core; jupyter.display 0.1.0 is [released](../blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd) |
 
 ## Notifications {#notifications}
 

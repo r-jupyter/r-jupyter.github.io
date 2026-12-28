@@ -10,7 +10,7 @@ Data frames, tibbles and matrices show as tables, and what htmltools builds as
 HTML. Then turn a class off and on, and show a matrix of correlations in a way of
 your own, as colored cells.
 
-From the article [jupyter.display 0.1.0: your data frames as tables](../blog/posts/2026-12-26-jupyter-display-0.1.0/index.qmd).
+From the article [jupyter.display 0.1.0: your data frames as tables](../blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd).
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](tables-light.png){fig-alt="A cell calls display_use(), then shows a matrix of correlations, as cells colored from dark blue, for the negative ones, to dark red, for the positive ones."}
