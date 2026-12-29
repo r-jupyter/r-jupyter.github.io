@@ -1,0 +1,6 @@
+<!-- TODO: once r-jupyter/notebooks#10 is merged, name its merge commit in the Notebook.link address, in place of "main". -->
+
+::: {.rj-open}
+[Open in JupyterLite](https://paon.science/notebooks/1.0.0/lab/index.html?path=progress.ipynb){.btn .btn-primary}
+[Open in Notebook.link](https://notebook.link/github/r-jupyter/notebooks/commit/main/?path=1.0.0/files/progress.ipynb){.btn .rj-notebook-link}
+:::
