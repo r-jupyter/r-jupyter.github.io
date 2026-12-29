@@ -5,9 +5,18 @@ author: Romain François
 date: 2026-12-29
 categories: [releases, demos, progress]
 related: [2026-12-28-jupyter-statusbar-0.1.0, 2026-12-28-jupyter-notifications-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1448387473223-5c37445527e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mnx8cHJvZ3Jlc3N8ZW58MHx8fHwxNzk4NTI5NzY3fDA&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "Someone in bright red shoes climbs blue metal stairs, one foot on a step and the other on its way to the next"
+photo:
+  url: "https://unsplash.com/photos/person-stepping-on-blue-stairs-7_kRuX1hSXM?utm_source=iconographe&utm_medium=referral"
+  author: "Lindsay Henwood"
 ---
 
-<!-- TODO: the photograph, with its credit, and image, image-alt and photo above. -->
+![](https://images.unsplash.com/photo-1448387473223-5c37445527e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mnx8cHJvZ3Jlc3N8ZW58MHx8fHwxNzk4NTI5NzY3fDA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="Someone in bright red shoes climbs blue metal stairs, one foot on a step and the other on its way to the next"}
+
+::: photo-credit
+Photo by [Lindsay Henwood](https://unsplash.com/@lindsayhenwood?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("progress")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
 
 You run a cell, and it says `[*]`. A minute later, it still says `[*]`. Is it almost
 done, or is it time for a coffee?
