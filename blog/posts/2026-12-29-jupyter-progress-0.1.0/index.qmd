@@ -1,0 +1,169 @@
+---
+title: "How far along? jupyter.progress and jupyterlab-r-progress 0.1.0"
+description: "The progress of R code, as a thin bar on the cell that runs it, in a notification, in the status bar, or in a way of your own."
+author: Romain François
+date: 2026-12-29
+categories: [releases, demos, progress]
+related: [2026-12-28-jupyter-statusbar-0.1.0, 2026-12-28-jupyter-notifications-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+---
+
+<!-- TODO: the photograph, with its credit, and image, image-alt and photo above. -->
+
+You run a cell, and it says `[*]`. A minute later, it still says `[*]`. Is it almost
+done, or is it time for a coffee?
+
+R code often knows. purrr has `.progress = TRUE`, many packages show the progress bars of
+cli, and yours can report its own with progressr. But these bars are made for a terminal.
+In a notebook, they end up as lines of text in the output of the cell, and stay there
+once the work is done.
+
+They now have a better place to go:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](cell-light.png){fig-alt="A notebook. The first cell loads jupyter.progress and calls use_progress(). The second one, a call to purrr::walk() with .progress = TRUE, is still running, with a thin blue bar along its bottom edge, about two thirds of the way."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](cell-dark.png){fig-alt="A notebook. The first cell loads jupyter.progress and calls use_progress(). The second one, a call to purrr::walk() with .progress = TRUE, is still running, with a thin blue bar along its bottom edge, about two thirds of the way."}
+:::
+
+The thin bar along the edge of the cell fills up while the cell runs, and goes when it
+ends. It is not an output, so nothing is saved in the notebook. Hover over it to see how
+many steps are done, and for how long it has been running.
+
+It takes two pieces, with [xeus-r](../2026-12-24-xeus-r-1.0.0/index.qmd), the Jupyter
+kernel for R:
+
+- [jupyter.progress](https://paon.science/jupyter.progress/), an R package, says how far
+  the code got.
+- [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress), a
+  JupyterLab extension, draws the bar.
+
+Both are 0.1.0, their first release.
+
+## Your code doesn't change
+
+Call `use_progress()` once, at the top of the notebook. After that, code that reports its
+progress with [progressr](https://progressr.futureverse.org), cli or purrr shows it on
+its cell, without knowing about Jupyter.
+
+To report progress from your own functions, use progressr. Make a progressor with the
+number of steps, and call it after each one:
+
+```r
+fit_models <- function(n) {
+  p <- progressr::progressor(n)
+  for (i in seq_len(n)) {
+    Sys.sleep(0.1)
+    p(sprintf("Model %d", i))
+  }
+}
+```
+
+`fit_models()` says how far it got. Whoever calls it decides where to see it, and in a
+terminal that can be a good old text bar.
+
+## Somewhere else
+
+The bar on the cell is discreet, but you don't see it when you scroll away. The two
+packages of our previous posts can show progress too:
+
+- [In a notification](../2026-12-28-jupyter-notifications-0.1.0/index.qmd), which stays in
+  sight from another notebook, and says how the computation ended. It waits for 5 seconds,
+  so that quick code doesn't bother you.
+- [In the status bar](../2026-12-28-jupyter-statusbar-0.1.0/index.qmd), at the bottom of
+  the window, wherever you are in the notebook.
+
+`cell_progress()` chooses for one cell, and `use_progress()` for the session. You can also
+have it all:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](everywhere-light.png){fig-alt="A cell calls cell_progress() with cell, notifications and statusbar, then purrr::walk(). The same progress shows three times: a bar on the cell, a notification that says Running R code (68%), and a small bar in the status bar."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](everywhere-dark.png){fig-alt="A cell calls cell_progress() with cell, notifications and statusbar, then purrr::walk(). The same progress shows three times: a bar on the cell, a notification that says Running R code (68%), and a small bar in the status bar."}
+:::
+
+And when a cell should keep quiet, there is `cell_progress("none")`.
+
+## Your own way
+
+Those three are progressr handlers, and `cell_progress()` takes any other. You can write
+one, and it doesn't need a JupyterLab extension: a notebook already knows how to show
+HTML, and [hera](../2026-12-24-hera-1.0.0/index.qmd) can replace it while the cell runs.
+This one, `handler_html()`, takes fewer than 40 lines:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](handler-light.png){fig-alt="A cell calls cell_progress(handler_html()), then fit_models(100). Below it, in its output, an HTML progress bar is followed by the number of steps done, out of 100, and the name of the current model."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](handler-dark.png){fig-alt="A cell calls cell_progress(handler_html()), then fit_models(100). Below it, in its output, an HTML progress bar is followed by the number of steps done, out of 100, and the name of the current model."}
+:::
+
+Its code is in the
+[example notebook](https://github.com/r-jupyter/jupyterlab-r-progress/blob/main/examples/progress.ipynb),
+and [Writing your own handler](https://paon.science/jupyter.progress/articles/handler.html)
+turns it into a package that others can use by its name.
+
+## Not only R
+
+The extension knows nothing of R. Any kernel can report progress, over
+[a protocol](https://github.com/r-jupyter/jupyterlab-r-progress/blob/main/PROTOCOL.md)
+that fits in a few messages. This is Python, with nothing to install but the extension:
+
+```python
+import time
+from comm import create_comm
+
+progress = create_comm(
+    target_name="r-jupyter.progress",
+    data={"version": 1, "total": 10},
+)
+for i in range(1, 11):
+    time.sleep(0.5)
+    progress.send({"method": "update", "value": i})
+progress.close()
+```
+
+## Get started
+
+<!-- TODO: the demo's page, demos/progress.qmd, and its buttons for JupyterLite and
+Notebook.link, demos/_open-progress.qmd, once the notebook is in r-jupyter/notebooks. -->
+
+<!-- TODO: try these commands once both packages are on conda-forge. -->
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge progress-demo
+cd progress-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-progress r-jupyter.progress r-purrr
+pixi run jupyter lab
+```
+
+Then start a notebook, and watch the edge of the second cell:
+
+```r
+jupyter.progress::use_progress()
+```
+
+```r
+purrr::walk(1:100, \(i) Sys.sleep(0.1), .progress = TRUE)
+```
+
+Give it two seconds: cli, which draws purrr's bars, waits that long before it shows one.
+
+For notifications and the status bar, add their packages and extensions:
+
+```bash
+pixi add r-jupyter.notifications jupyterlab-r-notifications
+pixi add r-jupyter.statusbar jupyterlab-r-statusbar
+```
+
+[Showing progress](https://paon.science/jupyter.progress/articles/progress.html) says more
+about each of them, and how to choose.
+
+How would you like to see progress?
+[Tell us](https://github.com/r-jupyter/jupyter.progress/issues).
