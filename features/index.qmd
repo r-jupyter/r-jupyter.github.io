@@ -117,6 +117,19 @@ shown and resolved from the notebook.
 | JupyterLab | [jupyterlab-r-conflicted](https://github.com/r-jupyter/jupyterlab-r-conflicted) |
 | Status | additional, an experiment |
 
+## Variables {#variables}
+
+A panel in JupyterLab with the variables of the session: their type, size and
+a summary of their value, and what is in lists, data frames, environments and
+objects. It follows the code as it runs, and `watch_function()` shows the
+variables of a function during its calls.
+
+| | |
+|---|---|
+| R | [jupyter.variables](https://github.com/r-jupyter/jupyter.variables) |
+| JupyterLab | [jupyterlab-r-variables](https://github.com/r-jupyter/jupyterlab-r-variables) |
+| Status | additional, an experiment |
+
 ## Under them all {#foundation}
 
 Not features of their own, but what the features stand on:
