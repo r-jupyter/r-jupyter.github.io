@@ -173,9 +173,9 @@ pre:not(.sourceCode) {
 
 // The honeycomb of the features: a gold edge says which one a click opens.
 .rj-honeycomb {
-  aspect-ratio: 2440 / 1565;
+  aspect-ratio: 2710 / 1565;
   margin: 0.5rem auto 2rem;
-  max-width: 38.25rem;
+  max-width: 42.5rem;
   position: relative;
   width: 100%;
 
@@ -184,7 +184,7 @@ pre:not(.sourceCode) {
     outline: none;
     pointer-events: none;
     position: absolute;
-    width: calc(100% * 550 / 2440);
+    width: calc(100% * 550 / 2710);
   }
 
   svg {

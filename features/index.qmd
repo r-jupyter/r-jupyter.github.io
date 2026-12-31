@@ -130,6 +130,19 @@ variables of a function during its calls.
 | JupyterLab | [jupyterlab-r-variables](https://github.com/r-jupyter/jupyterlab-r-variables) |
 | Status | additional, an experiment |
 
+## Code completion {#completion}
+
+Completion that knows the session: arguments, followed through methods and
+`...`, the columns of the data frame of a pipeline, the members of objects, and
+the choices of an argument. Packages can complete the arguments of their own
+functions. It needs xeus-r 1.1.0, not released yet.
+
+| | |
+|---|---|
+| R | [jupyter.completion](https://github.com/r-jupyter/jupyter.completion) |
+| JupyterLab | nothing to install, except at the prompt of `browser()`: [jupyterlab-r-completion](https://github.com/r-jupyter/jupyterlab-r-completion) |
+| Status | additional, an experiment |
+
 ## Under them all {#foundation}
 
 Not features of their own, but what the features stand on:
