@@ -81,7 +81,7 @@ says how to choose.
 |---|---|
 | R | [jupyter.progress](https://paon.science/jupyter.progress/) |
 | JupyterLab | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
-| Status | additional; both 0.1.0 are [released](../blog/posts/2026-12-29-jupyter-progress-0.1.0/index.qmd) |
+| Status | additional; both 0.1.0 are [released](../blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd) |
 
 ## htmlwidgets {#htmlwidgets}
 

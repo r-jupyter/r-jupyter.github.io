@@ -2,7 +2,7 @@
 title: "How far along? jupyter.progress and jupyterlab-r-progress 0.1.0"
 description: "The progress of R code, as a thin bar on the cell that runs it, in a notification, in the status bar, or in a way of your own."
 author: Romain François
-date: 2026-12-29
+date: 2026-12-31
 categories: [releases, demos, progress]
 related: [2026-12-28-jupyter-statusbar-0.1.0, 2026-12-28-jupyter-notifications-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
 image: "https://images.unsplash.com/photo-1448387473223-5c37445527e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Mnx8cHJvZ3Jlc3N8ZW58MHx8fHwxNzk4NTI5NzY3fDA&ixlib=rb-4.1.0&q=80&w=1080"

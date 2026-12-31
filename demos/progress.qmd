@@ -9,7 +9,7 @@ toc: false
 How far R code got, while it runs: a thin bar on the cell, a notification, a small bar in
 the status bar, or several at once. Then your own way, with a handler that shows HTML.
 
-From the article [How far along?](../blog/posts/2026-12-29-jupyter-progress-0.1.0/index.qmd).
+From the article [How far along?](../blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd).
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](progress-light.png){fig-alt="A cell that is still running shows its progress three times: a bar on the cell, a notification that says Running R code (68%), and a small bar in the status bar."}
