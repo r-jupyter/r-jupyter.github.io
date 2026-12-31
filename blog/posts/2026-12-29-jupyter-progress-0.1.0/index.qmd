@@ -142,8 +142,6 @@ The [demo notebook](../../../demos/progress.qmd) runs in your browser, with noth
 
 {{< include /demos/_open-progress.qmd >}}
 
-<!-- TODO: try these commands once both packages are on conda-forge. -->
-
 On your computer, with [Pixi](https://pixi.sh):
 
 ```bash
