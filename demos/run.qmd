@@ -1,0 +1,48 @@
+---
+title: "Links that run code"
+description: "The code that messages and errors say to run is a link, and a click runs it in a new cell, with jupyter.run."
+image: run.png
+image-alt: "A message with two links, nrow(cars) and see the first ones, and a new cell below with nrow(cars)"
+toc: false
+---
+
+Click on the code that a message says to run, then on the code in an error, and make links
+of your own. Then restart R, and see what a click does when it didn't make the link.
+
+From the article [Click to run](../blog/posts/2027-01-02-jupyter-run-0.1.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](run-light.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](run-dark.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
+:::
+
+## In your browser
+
+{{< include _open-run.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, one at a time, with Shift+Enter: running them all stops at the first error.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge run-demo
+cd run-demo
+pixi add xeus-r=1.0.0 jupyterlab r-jupyter.run jupyterlab-r-run jupyterlab-r-errors r-cli
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/run.ipynb
+pixi run jupyter lab run.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.run and its JupyterLab extension, cli,
+and the extension that shows errors as panels.
