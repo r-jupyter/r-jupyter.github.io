@@ -19,15 +19,15 @@ their own. `jupyter_sitrep()` says which halves are missing in a notebook.
 
 ## Errors as panels {#errors}
 
-An R error as a panel: the message with cli's markup on one side, its causes
-and the backtrace on the other. `last_error()` shows the last one again, and
+An R error as a panel: the message with cli's markup and its causes, and the
+backtrace one click away. `last_error()` shows the last one again, and
 `show_error()` shows errors that code catches.
 
 | | |
 |---|---|
 | R | the xeus-r kernel, and [jupyter.errors](https://paon.science/jupyter.errors/) |
 | JupyterLab | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
-| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd) |
+| Status | core; jupyter.errors [0.1.0](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd) and jupyterlab-r-errors [0.2.0](../blog/posts/2027-01-01-jupyterlab-r-errors-0.2.0/index.qmd) are released |
 
 ## Rich representations {#display}
 
