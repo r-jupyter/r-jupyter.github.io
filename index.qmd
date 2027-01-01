@@ -47,8 +47,8 @@ extension in one line. [All features](features/index.qmd) says which is which.
 
 ::: {.rj-feature}
 ### [Errors as panels](features/index.qmd#errors)
-The message with cli's markup on one side, its causes and the backtrace on
-the other.
+The message with cli's markup and its causes, and the backtrace one click
+away.
 
 [jupyter.errors](https://github.com/r-jupyter/jupyter.errors) ·
 [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors)

@@ -1,0 +1,137 @@
+---
+title: "Errors, in order: jupyterlab-r-errors 0.2.0"
+description: "The message first, and the calls that led there when you want them: a backtrace that folds, a search, and links to the code."
+author: Romain François
+date: 2027-01-01
+categories: [releases, demos, errors]
+related: [2026-12-28-jupyter-errors-0.1.0, 2026-12-31-jupyter-progress-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1555861496-0666c8981751?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8NHx8ZXJyb3JzfGVufDB8fHx8MTc5ODgwOTQxN3ww&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "A waffle cone lies on its side on a stone ledge, with its ice cream next to it, melting"
+photo:
+  url: "https://unsplash.com/photos/brown-ice-cream-cone-52jRtc2S_VE?utm_source=iconographe&utm_medium=referral"
+  author: "Sarah Kilian"
+---
+
+![](https://images.unsplash.com/photo-1555861496-0666c8981751?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8NHx8ZXJyb3JzfGVufDB8fHx8MTc5ODgwOTQxN3ww&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="A waffle cone lies on its side on a stone ledge, with its ice cream next to it, melting"}
+
+::: photo-credit
+Photo by [Sarah Kilian](https://unsplash.com/@rojekilian?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("errors")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+When something falls apart, you first want to know what happened. How it happened can
+wait a little.
+
+[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) shows R errors
+[as panels](../2026-12-28-jupyter-errors-0.1.0/index.qmd) in JupyterLab. Its first
+version gave you both at once, the message on the left and the calls on the right, on a
+red background. Version 0.2.0 starts with the message:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](cli-light.png){fig-alt="A cell that calls read_station(\"lyon.csv\"), and its error as a panel, with a red border on its left: the message and its two bullets, with the argument and the function in color. At the right edge, a small arrow opens the backtrace."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](cli-dark.png){fig-alt="A cell that calls read_station(\"lyon.csv\"), and its error as a panel, with a red border on its left: the message and its two bullets, with the argument and the function in color. At the right edge, a small arrow opens the backtrace."}
+:::
+
+The red is now a border, and the backtrace waits behind the small arrow at the right
+edge. Often you won't need it: the file is not there, and the message says where to look.
+
+## A backtrace that folds
+
+Sometimes the message is not enough. Click the arrow, and the backtrace opens. Here is
+our dplyr pipeline again, with the same typo:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](chain-light.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](chain-dark.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
+:::
+
+It is a tree, and only the way from your cell to the error is open. The rest is folded,
+with the number of calls inside: four of them here, deep in dplyr. Open them one by one,
+or all at once with the icon next to the title:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](frames-light.png){fig-alt="The same panel with the whole tree unfolded: the calls inside dplyr, below mutate()."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](frames-dark.png){fig-alt="The same panel with the whole tree unfolded: the calls inside dplyr, below mutate()."}
+:::
+
+Before, it was a short list or the full one, with nothing in between. Now you go as deep
+as you need. Drag the border if the calls need more room, and click the arrow again when
+you are done.
+
+## Where is it?
+
+ggplot2 draws when the plot prints, far from the line with the mistake, so its
+backtraces are long. From 15 calls, a magnifier opens a search, by function, package or
+file:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](search-light.png){fig-alt="The error of a ggplot2 plot. The search in its backtrace has aes, and 5 of 20 frames match: they are marked, and those that lead to them are faded."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](search-dark.png){fig-alt="The error of a ggplot2 plot. The search in its backtrace has aes, and 5 of 20 frames match: they are marked, and those that lead to them are faded."}
+:::
+
+It looks in the folded calls too. Press Escape to close it, and you stay at the call you
+found.
+
+Then go to the code. `In [3], line 1` is a link to that line of the cell, and
+`helper.R:12` opens the file at that line. If you have changed the cell since, the panel
+tells you, rather than taking you to the wrong place.
+
+## Your old notebooks too
+
+A panel is saved in the notebook as data, not as a picture. So the errors that you saved
+with the first version show the new way when you open them again.
+`last_error()`, from [jupyter.errors](https://paon.science/jupyter.errors/), has the new
+panels too, without an update.
+
+## Get started
+
+If you have the extension already, update it, then reload the page. With
+[Pixi](https://pixi.sh):
+
+```bash
+pixi upgrade jupyterlab-r-errors
+```
+
+or with conda:
+
+```bash
+conda update -c conda-forge jupyterlab-r-errors
+```
+
+To start from nothing:
+
+```bash
+pixi init --channel conda-forge errors-demo
+cd errors-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-errors=0.2.0 r-jupyter.errors r-dplyr r-ggplot2
+pixi run jupyter lab
+```
+
+Or make mistakes in your browser, with the
+[demo notebook](../../../demos/errors.qmd) and nothing to install:
+
+{{< include /demos/_open-errors.qmd >}}
+
+[Errors as panels](https://paon.science/jupyter.errors/articles/errors.html) has the
+details, with the keys that work in the tree.
+
+## What comes next
+
+Some errors tell you what to run to fix them. With
+[jupyter.run](https://github.com/r-jupyter/jupyter.run), that code becomes a link in the
+panel, and a click runs it in a new cell. The panels are ready for it. jupyter.run isn't
+released yet: it is next.
+
+An error that doesn't show well?
+[Tell us](https://github.com/r-jupyter/jupyterlab-r-errors/issues).
