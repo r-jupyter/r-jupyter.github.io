@@ -31,7 +31,9 @@ library(jupyter.run)
 ## In messages
 
 Packages that write their messages with [cli](https://cli.r-lib.org) can mark the code to
-run, with `{.run}`. In RStudio, it is a link. Now it is one in JupyterLab too:
+run, with `{.run}`. In RStudio, it is a link. I know that one well: I worked on
+[links in its console](https://github.com/rstudio/rstudio/pull/10416) in 2022. Now it is
+one in JupyterLab too:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](message-light.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
@@ -42,7 +44,9 @@ run, with `{.run}`. In RStudio, it is a link. Now it is one in JupyterLab too:
 :::
 
 The code runs in a new cell, just below. So the notebook shows what ran, and keeps it.
-Packages that use this markup already have nothing to change.
+Packages that use this markup already have nothing to change. Even the address of the
+link is the same, `x-r-run:`, which came to RStudio
+[later that year](https://github.com/rstudio/rstudio/pull/12096).
 
 ## In errors
 
@@ -77,8 +81,14 @@ In a report, or in the output of your own package, `run_link()` makes a link:
 
 ## Can I click on that?
 
-Notebooks travel, and a link can come from someone you don't know. So a click runs the
-code only if your own R session made the link. In a notebook that you have just opened,
+We asked that in RStudio too. In 2022, the answer was
+[a small ▶](https://github.com/rstudio/rstudio/pull/11318) to click on, rather than the
+code itself, and
+[no functions from base, stats or utils](https://github.com/rstudio/rstudio/pull/11434).
+
+Notebooks are different: they travel, and a link can come from someone you don't know. So
+what matters here is not which function it calls, but where it comes from. A click runs
+the code only if your own R session made the link. In a notebook that you have just opened,
 or after you restart R, it puts the code in a new cell, and stops there: read it, then run
 it yourself. Hover over a link to see its code, and which of the two a click does.
 
