@@ -1,0 +1,107 @@
+---
+title: "Click to run: jupyter.run 0.1.0"
+description: "The code that R packages tell you to run becomes a link, in messages, in errors and in your own outputs. A click runs it in a new cell."
+author: Romain François
+date: 2027-01-02
+categories: [releases, run]
+related: [2027-01-01-jupyterlab-r-errors-0.2.0, 2026-12-31-jupyter-progress-0.1.0, 2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0]
+image: "https://images.unsplash.com/photo-1502904550040-7534597429ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8MTR8fHJ1bnxlbnwwfHx8fDE3OTg4MDk3MjF8MA&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "Eight runners on a red track, seen from above, each with a long shadow"
+photo:
+  url: "https://unsplash.com/photos/group-of-people-running-on-stadium-atSaEOeE8Nk?utm_source=iconographe&utm_medium=referral"
+  author: "Steven Lelham"
+---
+
+![](https://images.unsplash.com/photo-1502904550040-7534597429ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8MTR8fHJ1bnxlbnwwfHx8fDE3OTg4MDk3MjF8MA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="Eight runners on a red track, seen from above, each with a long shadow"}
+
+::: photo-credit
+Photo by [Steven Lelham](https://unsplash.com/@slelham?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("run")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+R packages are good at telling you what to run next. You select the code, copy it, make
+a cell, paste, and run.
+
+[jupyter.run](https://paon.science/jupyter.run/) makes it one click. Load it in the
+first cell of the notebook:
+
+```r
+library(jupyter.run)
+```
+
+## In messages
+
+Packages that write their messages with [cli](https://cli.r-lib.org) can mark the code to
+run, with `{.run}`. In RStudio, it is a link. Now it is one in JupyterLab too:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](message-light.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](message-dark.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
+:::
+
+The code runs in a new cell, just below. So the notebook shows what ran, and keeps it.
+Packages that use this markup already have nothing to change.
+
+## In errors
+
+An error that says how to fix it is better when the fix is a click away. In the
+[new error panels](../2027-01-01-jupyterlab-r-errors-0.2.0/index.qmd), it is:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](error-light.png){fig-alt="A cell that calls open_project(\"analysis\"), and its error as a panel. The code that it says to run, base::getwd(), is a link"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](error-dark.png){fig-alt="A cell that calls open_project(\"analysis\"), and its error as a panel. The code that it says to run, base::getwd(), is a link"}
+:::
+
+This needs jupyterlab-r-errors 0.2.0. For now, the code itself has to be what you see: a
+link with its own text, `{.run [text](code)}`, stays plain text in an error, until a
+later version of xeus-r.
+
+## Your own links
+
+In a report, or in the output of your own package, `run_link()` makes a link:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](link-light.png){fig-alt="A cell that calls run_link(), and the link that it shows, Summarise the cars. Below it, a new cell with summary(cars) and its result, after a click"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](link-dark.png){fig-alt="A cell that calls run_link(), and the link that it shows, Summarise the cars. Below it, a new cell with summary(cars) and its result, after a click"}
+:::
+
+`as.character()` gives its HTML, to put it in a larger output.
+
+## Can I click on that?
+
+Notebooks travel, and a link can come from someone you don't know. So a click runs the
+code only if your own R session made the link. In a notebook that you have just opened,
+or after you restart R, it puts the code in a new cell, and stops there: read it, then run
+it yourself. Hover over a link to see its code, and which of the two a click does.
+
+## Get started
+
+jupyter.run has two halves, an R package and a JupyterLab extension, and both are on
+conda-forge. With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge run-demo
+cd run-demo
+pixi add xeus-r jupyterlab r-jupyter.run jupyterlab-r-run jupyterlab-r-errors
+pixi run jupyter lab
+```
+
+or with conda:
+
+```bash
+conda install -c conda-forge xeus-r jupyterlab r-jupyter.run jupyterlab-r-run jupyterlab-r-errors
+```
+
+[Links that run code](https://paon.science/jupyter.run/articles/links.html) has the
+details, and what to check when there is no link.
+
+A package whose code should be a link, and isn't?
+[Tell us](https://github.com/r-jupyter/jupyter.run/issues).

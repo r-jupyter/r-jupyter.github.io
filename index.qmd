@@ -29,8 +29,9 @@ install what is missing.
 [jupyter.display](blog/posts/2026-12-28-jupyter-display-0.1.0/index.qmd),
 [jupyter.notifications](blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd),
 [jupyter.statusbar](blog/posts/2026-12-28-jupyter-statusbar-0.1.0/index.qmd),
-[jupyter.errors](blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd) and
-[jupyter.progress](blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd) 0.1.0. The
+[jupyter.errors](blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd),
+[jupyter.progress](blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd) and
+[jupyter.run](blog/posts/2027-01-02-jupyter-run-0.1.0/index.qmd) 0.1.0. The
 other hexagons are grey until their package is released. Meanwhile,
 [the preview](get-started.qmd#run-the-preview) runs what has been merged, on
 your own computer.
@@ -88,6 +89,17 @@ notification, or in the status bar.
 
 [jupyter.progress](https://paon.science/jupyter.progress/) ·
 [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress)
+
+[Additional feature]{.rj-status}
+:::
+
+::: {.rj-feature}
+### [Clickable code](features/index.qmd#run)
+The code that a message or an error says to run is a link, and a click runs
+it in a new cell.
+
+[jupyter.run](https://paon.science/jupyter.run/) ·
+[jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run)
 
 [Additional feature]{.rj-status}
 :::
