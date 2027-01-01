@@ -27,7 +27,7 @@
   #quarto-header > .navbar {
     background:
       var(--rj-plumage),
-      url("/assets/navbar-feather.svg") right 11rem center / auto 62px no-repeat,
+      url("/assets/navbar-feather.svg") right 17.5rem center / auto 62px no-repeat,
       linear-gradient(90deg, #06161f, #0f3441) border-box;
   }
 }
@@ -246,6 +246,45 @@ pre:not(.sourceCode) {
 .rj-feature .rj-status {
   color: var(--bs-secondary-color);
   font-size: 0.85em;
+}
+
+// The tiers of the sponsor page, and its stickers, around hera.
+.rj-price {
+  color: var(--rj-title);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.rj-flower {
+  aspect-ratio: 1630 / 1566;
+  margin: 1rem auto 1.5rem;
+  max-width: 22rem;
+  position: relative;
+  width: 100%;
+
+  img,
+  svg {
+    position: absolute;
+    width: calc(100% * 550 / 1630);
+  }
+
+  img {
+    padding: 0.9%;
+  }
+
+  // The place of the next sticker.
+  polygon {
+    fill: none;
+    stroke: var(--rj-title);
+    stroke-dasharray: 36 24;
+    stroke-opacity: 0.6;
+    stroke-width: 8;
+  }
+}
+
+// The heart in the navbar: pink, as on GitHub.
+.navbar .bi-heart-fill {
+  color: #db61a2;
 }
 
 // The cards of the demo notebooks, bordered as the features are.

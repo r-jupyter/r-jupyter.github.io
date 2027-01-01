@@ -1,0 +1,106 @@
+---
+title: Sponsor
+description: Help us make R feel at home in Jupyter.
+---
+
+Everything on this site is open source, and free to use. It is made by
+[tada.science](https://tada.science), a small company that works on R, and your
+sponsorship pays for the time that goes into it: the packages, the JupyterLab
+extensions, their documentation, and what they need from the
+[kernel](https://github.com/jupyter-xeus/xeus-r).
+
+[Sponsor on GitHub](https://github.com/sponsors/tadascience){.btn .btn-primary}
+
+## Tiers
+
+Five monthly tiers, in powers of 4. Powers of 2 were too many. Each one
+includes those before it.
+
+::: {.rj-features}
+
+::: {.rj-feature}
+### Down
+[$4]{.rj-price} a month
+
+Our thanks, and your name on this page.
+:::
+
+::: {.rj-feature}
+### Feather
+[$16]{.rj-price} a month
+
+Your name links to your website.
+:::
+
+::: {.rj-feature}
+### Eye
+[$64]{.rj-price} a month
+
+A set of [stickers](#stickers).
+:::
+
+::: {.rj-feature}
+### Fan
+[$256]{.rj-price} a month
+
+Stickers for your team, up to 10 sets, your logo on this page, and an ad in
+[our journal](https://tada.science/journal/advertising.html).
+:::
+
+::: {.rj-feature}
+### Peacock 🦚
+[$1,024]{.rj-price} a month
+
+Your logo on the home page, and [a say in what comes next](#a-say).
+:::
+
+:::
+
+Not one for subscriptions? A one-time $64 is a thank you that comes with stickers
+too.
+
+## Stickers {#stickers}
+
+```{=html}
+<div class="rj-flower" role="img" aria-label="Six hexagonal stickers, arranged as a flower: hera in the middle, and around it jupyter.display, jupyter.errors, jupyter.notifications, jupyter.statusbar, jupyter.progress and an empty place">
+  <img src="/assets/hexes/display.svg" alt="" style="left:49.693%;top:0%">
+  <img src="/assets/hexes/errors.svg" alt="" style="left:0%;top:29.885%">
+  <img src="/assets/hexes/hera.svg" alt="" style="left:33.129%;top:29.885%">
+  <img src="/assets/hexes/notifications.svg" alt="" style="left:66.258%;top:29.885%">
+  <img src="/assets/hexes/statusbar.svg" alt="" style="left:16.564%;top:59.77%">
+  <img src="/assets/hexes/progress.svg" alt="" style="left:49.693%;top:59.77%">
+  <svg viewBox="-15 -15 550 630" style="left:16.564%;top:0%"><polygon points="260,0 520,150 520,450 260,600 0,450 0,150"/></svg>
+</div>
+```
+
+One set has hera and the five features that are released. They fit together, and the
+empty place is for the next one.
+
+We print them in batches, so they can take a while to reach you. We ask for your
+address after you sponsor, use it only to send them, and delete it afterwards.
+
+## A say in what comes next {#a-say}
+
+Peacock sponsors tell us what matters most to them on the
+[roadmap](https://github.com/r-jupyter/roadmap), and we take it into account when we
+choose what to work on.
+
+- **It is not a promise.** We don't guarantee a feature, or a date.
+- **It is public.** Priorities are discussed in the issues of the roadmap, where
+  anyone can comment, and the issue says when a sponsor asked for something.
+- **It stops at the kernel.** xeus-r belongs to
+  [jupyter-xeus](https://github.com/jupyter-xeus), which decides what goes into it.
+  Sponsors can influence what we propose there, not what is accepted.
+
+If you need something built, and a date for it, [hire
+us](https://tada.science/about.html#contact) instead.
+
+## Our sponsors
+
+None yet. You could be the first.
+
+## Other ways to help
+
+Money is not the only way. Try [the notebooks](demos/index.qmd), and tell us what is
+missing in [the roadmap](https://github.com/r-jupyter/roadmap/issues). Write about
+what you make. And if one of the packages speaks to you, help us maintain it.
