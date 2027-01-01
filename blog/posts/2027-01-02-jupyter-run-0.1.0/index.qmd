@@ -18,10 +18,10 @@ photo:
 Photo by [Steven Lelham](https://unsplash.com/@slelham?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("run")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-Once upon a time in 2022, I added handling links in the
-[RStudio console](https://github.com/rstudio/rstudio/pull/10416), this was a fun
-feature to work on, [jupyter.run](https://paon.science/jupyter.run/)
-brings that to JupyterLab.
+Once upon a time in 2022, I added links to the
+[RStudio console](https://github.com/rstudio/rstudio/pull/10416). This was a fun
+feature to work on, and [jupyter.run](https://paon.science/jupyter.run/)
+brings it to JupyterLab.
 
 ```r
 library(jupyter.run)
@@ -30,7 +30,7 @@ library(jupyter.run)
 ## In messages
 
 Packages that write their messages with [cli](https://cli.r-lib.org) can mark the code to
-run, with `{.run}`.
+run, with `{.run}`, and it becomes a link:
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](message-light.png){fig-alt="A cell whose message has two links, nrow(cars) and see the first ones. Below it, a new cell with nrow(cars), and its result, 50, after a click on the first link"}
