@@ -10,14 +10,15 @@ Cells that fail, and what JupyterLab shows for them: the message as its author w
 the causes, and the calls that led there. Then `last_error()`, which brings the last one
 back.
 
-From the article [R errors as panels](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd).
+From the articles [R errors as panels](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd)
+and [Errors, in order](../blog/posts/2027-01-01-jupyterlab-r-errors-0.2.0/index.qmd).
 
 ::: {.rj-screenshot .rj-screenshot-light}
-![](errors-light.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames."}
+![](errors-light.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
 :::
 
 ::: {.rj-screenshot .rj-screenshot-dark}
-![](errors-dark.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, a backtrace of two calls, and a link, Show all 9 frames."}
+![](errors-dark.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
 :::
 
 ## In your browser
@@ -40,11 +41,11 @@ With [Pixi](https://pixi.sh):
 ```bash
 pixi init --channel conda-forge errors-demo
 cd errors-demo
-pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-errors r-jupyter.errors r-dplyr
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-errors=0.2.0 r-jupyter.errors r-dplyr r-ggplot2
 curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/errors.ipynb
 pixi run jupyter lab errors.ipynb
 ```
 
-xeus-r comes with R. The notebook also uses jupyter.errors and dplyr,
-`r-jupyter.errors` and `r-dplyr` on conda-forge, and the JupyterLab extension
-`jupyterlab-r-errors`.
+xeus-r comes with R. The notebook also uses jupyter.errors, dplyr and ggplot2,
+`r-jupyter.errors`, `r-dplyr` and `r-ggplot2` on conda-forge, and the JupyterLab
+extension `jupyterlab-r-errors`.

@@ -130,8 +130,8 @@ details, with the keys that work in the tree.
 
 Some errors tell you what to run to fix them. With
 [jupyter.run](https://github.com/r-jupyter/jupyter.run), that code becomes a link in the
-panel, and a click runs it in a new cell. The panels are ready for it. jupyter.run isn't
-released yet: it is next.
+panel, and a click runs it in a new cell. The panels are ready for it. jupyter.run is
+on its way to conda-forge, and gets its own article soon.
 
 An error that doesn't show well?
 [Tell us](https://github.com/r-jupyter/jupyterlab-r-errors/issues).
