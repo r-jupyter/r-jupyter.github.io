@@ -9,6 +9,9 @@ sponsorship pays for the time that goes into it: the packages, the JupyterLab
 extensions, their documentation, and what they need from the
 [kernel](https://github.com/jupyter-xeus/xeus-r).
 
+r-jupyter is not a company, so the money goes to the bank account of
+[tada.science](https://tada.science), the company that does most of this work.
+
 [Sponsor on GitHub](https://github.com/sponsors/r-jupyter){.btn .btn-primary}
 
 ## Tiers
