@@ -83,6 +83,19 @@ says how to choose.
 | JupyterLab | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
 | Status | additional; both 0.1.0 are [released](../blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd) |
 
+## Clickable code {#run}
+
+The code that a message or an error says to run is a link: a click runs it in a
+new cell. It follows the `{.run}` markup of [cli](https://cli.r-lib.org), and
+`run_link()` makes links for other outputs. `jupyter::setup("run")` turns it
+on. The links of a saved or shared notebook only insert the cell.
+
+| | |
+|---|---|
+| R | [jupyter.run](https://paon.science/jupyter.run/) |
+| JupyterLab | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run); links in errors need jupyterlab-r-errors 0.2.0 |
+| Status | additional; both 0.1.0 are [released](../blog/posts/2027-01-02-jupyter-run-0.1.0/index.qmd) |
+
 ## htmlwidgets {#htmlwidgets}
 
 leaflet maps, DT tables and other
@@ -154,5 +167,4 @@ Not features of their own, but what the features stand on:
   packages, and [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
   which installs their extensions.
 
-Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap):
-clickable code in outputs, and more.
+Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap).
