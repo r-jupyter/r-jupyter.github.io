@@ -1,0 +1,150 @@
+---
+title: "More to build on: xeus-r 1.1.0 and hera 1.1.0"
+description: "The R kernel for Jupyter lets packages follow the debugger, complete your code, and change what they have already shown."
+author: Romain François
+date: 2027-01-07
+categories: [releases, demos, xeus-r, hera]
+related: [2026-12-24-xeus-r-1.0.0, 2026-12-24-hera-1.0.0, 2026-12-28-jupyter-display-0.1.0, 2027-01-02-jupyter-run-0.1.0]
+image: "https://images.unsplash.com/photo-1541692641319-981cc79ee10a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Nnx8YnVpbGRpbmclMjBibG9ja3N8ZW58MHx8fHwxNzk4ODgyMTcxfDA&ixlib=rb-4.1.0&q=80&w=1080"
+image-alt: "A hand adds a green block on top of a stack of colorful wooden blocks"
+photo:
+  url: "https://unsplash.com/photos/person-piling-blocks-KuCGlBXjH_o?utm_source=iconographe&utm_medium=referral"
+  author: "La-Rel Easter"
+---
+
+![](https://images.unsplash.com/photo-1541692641319-981cc79ee10a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8Nnx8YnVpbGRpbmclMjBibG9ja3N8ZW58MHx8fHwxNzk4ODgyMTcxfDA&ixlib=rb-4.1.0&q=80&w=1080){fig-alt="A hand adds a green block on top of a stack of colorful wooden blocks"}
+
+::: photo-credit
+Photo by [La-Rel Easter](https://unsplash.com/@lastnameeaster?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("building blocks")`](https://github.com/tadascience/iconographe)]{.photo-found}
+:::
+
+Two weeks ago, [xeus-r 1.0.0](../2026-12-24-xeus-r-1.0.0/index.qmd) put R's own console
+in notebooks, and [hera 1.0.0](../2026-12-24-hera-1.0.0/index.qmd) opened the kernel to R
+packages. Version 1.1.0 of both is about what comes on top. Some of it you get just by
+upgrading. The rest is for packages, and we have started two with it.
+
+## Every table of a cell
+
+A cell used to show only its last value richly. The ones before it were text. Now they
+all get the same treatment. With
+[jupyter.display](../2026-12-28-jupyter-display-0.1.0/index.qmd), these are two tables:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](tables-light.png){fig-alt="A cell with two lines, head(cars, 3) and tail(cars, 3), and its output: two tables, one under the other"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](tables-dark.png){fig-alt="A cell with two lines, head(cars, 3) and tail(cars, 3), and its output: two tables, one under the other"}
+:::
+
+This works for any package that gives its objects a `mime_bundle()` method.
+
+## Outputs that change
+
+Give an output an `id`, and you can replace it later, from any cell:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](update-light.png){fig-alt="Two cells. The first calls hera::display_data() with the text Fitting the models and the id status. The second calls hera::update_display_data() with the same id. Under the first cell, the output now says 12 models fitted"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](update-dark.png){fig-alt="Two cells. The first calls hera::display_data() with the text Fitting the models and the id status. The second calls hera::update_display_data() with the same id. Under the first cell, the output now says 12 models fitted"}
+:::
+
+The first cell said "⏳ Fitting the models...", until the second one ran. In a package, it
+can be a status, or a summary that fills in as results arrive, in one place instead of
+twenty lines.
+
+## Commands that answer in the notebook
+
+What a command writes now shows in the cell, while it runs:
+
+```r
+system("for i in 1 2 3; do echo step $i; done")
+```
+
+```
+step 1
+step 2
+step 3
+```
+
+It used to go to the terminal where you started Jupyter, where nobody looks. The same
+goes for compiled code that calls `printf()`, so you might meet messages from libraries
+that you had never seen.
+
+## Your variables, where R stops
+
+hera's new `on_browser_prompt()` tells a package when R stops at `browser()`, and at
+each step after that. We are using it in
+[jupyter.variables](https://github.com/r-jupyter/jupyter.variables), a panel that shows
+your variables. When R stops in a function, it shows those of the function:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](variables-light.png){fig-alt="A notebook stopped at browser() in a function, fuel(), after two steps. On the right, the Variables panel shows the variables of fuel(): data, kpl, litres and range, which the last step created"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](variables-dark.png){fig-alt="A notebook stopped at browser() in a function, fuel(), after two steps. On the right, the Variables panel shows the variables of fuel(): data, kpl, litres and range, which the last step created"}
+:::
+
+Two steps after `browser()`, `range` has just appeared.
+
+## Completion that knows your session
+
+`on_complete_request()` and `on_inspect_request()` let a package answer when you press
+Tab, or Shift + Tab for help. In
+[jupyter.completion](https://github.com/r-jupyter/jupyter.completion), we use them to
+read the code around the cursor:
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](completion-light.png){fig-alt="A cell with a pipeline: mtcars, then transform(kpl = mpg * 0.425), then subset(k, and the list of completions. The first one is kpl, a column"}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](completion-dark.png){fig-alt="A cell with a pipeline: mtcars, then transform(kpl = mpg * 0.425), then subset(k, and the list of completions. The first one is kpl, a column"}
+:::
+
+`kpl` doesn't exist yet. It is a column that the line above would create, and the
+pipeline hasn't run.
+
+::: {.callout-note}
+## Not released yet
+
+jupyter.variables and jupyter.completion are in development, and can change before their
+first release, which waited for this version of the kernel.
+jupyter.completion is in [our preview](https://github.com/r-jupyter/preview), if you want to
+try it before.
+:::
+
+## Also in this version
+
+- `browseURL()` shows a link, instead of opening a browser on the machine that runs the
+  kernel, which is not always yours.
+- In the browser, with JupyterLite, a missing package comes with the `%mamba install` line
+  that installs it, and times are in your time zone.
+- `q()` ends the session and says so, instead of leaving its cell hanging.
+
+The release notes of [xeus-r](https://github.com/jupyter-xeus/xeus-r/releases/tag/1.1.0)
+and [hera](https://github.com/r-jupyter/hera/releases/tag/v1.1.0) have the rest.
+
+## Get started
+
+xeus-r comes with hera, and both are on conda-forge. With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge r-notebooks
+cd r-notebooks
+pixi add "xeus-r>=1.1.0" "r-hera>=1.1.0" jupyterlab r-jupyter.display
+pixi run jupyter lab
+```
+
+or with conda:
+
+```bash
+conda install -c conda-forge "xeus-r>=1.1.0" "r-hera>=1.1.0" jupyterlab r-jupyter.display
+```
+
+If you write packages, `on_browser_prompt()`, `on_complete_request()` and the `id` of
+`display()` are yours too. What would you build with them?
+[Tell us](https://github.com/r-jupyter/hera/issues).
