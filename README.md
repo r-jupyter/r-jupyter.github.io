@@ -115,3 +115,10 @@ it to GitHub Pages from `main`.
 Open pull requests, drafts included, have a preview online, at
 `https://paon.science/website-preview/pr-<number>/`. It follows them within
 15 minutes or so: see [r-jupyter/website-preview](https://github.com/r-jupyter/website-preview).
+
+## License
+
+The text and images of the site are under the
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+license: see [LICENSE](LICENSE). The logos of others, such as that of
+Notebook.link, belong to their owners.
