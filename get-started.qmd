@@ -40,7 +40,7 @@ These notebooks run in your browser, with nothing to install, or on your compute
 Six are released. Add their packages to the ones above:
 
 - [jupyter.display](features/index.qmd#display), which shows data frames as tables:
-  `r-jupyter.display`;
+  `r-jupyter.display`, and `jupyterlab-r-display`, a first attempt at a panel to choose how;
 - [jupyter.notifications](features/index.qmd#notifications), which sends notifications
   to JupyterLab: `r-jupyter.notifications`, and its extension,
   `jupyterlab-r-notifications`;
