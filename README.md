@@ -18,7 +18,7 @@ both.
 | `index.qmd` | The home page: what r-jupyter is, and its features |
 | `get-started.qmd` | How to try it: the preview today, releases later |
 | `demos/` | The demo notebooks, as cards, and a page for each: how to run it, and its article. The notebooks are in [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks) |
-| `sponsor.qmd` | The sponsor tiers, which are those of [tadascience](https://github.com/sponsors/tadascience) on GitHub: change both together. Lists the sponsors |
+| `sponsor.qmd` | The sponsor tiers, which are those of [r-jupyter](https://github.com/sponsors/r-jupyter) on GitHub: change both together. Lists the sponsors |
 | `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |

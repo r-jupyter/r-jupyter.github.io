@@ -262,23 +262,10 @@ pre:not(.sourceCode) {
   position: relative;
   width: 100%;
 
-  img,
-  svg {
-    position: absolute;
-    width: calc(100% * 550 / 1630);
-  }
-
   img {
     padding: 0.9%;
-  }
-
-  // The place of the next sticker.
-  polygon {
-    fill: none;
-    stroke: var(--rj-title);
-    stroke-dasharray: 36 24;
-    stroke-opacity: 0.6;
-    stroke-width: 8;
+    position: absolute;
+    width: calc(100% * 550 / 1630);
   }
 }
 

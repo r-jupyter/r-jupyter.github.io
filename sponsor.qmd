@@ -3,13 +3,13 @@ title: Sponsor
 description: Help us make R feel at home in Jupyter.
 ---
 
-Everything on this site is open source, and free to use. It is made by
-[tada.science](https://tada.science), a small company that works on R, and your
+Everything on this site is open source, and free to use. You sponsor
+[r-jupyter](https://github.com/r-jupyter), the project behind it, and your
 sponsorship pays for the time that goes into it: the packages, the JupyterLab
 extensions, their documentation, and what they need from the
 [kernel](https://github.com/jupyter-xeus/xeus-r).
 
-[Sponsor on GitHub](https://github.com/sponsors/tadascience){.btn .btn-primary}
+[Sponsor on GitHub](https://github.com/sponsors/r-jupyter){.btn .btn-primary}
 
 ## Tiers
 
@@ -62,19 +62,19 @@ too.
 ## Stickers {#stickers}
 
 ```{=html}
-<div class="rj-flower" role="img" aria-label="Six hexagonal stickers, arranged as a flower: hera in the middle, and around it jupyter.display, jupyter.errors, jupyter.notifications, jupyter.statusbar, jupyter.progress and an empty place">
+<div class="rj-flower" role="img" aria-label="Seven hexagonal stickers, arranged as a flower: hera in the middle, and around it jupyter.display, jupyter.errors, jupyter.notifications, jupyter.statusbar, jupyter.progress and jupyter.run">
   <img src="/assets/hexes/display.svg" alt="" style="left:49.693%;top:0%">
   <img src="/assets/hexes/errors.svg" alt="" style="left:0%;top:29.885%">
   <img src="/assets/hexes/hera.svg" alt="" style="left:33.129%;top:29.885%">
   <img src="/assets/hexes/notifications.svg" alt="" style="left:66.258%;top:29.885%">
   <img src="/assets/hexes/statusbar.svg" alt="" style="left:16.564%;top:59.77%">
   <img src="/assets/hexes/progress.svg" alt="" style="left:49.693%;top:59.77%">
-  <svg viewBox="-15 -15 550 630" style="left:16.564%;top:0%"><polygon points="260,0 520,150 520,450 260,600 0,450 0,150"/></svg>
+  <img src="/assets/hexes/run.svg" alt="" style="left:16.564%;top:0%">
 </div>
 ```
 
-One set has hera and the five features that are released. They fit together, and the
-empty place is for the next one.
+One set has hera and the six features that are released. They fit together, with room
+around them for the next ones.
 
 We print them in batches, so they can take a while to reach you. We ask for your
 address after you sponsor, use it only to send them, and delete it afterwards.
