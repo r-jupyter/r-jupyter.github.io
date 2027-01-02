@@ -39,14 +39,14 @@ Your name links to your website.
 ### Eye
 [$64]{.rj-price} a month
 
-A set of [stickers](#stickers).
+Three of our [stickers](#stickers), picked at random.
 :::
 
 ::: {.rj-feature}
 ### Fan
 [$256]{.rj-price} a month
 
-Stickers for your team, up to 10 sets, your logo on this page, and
+Full sets of stickers for your team, up to 10, your logo on this page, and
 [an ad](advertising.qmd) at the end of our articles.
 :::
 
@@ -59,8 +59,8 @@ Your logo on the home page, and [a say in what comes next](#a-say).
 
 :::
 
-Not one for subscriptions? A one-time $64 is a thank you that comes with stickers
-too.
+Not one for subscriptions? A one-time $64 is a thank you that comes with three
+stickers too.
 
 ## Stickers {#stickers}
 
@@ -76,8 +76,8 @@ too.
 </div>
 ```
 
-One set has hera and the six features that are released. They fit together, with room
-around them for the next ones.
+The full set has hera and the six features that are released. They fit together, with
+room around them for the next ones. Which three you get at $64 is a surprise.
 
 We print them in batches, so they can take a while to reach you. We ask for your
 address after you sponsor, use it only to send them, and delete it afterwards.
