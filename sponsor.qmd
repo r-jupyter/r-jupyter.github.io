@@ -43,8 +43,8 @@ A set of [stickers](#stickers).
 ### Fan
 [$256]{.rj-price} a month
 
-Stickers for your team, up to 10 sets, your logo on this page, and an ad in
-[our journal](https://tada.science/journal/advertising.html).
+Stickers for your team, up to 10 sets, your logo on this page, and
+[an ad](advertising.qmd) at the end of our articles.
 :::
 
 ::: {.rj-feature}

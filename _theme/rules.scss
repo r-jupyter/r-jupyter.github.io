@@ -345,6 +345,63 @@ pre:not(.sourceCode) {
   opacity: 0.75;
 }
 
+// The ad at the end of a post (_blog/ads.lua): quieter than the related articles.
+.rj-ad {
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 2.5rem 0 1rem;
+  max-width: 24rem;
+  padding: 0.75rem 1rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  strong,
+  .rj-ad-action {
+    display: block;
+  }
+}
+
+.rj-ad-label {
+  display: flex;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.rj-ad-label,
+.rj-ad-label a,
+a.rj-ad-yours {
+  color: var(--bs-secondary-color);
+}
+
+a.rj-ad-body {
+  color: inherit;
+  display: block;
+}
+
+.rj-ad-action {
+  color: var(--bs-link-color);
+  margin-top: 0.3rem;
+}
+
+.rj-ad a:hover .rj-ad-action,
+.rj-ad-label a:hover,
+a.rj-ad-yours:hover {
+  text-decoration: underline;
+}
+
+a.rj-ad-yours {
+  border-top: 1px dashed var(--rj-border);
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+}
+
 // The related articles, at the end of a post (_blog/post.lua).
 .rj-related {
   display: grid;

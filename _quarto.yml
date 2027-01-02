@@ -1,5 +1,6 @@
 project:
   type: website
+  post-render: _blog/ads-feed.lua
   resources:
     - assets/*.svg
     - assets/hexes/*.svg

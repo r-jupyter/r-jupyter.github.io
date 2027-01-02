@@ -19,6 +19,7 @@ both.
 | `get-started.qmd` | How to try it: the preview today, releases later |
 | `demos/` | The demo notebooks, as cards, and a page for each: how to run it, and its article. The notebooks are in [r-jupyter/notebooks](https://github.com/r-jupyter/notebooks) |
 | `sponsor.qmd` | The sponsor tiers, which are those of [r-jupyter](https://github.com/sponsors/r-jupyter) on GitHub: change both together. Lists the sponsors |
+| `advertising.qmd` | What the ads at the end of articles are, and what they never do |
 | `features/` | The features, each an R package and a JupyterLab extension, presented together |
 | `develop/` | Articles for those who build extensions, R packages or JupyterLab extensions |
 | `blog/posts/` | The blog: releases, design notes and demos, one folder per post |
@@ -107,6 +108,14 @@ page and its article include. The second one opens it in [Notebook.link](https:/
 `https://notebook.link/github/r-jupyter/notebooks/commit/<commit>/?path=1.0.0/files/<notebook>.ipynb`.
 The link names a commit, so that the notebook and its packages stay as they were.
 The logo in that button, `assets/notebook-link.svg`, belongs to QuantStack.
+
+## Ads
+
+Each post ends with one ad, from `_blog/ads.yml`: a sponsor's, or else ours. It is chosen
+from the categories of the post, when the site is made (`_blog/ads.lua`), and left out of the
+feed (`_blog/ads-feed.lua`). To stop them all, set `mode: none` in `_blog/ads.yml`. What
+we promise readers and sponsors is in `advertising.qmd` and `sponsor.qmd`: a change to one
+may need the others.
 
 ## Publishing
 

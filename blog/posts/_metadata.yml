@@ -14,6 +14,7 @@ author-urls:
 # and authors on one line.
 filters:
   - ../../_blog/post.lua
+  - ../../_blog/ads.lua
 format:
   html:
     template-partials:

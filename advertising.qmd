@@ -1,0 +1,32 @@
+---
+title: Ads on paon.science
+description: One small ad at the end of each article, and no tracking.
+---
+
+Each article of [the blog](blog/index.qmd) ends with one small ad, marked "Ad". It is an
+experiment: we want to know if light advertising can help fund our open source work,
+without taking anything away from the articles.
+
+For now, the ads are about our own packages and demos.
+
+## Your ad here?
+
+An ad comes with the [Fan tier](sponsor.qmd#tiers) of our sponsors, and with the tier above it.
+It can be about an open source project, a tool, an event or a job, for people who use R or
+Jupyter.
+
+- It follows the same rules as ours: a title, a sentence and a link, marked "Ad", with
+  your name.
+- It shows first on the articles that are about the same thing.
+- It doesn't change what we write. Sponsors have no say in the articles.
+- We decide what we show, and say no to what doesn't fit.
+
+Questions? [Ask us](https://github.com/r-jupyter/r-jupyter.github.io/issues).
+
+## What we don't do
+
+- **No tracking.** The ad is chosen for the article, when the site is made, and never for
+  you. We don't count views or clicks.
+- **No cookies for ads, and no scripts from other sites for them.**
+- **No pop-ups, no autoplay**, and no ads inside the text.
+- **No ads in the feed.**

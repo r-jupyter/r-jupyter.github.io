@@ -1,0 +1,28 @@
+# The ads at the end of the articles: see advertising.qmd, and "Ads" in the README.
+#
+# mode: on, one ad per article, from the list below; none, no ads.
+mode: "on"
+
+# An article gets the first ad that has one of its categories in `topics`, or else
+# the first ad without `topics`. Ads with a `sponsor`, the name that the label
+# shows, come before ours. Ours only show what is released.
+ads:
+  - title: "Click to run"
+    text: "The code that messages and errors tell you to run is a link. A click runs it in a new cell."
+    link: /demos/run.html
+    action: "Try jupyter.run"
+    topics: [errors]
+  - title: "R errors as panels"
+    text: "The message first, and the calls that led there when you want them."
+    link: /demos/errors.html
+    action: "Try jupyterlab-r-errors"
+    topics: [run, xeus-r, hera]
+  - title: "How far did it get?"
+    text: "The progress of your R code, on the cell that runs it."
+    link: /demos/progress.html
+    action: "Try jupyter.progress"
+    topics: [notifications, statusbar]
+  - title: "R in Jupyter, in your browser"
+    text: "Notebooks to try, with nothing to install."
+    link: /demos/index.html
+    action: "Open a demo"
