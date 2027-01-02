@@ -27,7 +27,7 @@
   #quarto-header > .navbar {
     background:
       var(--rj-plumage),
-      url("/assets/navbar-feather.svg") right 11rem center / auto 62px no-repeat,
+      url("/assets/navbar-feather.svg") right 17.5rem center / auto 62px no-repeat,
       linear-gradient(90deg, #06161f, #0f3441) border-box;
   }
 }
@@ -248,6 +248,32 @@ pre:not(.sourceCode) {
   font-size: 0.85em;
 }
 
+// The tiers of the sponsor page, and its stickers, around hera.
+.rj-price {
+  color: var(--rj-title);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.rj-flower {
+  aspect-ratio: 1630 / 1566;
+  margin: 1rem auto 1.5rem;
+  max-width: 22rem;
+  position: relative;
+  width: 100%;
+
+  img {
+    padding: 0.9%;
+    position: absolute;
+    width: calc(100% * 550 / 1630);
+  }
+}
+
+// The heart in the navbar: pink, as on GitHub.
+.navbar .bi-heart-fill {
+  color: #db61a2;
+}
+
 // The cards of the demo notebooks, bordered as the features are.
 .quarto-listing .quarto-grid-item {
   background: color-mix(in srgb, var(--bs-body-bg) 88%, transparent);
@@ -317,6 +343,63 @@ pre:not(.sourceCode) {
   display: block;
   font-size: 0.7em;
   opacity: 0.75;
+}
+
+// The ad at the end of a post (_blog/ads.lua): quieter than the related articles.
+.rj-ad {
+  border: 1px solid var(--rj-border);
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 2.5rem 0 1rem;
+  max-width: 24rem;
+  padding: 0.75rem 1rem;
+
+  a {
+    text-decoration: none;
+  }
+
+  strong,
+  .rj-ad-action {
+    display: block;
+  }
+}
+
+.rj-ad-label {
+  display: flex;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.rj-ad-label,
+.rj-ad-label a,
+a.rj-ad-yours {
+  color: var(--bs-secondary-color);
+}
+
+a.rj-ad-body {
+  color: inherit;
+  display: block;
+}
+
+.rj-ad-action {
+  color: var(--bs-link-color);
+  margin-top: 0.3rem;
+}
+
+.rj-ad a:hover .rj-ad-action,
+.rj-ad-label a:hover,
+a.rj-ad-yours:hover {
+  text-decoration: underline;
+}
+
+a.rj-ad-yours {
+  border-top: 1px dashed var(--rj-border);
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
 }
 
 // The related articles, at the end of a post (_blog/post.lua).
