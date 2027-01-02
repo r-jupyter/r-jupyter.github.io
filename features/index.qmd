@@ -19,15 +19,15 @@ their own. `jupyter_sitrep()` says which halves are missing in a notebook.
 
 ## Errors as panels {#errors}
 
-An R error as a panel: the message with cli's markup on one side, its causes
-and the backtrace on the other. `last_error()` shows the last one again, and
+An R error as a panel: the message with cli's markup and its causes, and the
+backtrace one click away. `last_error()` shows the last one again, and
 `show_error()` shows errors that code catches.
 
 | | |
 |---|---|
-| R | the xeus-r kernel, and [jupyter.errors](https://github.com/r-jupyter/jupyter.errors) |
+| R | the xeus-r kernel, and [jupyter.errors](https://paon.science/jupyter.errors/) |
 | JupyterLab | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
-| Status | core |
+| Status | core; jupyter.errors [0.1.0](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd) and jupyterlab-r-errors [0.2.0](../blog/posts/2027-01-01-jupyterlab-r-errors-0.2.0/index.qmd) are released |
 
 ## Rich representations {#display}
 
@@ -51,7 +51,7 @@ is still running and without writing to its output, and
 |---|---|
 | R | [jupyter.notifications](https://paon.science/jupyter.notifications/) |
 | JupyterLab | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
-| Status | core |
+| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-notifications-0.1.0/index.qmd) |
 
 ## The status bar {#statusbar}
 
@@ -63,7 +63,7 @@ use it too.
 |---|---|
 | R | [jupyter.statusbar](https://paon.science/jupyter.statusbar/) |
 | JupyterLab | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
-| Status | core |
+| Status | core; both 0.1.0 are [released](../blog/posts/2026-12-28-jupyter-statusbar-0.1.0/index.qmd) |
 
 ## Progress {#progress}
 
@@ -81,7 +81,20 @@ says how to choose.
 |---|---|
 | R | [jupyter.progress](https://paon.science/jupyter.progress/) |
 | JupyterLab | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
-| Status | additional |
+| Status | additional; both 0.1.0 are [released](../blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd) |
+
+## Clickable code {#run}
+
+The code that a message or an error says to run is a link: a click runs it in a
+new cell. It follows the `{.run}` markup of [cli](https://cli.r-lib.org), and
+`run_link()` makes links for other outputs. `jupyter::setup("run")` turns it
+on. The links of a saved or shared notebook only insert the cell.
+
+| | |
+|---|---|
+| R | [jupyter.run](https://paon.science/jupyter.run/) |
+| JupyterLab | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run); links in errors need jupyterlab-r-errors 0.2.0 |
+| Status | additional; both 0.1.0 are [released](../blog/posts/2027-01-02-jupyter-run-0.1.0/index.qmd) |
 
 ## htmlwidgets {#htmlwidgets}
 
@@ -117,6 +130,32 @@ shown and resolved from the notebook.
 | JupyterLab | [jupyterlab-r-conflicted](https://github.com/r-jupyter/jupyterlab-r-conflicted) |
 | Status | additional, an experiment |
 
+## Variables {#variables}
+
+A panel in JupyterLab with the variables of the session: their type, size and
+a summary of their value, and what is in lists, data frames, environments and
+objects. It follows the code as it runs, and `watch_function()` shows the
+variables of a function during its calls.
+
+| | |
+|---|---|
+| R | [jupyter.variables](https://github.com/r-jupyter/jupyter.variables) |
+| JupyterLab | [jupyterlab-r-variables](https://github.com/r-jupyter/jupyterlab-r-variables) |
+| Status | additional, an experiment |
+
+## Code completion {#completion}
+
+Completion that knows the session: arguments, followed through methods and
+`...`, the columns of the data frame of a pipeline, the members of objects, and
+the choices of an argument. Packages can complete the arguments of their own
+functions. It needs xeus-r 1.1.0, not released yet.
+
+| | |
+|---|---|
+| R | [jupyter.completion](https://github.com/r-jupyter/jupyter.completion) |
+| JupyterLab | nothing to install, except at the prompt of `browser()`: [jupyterlab-r-completion](https://github.com/r-jupyter/jupyterlab-r-completion) |
+| Status | additional, an experiment |
+
 ## Under them all {#foundation}
 
 Not features of their own, but what the features stand on:
@@ -128,5 +167,4 @@ Not features of their own, but what the features stand on:
   packages, and [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
   which installs their extensions.
 
-Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap):
-clickable code in outputs, and more.
+Designs not built yet are in the [roadmap](https://github.com/r-jupyter/roadmap).

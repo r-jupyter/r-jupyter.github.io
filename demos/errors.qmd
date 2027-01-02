@@ -1,0 +1,51 @@
+---
+title: "R errors as panels"
+description: "What went wrong, what caused it and the calls that led there, and the last error again, with jupyter.errors."
+image: errors.png
+image-alt: "The error of a dplyr pipeline as a panel: Error in mutate(), caused by error: object 'heigth' not found"
+toc: false
+---
+
+Cells that fail, and what JupyterLab shows for them: the message as its author wrote it,
+the causes, and the calls that led there. Then `last_error()`, which brings the last one
+back.
+
+From the articles [R errors as panels](../blog/posts/2026-12-28-jupyter-errors-0.1.0/index.qmd)
+and [Errors, in order](../blog/posts/2027-01-01-jupyterlab-r-errors-0.2.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](errors-light.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](errors-dark.png){fig-alt="The error of a dplyr pipeline as a panel. On the left, Error in mutate(), then Caused by error: object 'heigth' not found. On the right, the backtrace is open: a tree where the calls inside dplyr are folded, as 4 frames."}
+:::
+
+## In your browser
+
+{{< include _open-errors.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, one at a time, with Shift+Enter: running them all stops at the first error.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge errors-demo
+cd errors-demo
+pixi add xeus-r=1.0.0 jupyterlab jupyterlab-r-errors=0.2.0 r-jupyter.errors r-dplyr r-ggplot2
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/errors.ipynb
+pixi run jupyter lab errors.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.errors, dplyr and ggplot2,
+`r-jupyter.errors`, `r-dplyr` and `r-ggplot2` on conda-forge, and the JupyterLab
+extension `jupyterlab-r-errors`.

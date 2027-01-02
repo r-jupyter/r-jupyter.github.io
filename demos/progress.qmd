@@ -1,0 +1,50 @@
+---
+title: "Progress of R code"
+description: "R code shows how far it got while it runs: on its cell, in a notification, in the status bar, or your own way, with jupyter.progress."
+image: progress.png
+image-alt: "A cell that is still running, with a blue bar two thirds along its bottom edge"
+toc: false
+---
+
+How far R code got, while it runs: a thin bar on the cell, a notification, a small bar in
+the status bar, or several at once. Then your own way, with a handler that shows HTML.
+
+From the article [How far along?](../blog/posts/2026-12-31-jupyter-progress-0.1.0/index.qmd).
+
+::: {.rj-screenshot .rj-screenshot-light}
+![](progress-light.png){fig-alt="A cell that is still running shows its progress three times: a bar on the cell, a notification that says Running R code (68%), and a small bar in the status bar."}
+:::
+
+::: {.rj-screenshot .rj-screenshot-dark}
+![](progress-dark.png){fig-alt="A cell that is still running shows its progress three times: a bar on the cell, a notification that says Running R code (68%), and a small bar in the status bar."}
+:::
+
+## In your browser
+
+{{< include _open-progress.qmd >}}
+
+Nothing to install: R and the packages it needs are already there. Run the cells
+in order, with Shift+Enter.
+
+Both run the same notebook in [JupyterLite](https://jupyterlite.readthedocs.io).
+The first is our own site. [Notebook.link](https://notebook.link), by QuantStack,
+asks you to accept its terms first; it can also open
+[notebooks of your own](https://notebook.link/docs/user-guide/enable-your-github-repository),
+from GitHub.
+
+## On your computer
+
+With [Pixi](https://pixi.sh):
+
+```bash
+pixi init --channel conda-forge progress-demo
+cd progress-demo
+pixi add xeus-r=1.0.0 jupyterlab r-jupyter.progress jupyterlab-r-progress \
+  r-jupyter.notifications jupyterlab-r-notifications \
+  r-jupyter.statusbar jupyterlab-r-statusbar r-purrr r-htmltools
+curl -LO https://raw.githubusercontent.com/r-jupyter/notebooks/main/1.0.0/files/progress.ipynb
+pixi run jupyter lab progress.ipynb
+```
+
+xeus-r comes with R. The notebook also uses jupyter.progress, jupyter.notifications and
+jupyter.statusbar, each with its JupyterLab extension, and purrr and htmltools.

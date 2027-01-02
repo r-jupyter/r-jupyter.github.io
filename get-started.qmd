@@ -37,10 +37,27 @@ These notebooks run in your browser, with nothing to install, or on your compute
 
 ## The features
 
-[jupyter.display](features/index.qmd#display), which shows data frames as tables,
-is released: add `r-jupyter.display` to the packages above. The other packages and
-the JupyterLab extensions of the [features](features/index.qmd) are not released
-yet. Until they are,
+Six are released. Add their packages to the ones above:
+
+- [jupyter.display](features/index.qmd#display), which shows data frames as tables:
+  `r-jupyter.display`;
+- [jupyter.notifications](features/index.qmd#notifications), which sends notifications
+  to JupyterLab: `r-jupyter.notifications`, and its extension,
+  `jupyterlab-r-notifications`;
+- [jupyter.statusbar](features/index.qmd#statusbar), which shows what R is doing in
+  JupyterLab's status bar: `r-jupyter.statusbar`, and its extension,
+  `jupyterlab-r-statusbar`;
+- [jupyter.errors](features/index.qmd#errors), which brings back the panel of the last
+  error: `r-jupyter.errors`, and the extension that shows errors as panels,
+  `jupyterlab-r-errors`;
+- [jupyter.progress](features/index.qmd#progress), which shows how far the code got, on
+  the cell that runs it: `r-jupyter.progress`, and its extension,
+  `jupyterlab-r-progress`;
+- [jupyter.run](features/index.qmd#run), which makes links of the code that messages and
+  errors say to run: `r-jupyter.run`, and its extension, `jupyterlab-r-run`.
+
+The other packages and JupyterLab extensions of the [features](features/index.qmd) are
+not released yet. Until they are,
 [the preview](https://github.com/r-jupyter/preview) builds the kernel
 from source with the R packages and the JupyterLab extensions around it, and
 opens a notebook that shows them.

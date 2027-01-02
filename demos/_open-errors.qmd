@@ -1,0 +1,4 @@
+::: {.rj-open}
+[Open in JupyterLite](https://paon.science/notebooks/1.0.0/lab/index.html?path=errors.ipynb){.btn .btn-primary}
+[Open in Notebook.link](https://notebook.link/github/r-jupyter/notebooks/commit/6c70ac80d052f4c5d63f2bc603085c6d4f76da6d/?path=1.0.0/files/errors.ipynb){.btn .rj-notebook-link}
+:::
