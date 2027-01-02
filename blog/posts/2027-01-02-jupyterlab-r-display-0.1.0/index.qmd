@@ -2,7 +2,7 @@
 title: "Choose how R shows your data: jupyterlab-r-display 0.1.0"
 description: "A first attempt at a panel in JupyterLab to choose how data frames, matrices and HTML show in your R notebooks, without a line of code."
 author: Romain François
-date: 2027-01-03
+date: 2027-01-02
 categories: [releases, demos, display]
 related: [2026-12-28-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0]
 image: "https://images.unsplash.com/photo-1780328863518-59a2105192ac?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8M3x8ZGlzcGxheXxlbnwwfHx8fDE3OTgyNzc3OTN8MA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
