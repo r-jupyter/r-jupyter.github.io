@@ -1,8 +1,8 @@
 ---
 title: "Choose how R shows your data: jupyterlab-r-display 0.1.0"
-description: "A panel in JupyterLab to choose how data frames, matrices and HTML show in your R notebooks, without a line of code."
+description: "A first attempt at a panel in JupyterLab to choose how data frames, matrices and HTML show in your R notebooks, without a line of code."
 author: Romain François
-date: 2026-12-27
+date: 2027-01-03
 categories: [releases, demos, display]
 related: [2026-12-28-jupyter-display-0.1.0, 2026-12-24-xeus-r-1.0.0]
 image: "https://images.unsplash.com/photo-1780328863518-59a2105192ac?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8M3x8ZGlzcGxheXxlbnwwfHx8fDE3OTgyNzc3OTN8MA&ixlib=rb-4.1.0&q=80&w=1080&fm=jpg&fit=max"
@@ -18,11 +18,6 @@ photo:
 Photo by [Jimmy Liu](https://unsplash.com/@jimmy__liu?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral) [🔍 [`iconographe::unsplash_search("display")`](https://github.com/tadascience/iconographe)]{.photo-found}
 :::
 
-<!-- TODO before publishing, after the post about jupyter.display:
-- the date, and the name of this folder, which starts with it;
-- jupyterlab-r-display is on conda-forge: try the commands of "Get started".
--->
-
 [jupyter.display](../2026-12-28-jupyter-display-0.1.0/index.qmd) turned your data frames
 into tables, and left you with the last word: `display_disable()` for text,
 `display_use()` for a representation of your own.
@@ -33,7 +28,11 @@ long, you want to make it shorter, not to remember that it takes `display_option
 
 [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display) 0.1.0 is the
 second half: a JupyterLab extension that puts the same choices next to your notebook, in a
-panel:
+panel.
+
+**This is a first attempt, and it might change**: what the panel shows, how it looks, and
+even whether a panel is the right place for these choices. We release it now to learn from
+how you use it.
 
 ::: {.rj-screenshot .rj-screenshot-light}
 ![](panel-light.png){fig-alt="A notebook with a data frame shown as a table. On the right, a panel titled Display lists the classes data.frame and matrix, each with a ticked checkbox, a description, and its options max_rows and max_cols."}
@@ -121,7 +120,18 @@ library(jupyter.display)
 
 Then open the panel, on the right.
 
-This is a first version. Next, we would like to put these choices on the output itself,
-and to remember them from one session to the next.
-[The plan is here](https://github.com/r-jupyter/roadmap/issues/24), and your ideas are
-[welcome](https://github.com/r-jupyter/jupyterlab-r-display/issues).
+## A first attempt
+
+We don't know yet if this is the right design, and some of it isn't right already. The
+panel offers `max_rows` for the colored correlations, for example, which
+[don't use it](https://github.com/r-jupyter/jupyterlab-r-display/issues/5). We would also
+like to put these choices on the output itself, and to remember them from one session to
+the next. [The plan is here](https://github.com/r-jupyter/roadmap/issues/24), and it can
+change too.
+
+So don't get too attached to the panel. What you write in your notebook with the functions
+of jupyter.display doesn't depend on it.
+
+Is a panel where you would look for this? What did you want to change, and couldn't?
+[Tell us](https://github.com/r-jupyter/jupyterlab-r-display/issues): now is when it makes
+the most difference.
