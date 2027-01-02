@@ -39,15 +39,15 @@ Your name links to your website.
 ### Eye
 [$64]{.rj-price} a month
 
-Three of our [stickers](#stickers), picked at random, when you join.
+Three of our [stickers](#stickers) every month, picked at random.
 :::
 
 ::: {.rj-feature}
 ### Fan
 [$256]{.rj-price} a month
 
-Full sets of stickers for your team, up to 10, when you join. Your logo on this
-page, and [an ad](advertising.qmd) at the end of our articles.
+Full sets of stickers for your team, up to 10, when you join, on top of the three a
+month. Your logo on this page, and [an ad](advertising.qmd) at the end of our articles.
 :::
 
 ::: {.rj-feature}
@@ -77,11 +77,11 @@ stickers too.
 ```
 
 The full set has hera and the six features that are released. They fit together, with
-room around them for the next ones. Which three you get at $64 is a surprise.
+room around them for the next ones. Which three you get each month
+is a surprise, and some will come back: keep one, give one away.
 
-We send them once, when you join, and not every month. We print them in batches, so
-they can take a while to reach you. We ask for your
-address after you sponsor, use it only to send them, and delete it afterwards.
+We print them in batches, so the first ones can take a while to reach you. We ask for your
+address after you sponsor, use it only to send them, and delete it when your sponsorship ends.
 
 ## A say in what comes next {#a-say}
 
